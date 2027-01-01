@@ -1,20 +1,20 @@
 source,url,domain,version_or_doi,review,reproduction,redistribution
 NumPy,https://github.com/numpy/numpy,array algebra,2.6.0,initial review,pending,no source redistribution
 SciPy,https://github.com/scipy/scipy,root solver,1.18.1,initial review,pending,no source redistribution
-statsmodels,https://github.com/statsmodels/statsmodels,time series,pending,initial review,pending,no source redistribution
-SymPy,https://github.com/sympy/sympy,symbolic reference,pending,initial review,pending,no source redistribution
-JAX,https://github.com/jax-ml/jax,automatic differentiation,pending,initial review,pending,no source redistribution
-scikit-learn,https://github.com/scikit-learn/scikit-learn,covariance and learning,pending,initial review,pending,no source redistribution
+statsmodels,https://github.com/statsmodels/statsmodels,time series,4fb247c7b30568382c418d6c09814b654aebf50b,initial review,OLS and HAC comparisons,no source redistribution
+SymPy,https://github.com/sympy/sympy,symbolic reference,b48fceb4f500d18f0caf0d9124d7088ef0bf62c2,initial review,pending,no source redistribution
+JAX,https://github.com/jax-ml/jax,automatic differentiation,98853047dbf9374a1d465daf33a4592e19acdf70,initial review,pending,no source redistribution
+scikit-learn,https://github.com/scikit-learn/scikit-learn,covariance and learning,344c53725ef4d2fe1b58431a0f2ace52895fa1fe,initial review,shrinkage and time split tests,no source redistribution
 NIST DLMF,https://dlmf.nist.gov/,special functions,pending,initial review,pending,no source redistribution
-QuantLib,https://github.com/lballabio/QuantLib,pricing,pending,initial review,pending,no source redistribution
-CVXPY,https://github.com/cvxpy/cvxpy,convex optimization,pending,initial review,pending,no source redistribution
-skfolio,https://github.com/skfolio/skfolio,portfolio validation,pending,initial review,pending,no source redistribution
-PyPortfolioOpt,https://github.com/PyPortfolio/PyPortfolioOpt,allocation,pending,initial review,pending,no source redistribution
-Riskfolio-Lib,https://github.com/dcajasn/Riskfolio-Lib,risk budgeting,pending,initial review,pending,no source redistribution
-arch,https://github.com/bashtage/arch,garch_forecast,pending,initial review,pending,no source redistribution
+QuantLib,https://github.com/lballabio/QuantLib,pricing,0e8c236f740d2b425285313c552e5b973c6cd5e3,initial review,pending,no source redistribution
+CVXPY,https://github.com/cvxpy/cvxpy,convex optimization,eede1c47af3367f4b3af02739bc1db902f496ddf,initial review,pending,no source redistribution
+skfolio,https://github.com/skfolio/skfolio,portfolio validation,ff52189cc3ae1daabb5ddcac8da1f5cb6fe98eef,initial review,pending,no source redistribution
+PyPortfolioOpt,https://github.com/PyPortfolio/PyPortfolioOpt,allocation,a6638d2e06dae6f444fd022cfd4b3c528902a85b,initial review,pending,no source redistribution
+Riskfolio-Lib,https://github.com/dcajasn/Riskfolio-Lib,risk budgeting,539e65f7f91d8db156e1a7b038794f06ae5563f5,initial review,pending,no source redistribution
+arch,https://github.com/bashtage/arch,garch_forecast,59849664ac81fee3c7192583aeca5d59e2089216,initial review,pending,no source redistribution
 Boyd and Vandenberghe,https://web.stanford.edu/~boyd/cvxbook/,convex optimization,pending,initial review,pending,no source redistribution
 Palomar,https://portfoliooptimizationbook.com/,risk_parity_weights,pending,initial review,synthetic risk budgets only,no source redistribution
-Qlib,https://github.com/microsoft/qlib,research lifecycle,pending,initial review,pending,no source redistribution
+Qlib,https://github.com/microsoft/qlib,research lifecycle,8a165037314818e6d6b93dc165841e5582063a74,initial review,pending,no source redistribution
 Lopez de Prado,https://quantresearch.org/Publications.htm,multiple testing,pending,initial review,pending,no source redistribution
 SSRN 2731886,https://ssrn.com/abstract=2731886,pending identification,pending,retrieval failed,pending,no source redistribution
 Avellaneda and Lee,https://traders.berkeley.edu/papers/Statistical%20arbitrage%20in%20the%20US%20equities%20market.pdf,pairs and PCA,pending,initial review,pending,no source redistribution
@@ -30,7 +30,7 @@ Engle ARCH 1982,https://doi.org/10.2307/1912773,conditional variance,10.2307/191
 Bollerslev Generalized autoregressive conditional heteroskedasticity,https://doi.org/10.1016/0304-4076(86)90063-1,garch_forecast,10.1016/0304-4076(86)90063-1,bibliographic lookup,pending,no source redistribution
 Engle Granger cointegration error correction,https://doi.org/10.2307/1913236,coint_test,10.2307/1913236,bibliographic lookup,pending,no source redistribution
 Black Litterman Global Portfolio Optimization,https://doi.org/10.2469/faj.v48.n5.28,allocation,10.2469/faj.v48.n5.28,bibliographic lookup,pending,no source redistribution
-Bailey deflated sharpe ratio,https://doi.org/10.3905/jpm.2014.40.5.094,deflated_sharpe_ratio,10.3905/jpm.2014.40.5.094,bibliographic lookup,pending,no source redistribution
+Bailey deflated sharpe ratio,https://doi.org/10.3905/jpm.2014.40.5.094,deflated_sharpe_ratio,10.3905/jpm.2014.40.5.094,bibliographic lookup,synthetic calibration only study 005,no source redistribution
 Bailey probability backtest overfitting,https://doi.org/10.21314/JCF.2016.322,selection bias,10.21314/JCF.2016.322,bibliographic lookup,pending,no source redistribution
 Fama French common risk factors 1993,https://doi.org/10.1016/0304-405X(93)90023-5,ols_factor_loadings,10.1016/0304-405X(93)90023-5,bibliographic lookup,pending,no source redistribution
 Skipper Seabold macrodata,https://www.statsmodels.org/stable/datasets/generated/macrodata.html,study 007,0.15.0,quarterly time series and vintage checked,40 predictions reproduced with independent OLS and HAC,public domain

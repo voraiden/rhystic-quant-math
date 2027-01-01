@@ -4,13 +4,15 @@ Owner and maintainer Aiden Yeung. Active repository [voraiden/rhystic-quant-math
 
 ## Current checkpoint
 
-RM-001D consolidation with initial expansion. Latest locally verified implementation 0d410bf. Windows Python 3.12.10 passed 787 tests in 51.35 seconds including all reference tests. The last confirmed remote build before this checkpoint was [c06566d](https://github.com/voraiden/rhystic-quant-math/actions/runs/53080883948). Check the current commit and CI before any release. No release yet.
+RM-001D consolidation with initial expansion. Latest locally verified implementation 47c5784. Windows Python 3.12.10 passed 789 tests in 53.37 seconds including all reference tests. The last confirmed remote build before this checkpoint was [47c5784](https://github.com/voraiden/rhystic-quant-math/actions/runs/53081779215). Check the current commit and CI before any release. No release yet.
 
 187 methods, 185 JSON tools, 124 reference agreements and 63 corrected entries on selected inputs. See docs/methods.csv and docs/audit-registry.md. New capabilities include variable-time validation, delayed rank IC and capped cost-aware allocation. The latest four-cost synthetic example matched analytical tilts. Results show mathematical behavior only.
 
 Isolated wheel installation passed scripts/check_wheel.py and pip check. Initial installation inherited a source PYTHONPATH and pip skipped the distribution. Use python -I -m pip install dist/<wheel> in a clean environment, then python -I scripts/check_wheel.py. The CI job now performs these checks. The latest synthetic study includes a negative control and an inconclusive delay-eight result.
 
 Two executable notebooks replay studies 006 through 008. Six notebook and study tests passed. See notebooks/README.md. Historical forecast protocol 5ea2e6d produced no evidence of improvement. Synthetic allocation and execution checks are in study 008.
+
+The six workload measurements in benchmarks/workloads-windows.json use fixed seed 148. The first run failed in the benchmark comparison because it subtracted two Python lists. Converting the IC vector to an array fixed the comparison. See research/reference-pins.csv for 13 GitHub source snapshots and four unclassified licenses. No external code was incorporated from these lookups.
 
 ## Next work
 

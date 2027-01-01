@@ -1,0 +1,14 @@
+repository,snapshot,latest_release_at_lookup,github_spdx,review_link
+numpy/numpy,c54432c9fd99524b11c150b0cead4171cb2628a5,v2.6.0,NOASSERTION,https://github.com/numpy/numpy/blob/c54432c9fd99524b11c150b0cead4171cb2628a5/LICENSE.txt
+scipy/scipy,c8c136b1b166a24080e1e5fa9880344b19c4d67b,v1.18.1,BSD-3-Clause,https://github.com/scipy/scipy/tree/c8c136b1b166a24080e1e5fa9880344b19c4d67b
+statsmodels/statsmodels,4fb247c7b30568382c418d6c09814b654aebf50b,v0.15.0,BSD-3-Clause,https://github.com/statsmodels/statsmodels/tree/4fb247c7b30568382c418d6c09814b654aebf50b
+sympy/sympy,b48fceb4f500d18f0caf0d9124d7088ef0bf62c2,1.14.0,NOASSERTION,https://github.com/sympy/sympy/blob/b48fceb4f500d18f0caf0d9124d7088ef0bf62c2/LICENSE
+jax-ml/jax,98853047dbf9374a1d465daf33a4592e19acdf70,jax-v0.12.2,Apache-2.0,https://github.com/jax-ml/jax/tree/98853047dbf9374a1d465daf33a4592e19acdf70
+scikit-learn/scikit-learn,344c53725ef4d2fe1b58431a0f2ace52895fa1fe,1.10.0,BSD-3-Clause,https://github.com/scikit-learn/scikit-learn/tree/344c53725ef4d2fe1b58431a0f2ace52895fa1fe
+lballabio/QuantLib,0e8c236f740d2b425285313c552e5b973c6cd5e3,v1.44.1,NOASSERTION,https://github.com/lballabio/QuantLib/blob/0e8c236f740d2b425285313c552e5b973c6cd5e3/LICENSE.TXT
+cvxpy/cvxpy,eede1c47af3367f4b3af02739bc1db902f496ddf,v1.10.0,Apache-2.0,https://github.com/cvxpy/cvxpy/tree/eede1c47af3367f4b3af02739bc1db902f496ddf
+skfolio/skfolio,ff52189cc3ae1daabb5ddcac8da1f5cb6fe98eef,v1.18.8,BSD-3-Clause,https://github.com/skfolio/skfolio/tree/ff52189cc3ae1daabb5ddcac8da1f5cb6fe98eef
+PyPortfolio/PyPortfolioOpt,a6638d2e06dae6f444fd022cfd4b3c528902a85b,v1.6.0,MIT,https://github.com/PyPortfolio/PyPortfolioOpt/tree/a6638d2e06dae6f444fd022cfd4b3c528902a85b
+dcajasn/Riskfolio-Lib,539e65f7f91d8db156e1a7b038794f06ae5563f5,,BSD-3-Clause,https://github.com/dcajasn/Riskfolio-Lib/tree/539e65f7f91d8db156e1a7b038794f06ae5563f5
+bashtage/arch,59849664ac81fee3c7192583aeca5d59e2089216,v9.0.0,NOASSERTION,https://github.com/bashtage/arch/blob/59849664ac81fee3c7192583aeca5d59e2089216/LICENSE.md
+microsoft/qlib,8a165037314818e6d6b93dc165841e5582063a74,v0.9.8,MIT,https://github.com/microsoft/qlib/tree/8a165037314818e6d6b93dc165841e5582063a74

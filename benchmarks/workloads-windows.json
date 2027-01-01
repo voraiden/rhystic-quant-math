@@ -1,0 +1,46 @@
+{
+  "seed": 148,
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "results": {
+    "eigen_128": {
+      "median_ms": 2.67290003830567,
+      "peak_traced_bytes": 670098,
+      "metric": "relative Frobenius",
+      "error": 2.0673412637389683e-15
+    },
+    "rolling_se_1000x63": {
+      "median_ms": 14.32399998884648,
+      "peak_traced_bytes": 38520,
+      "metric": "max absolute vs vectorized sample SE",
+      "error": 0.0
+    },
+    "call_10000": {
+      "median_ms": 0.8237000438384712,
+      "peak_traced_bytes": 808672,
+      "metric": "max absolute vs 20 payoff integrals",
+      "error": 2.4868995751603507e-14
+    },
+    "mc_200000": {
+      "median_ms": 2.3606999893672764,
+      "peak_traced_bytes": 4002384,
+      "metric": "absolute price error in reported standard errors",
+      "error": 0.3949553656692713
+    },
+    "ic_252x1000": {
+      "median_ms": 48.57759998412803,
+      "peak_traced_bytes": 18406104,
+      "metric": "max absolute vs Spearman",
+      "error": 2.7755575615628914e-17
+    },
+    "rebalance_25": {
+      "median_ms": 8.312100020702928,
+      "peak_traced_bytes": 350155,
+      "metric": "max absolute vs inverse variance",
+      "error": 2.662381706208805e-07
+    }
+  }
+}
