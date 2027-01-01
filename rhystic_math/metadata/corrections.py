@@ -43,7 +43,7 @@ CORRECTIONS = {
     "garch_long_run_variance": "NaN parameters were accepted.",
     "garch_variance_path": "NaN parameters were accepted.",
     "garch_neg_loglik": "NaN parameters were accepted.",
-    "garch_forecast": "Accepted a negative current variance.",
+    "garch_forecast": "Rejects negative variance and preserves the first forecast when the long-run variance is much larger.",
     "gamblers_ruin_unfair": "Raised OverflowError for large targets; uses a stable form.",
     "d1_d2": "NaN volatility or price returned NaN; now rejected.",
     "black_scholes_call": "NaN inputs returned NaN; now rejected.",

@@ -383,14 +383,16 @@ def garch_long_run_variance(omega: float, alpha: float, beta: float) -> float:
     _check_garch(omega, alpha, beta)
     if alpha + beta >= 1:
         raise ValueError("alpha + beta must be below 1 for a finite long-run variance")
-    return omega / (1.0 - alpha - beta)
+    return omega / (1.0 - (alpha + beta))
 
 
 def garch_variance_path(returns, omega: float, alpha: float, beta: float,
                         init_var: float | None = None) -> np.ndarray:
     """Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).
 
-    path[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1].
+    The default initial variance uses the entire sample and is for in-sample
+    fitting only. For chronological forecasts pass init_var estimated before
+    the first observation. Later values use only earlier shocks and variances.
 
     >>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()
     [1.0, 0.9]
@@ -420,9 +422,21 @@ def garch_forecast(omega: float, alpha: float, beta: float,
         raise ValueError("horizon must be >= 1")
     if not var_now >= 0:
         raise ValueError("var_now cannot be negative")
-    V = garch_long_run_variance(omega, alpha, beta)
-    h = np.arange(horizon)
-    return V + (alpha + beta) ** h * (var_now - V)
+    _check_garch(omega, alpha, beta)
+    persistence = alpha + beta
+    if persistence >= 1:
+        raise ValueError("alpha + beta must be below 1 for a finite long-run variance")
+    forecasts = np.empty(horizon)
+    forecasts[0] = var_now
+    if persistence == 0:
+        forecasts[1:] = omega
+    else:
+        # Positive geometric sum avoids subtracting two long-run variances
+        # and need not form an unrepresentable infinite-horizon limit.
+        log_weight = np.arange(1, horizon) * math.log(persistence)
+        multiplier = -np.expm1(log_weight) / (1 - persistence)
+        forecasts[1:] = omega * multiplier + var_now * np.exp(log_weight)
+    return forecasts
 
 
 def garch_neg_loglik(params, returns) -> float:

@@ -1939,7 +1939,7 @@
   "type": "function",
   "function": {
    "name": "garch_variance_path",
-   "description": "[Financial Econometrics] Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\npath[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1].\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
+   "description": "[Financial Econometrics] Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\nThe default initial variance uses the entire sample and is for in-sample\nfitting only. For chronological forecasts pass init_var estimated before\nthe first observation. Later values use only earlier shocks and variances.\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
    "parameters": {
     "type": "object",
     "properties": {

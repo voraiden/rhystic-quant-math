@@ -116,7 +116,7 @@ ENTRIES = {
     "half_life_from_series": (r"h(\hat\lambda)", "bars", "Not constant.", "AR(1) dynamics.", "Returns infinity when not reverting.", "tsay", "O(n)"),
     "garch_next_variance": (r"\sigma_t^2=\omega+\alpha\epsilon_{t-1}^2+\beta\sigma_{t-1}^2", "variance", "omega > 0, alpha, beta >= 0.", _GARCH, "Parameter error dominates.", "boll", "O(1)"),
     "garch_long_run_variance": (r"V=\omega/(1-\alpha-\beta)", "variance", "alpha + beta < 1.", _GARCH, "Unstable as alpha+beta approaches 1.", "boll", "O(1)"),
-    "garch_variance_path": (r"\sigma_t^2\ \text{recursion}", "variance series", "Positive initial variance.", _GARCH, "Early values depend on the initial variance.", "boll", "O(n)"),
+    "garch_variance_path": (r"\sigma_t^2\ \text{recursion}", "variance series", "Positive initial variance.", _GARCH, "Full-sample default leaks future information. Pass prior init_var for forecasts.", "boll", "O(n)"),
     "garch_forecast": (r"V+(\alpha+\beta)^{h-1}(\sigma^2_{t+1}-V)", "variance series", "alpha+beta < 1, variance >= 0.", _GARCH, "Ignores parameter uncertainty.", "boll", "O(h)"),
     "garch_neg_loglik": (r"\tfrac12\sum(\ln 2\pi\sigma_t^2+r_t^2/\sigma_t^2)", "nats", "At least 2 returns.", _GARCH, "Not a fitting routine; constrain alpha+beta when optimising.", "boll", "O(n)"),
     # IV. Stochastic systems

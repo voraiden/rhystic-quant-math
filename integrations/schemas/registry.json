@@ -3196,7 +3196,7 @@
   "division": "Financial Econometrics",
   "signature": "garch_variance_path(returns, omega: 'float', alpha: 'float', beta: 'float', init_var: 'float | None' = None) -> 'np.ndarray'",
   "latex": "\\sigma_t^2\\ \\text{recursion}",
-  "definition": "Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\npath[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1].\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
+  "definition": "Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\nThe default initial variance uses the entire sample and is for in-sample\nfitting only. For chronological forecasts pass init_var estimated before\nthe first observation. Later values use only earlier shocks and variances.\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
   "parameters": [
    {
     "name": "returns",
@@ -3254,7 +3254,7 @@
   "returns": "np.ndarray",
   "domain": "Positive initial variance.",
   "assumptions": "GARCH(1,1), zero-mean Gaussian innovations.",
-  "failure_cases": "Early values depend on the initial variance.",
+  "failure_cases": "Full-sample default leaks future information. Pass prior init_var for forecasts.",
   "complexity": "O(n)",
   "references": [
    "Bollerslev (1986), Generalized ARCH"
@@ -3344,7 +3344,7 @@
    "status": "corrected",
    "method": "explicit recursion, Monte Carlo expectation and scipy normal log-density",
    "tested": true,
-   "correction": "Accepted a negative current variance.",
+   "correction": "Rejects negative variance and preserves the first forecast when the long-run variance is much larger.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
