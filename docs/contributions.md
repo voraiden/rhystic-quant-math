@@ -59,3 +59,4 @@ RD-002M.1. OpenAI Codex reconciled the existing registry, authored integration c
 
 OpenAI Codex authored the opt-in derivatives division, supplemental registry, accounting fixtures, documentation, QuantLib reference tests and CI wiring. The migration check covers both legacy and structured divisions.
 OpenAI Codex corrected the historical tail error text and documented the minimum expected mass. Numerical policy is unchanged.
+OpenAI Codex implemented the paired CRR lattice, finite differences with policy iteration and cash events, and independent-path Longstaff-Schwartz simulation. Added metadata and analytical, QuantLib and Monte Carlo checks.

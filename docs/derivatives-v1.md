@@ -30,3 +30,4 @@ payoff evaluates a common European expiry on nonnegative prices. Signed shares c
 ## Evidence
 
 Run pytest with the dev and reference extras. The seeded QuantLib comparison covers 600 prices at absolute 2e-12 or relative 2e-11, allowing for different normal-tail evaluations. Five-point stencils check all sensitivities at smooth interior points with absolute 1e-9 or relative 1e-7 to allow differencing error. Decimal cash cases are exact. No market forecast or execution result follows from these checks.
+Version 1.1 adds [numerical exercise engines](exercise.md) for spot options.

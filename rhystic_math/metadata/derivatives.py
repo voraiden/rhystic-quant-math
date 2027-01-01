@@ -1,6 +1,9 @@
 """Supplemental registry for the structured Python API. See docs/derivatives-v1.md."""
 # output, domain, reference, complexity
 ENTRIES = {
+    "finite_difference": ("premium per unit","flat rates, exercise and cash event grid","Reisinger and Witte", "O(time * space * policies)"),
+    "trinomial": ("premium per unit","geometric diffusion","two-step CRR","O(steps^2)"),
+    "least_squares_mc": ("premium per unit","regular exercise dates","Longstaff and Schwartz","O(paths * dates * basis^2)"),
     "tick_value": ("currency", "positive decimal tick and multiplier", "CME standard", "O(1)"),
     "settlement": ("currency and ticks", "on-grid prices, integer contracts", "CME standard", "O(1)"),
     "continuous": ("price, currency and capital return", "published time by contract panels", "self-financing roll", "O(TC + T^2)"),
