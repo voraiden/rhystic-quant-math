@@ -10,3 +10,16 @@ Status: draft, prespecified synthetic checks only. Run the adjacent run.py with 
 6. **Execution cost.** Fixed synthetic buy fills for 80% of a decision. Separate realized slippage and unfilled opportunity cost. Raise the final mark while leaving fills unchanged. Expect the exact change in shortfall to equal remaining shares times the mark change.
 
 For paired time series report mean differences and Bartlett standard errors, using lags 10. A descriptive interval alone cannot establish a trading advantage. Each experiment is reported separately. No joint discovery claim or tuning.
+
+## Results
+
+Run `python research/studies/008-workflows/run.py`. Inspect the [machine-readable record](results.json) for all scenarios, parameters and standard errors.
+
+| Workflow | Result and interpretation |
+|---|---|
+| Spread | Training gate passed. Mean daily synthetic P&L per unit of fixed capital was 5.34, 3.91 and −0.40 bp at 0, 5 and 20 bp per side. HAC standard errors were 1.02, 1.04 and 1.16 bp. The largest-cost result was inconclusive. Costs use changes in target notional, as for reset exposures. Cash equity trades would also have to account for drift. |
+| Attribution | Three-factor residual RMSE was 0.00598 versus 0.00902 for one factor. The additional exposures were deliberately present in the generator. |
+| Variance | Mean QLIKE difference was −0.244 with HAC error 0.135. A two-sided normal interval includes zero despite supplying the true parameters. |
+| Allocation | First-asset weights were 0.70, 0.70, 0.60 and 0.50. The highest fee eliminated trading. |
+| Hedge | Standard deviation fell from 13.14 unhedged to 0.925 hedged. Average stock fees of 0.0334 per option reduced mean hedged P&L from −0.0088 to −0.0422. Hedging reduced dispersion and retained discretization risk. |
+| Fills | A 0.30 increase in the mark raised shortfall from 51 to 111 currency units on 200 unfilled shares. Filled cost stayed 31. |

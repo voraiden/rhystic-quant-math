@@ -51,3 +51,4 @@ OpenAI Codex verified public-domain metadata and specified a frozen expanding-wi
 OpenAI Codex ran study 007 once using the fixed design, recorded all holdout predictions and reported the negative result.
 OpenAI Codex corrected a GARCH first-step cancellation failure, documented the in-sample initialization limit and added forecast prefix and independent recursion tests.
 OpenAI Codex specified all synthetic workflow cases and expected comparisons before running.
+OpenAI Codex implemented and ran six synthetic workflows. Reported inconclusive volatility and high-cost spread results alongside analytic cases.

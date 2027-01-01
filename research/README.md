@@ -14,3 +14,4 @@ Computer experiments on synthetic data, AI-assisted and not yet reviewed by a pe
 [Selection and detection power](studies/005-selection-power/README.md) compares the same 18 analytical and simulated cases.
 [Signal decay](studies/006-signal-decay/README.md) compares a persistent synthetic signal with an independent negative control.
 [Historical Treasury bill forecasts](studies/007-bill-forecasts/README.md) compare an expanding autoregression with persistence.
+[Six synthetic workflows](studies/008-workflows/README.md) report every prespecified cost and forecast comparison.

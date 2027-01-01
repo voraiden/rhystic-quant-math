@@ -204,3 +204,4 @@ Aiden Yeung reserves rights to original proprietary work. See [license terms](LI
 Educational material, not financial advice. Trading involves risk of loss.
 See the [twelve research divisions and integration conventions](docs/research-api.md) for the v1 catalog.
 The [historical Treasury bill experiment](research/studies/007-bill-forecasts/README.md) found no evidence that an expanding AR(1) forecast improved on carrying the last rate forward over the 40 reserved quarters.
+Run the [six synthetic workflows](research/studies/008-workflows/README.md) to study spread trading, attribution, volatility, constrained allocation, delta hedging and execution costs.
