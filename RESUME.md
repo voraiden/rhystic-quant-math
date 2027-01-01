@@ -30,3 +30,4 @@ RM-001D. Previous verified 21601aa. Risk change passed 10 targeted tests. See be
 RM-001D. From 8ab0f55, corrected two unit-budget failures. 111 targeted tests passed. See docs/reports/scale.md. At that checkpoint the next step was to full regression and coverage assessment.
 At 7f6cb29 the budget fixes passed 749 tests. First cost-aware allocation integration passed 763 tests. Synthetic cost example reproduced the four analytical tilts. Updated generated evidence after testing. Rerun tests and verify CI.
 Rank IC passed independent HAC and Spearman checks and prefix stability tests. Next execute study 006 from the committed design, reporting all eight comparisons.
+Study 006 completed with design edfcdd4. Every control interval included zero, as did the longest signal delay. No market data or profitability inference.

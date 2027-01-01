@@ -12,3 +12,4 @@ Computer experiments on synthetic data, AI-assisted and not yet reviewed by a pe
 | [003](studies/003-portfolio-robustness/README.md) | Which allocation rules survive covariance estimation error? |
 | [004](studies/004-volatility-estimation/README.md) | What biases daily-bar volatility estimators? |
 [Selection and detection power](studies/005-selection-power/README.md) compares the same 18 analytical and simulated cases.
+[Signal decay](studies/006-signal-decay/README.md) compares a persistent synthetic signal with an independent negative control.

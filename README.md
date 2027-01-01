@@ -153,7 +153,7 @@ A passing test shows that code matches the values written in the test. It does n
 
 <img alt="Library, draft studies and model sessions, with review by a person before anything moves into the library" src="assets/brand/diagrams/research-lab.svg" width="100%">
 
-Five draft studies on synthetic data, each with its script, seed and limitations:
+Six draft studies on synthetic data, each with its script, seed and limitations:
 
 | Study | One result |
 |---|---|
@@ -161,7 +161,8 @@ Five draft studies on synthetic data, each with its script, seed and limitations
 | [Sharpe significance](research/studies/002-sharpe-significance/README.md) | The best of 100 skill-free strategies passed PSR 99.8% of the time |
 | [Portfolio robustness](research/studies/003-portfolio-robustness/README.md) | With 30 observations of 20 assets, sample minimum variance was worse than equal weight |
 | [Volatility estimation](research/studies/004-volatility-estimation/README.md) | Range estimators are efficient but biased low |
-| [Selection power](research/studies/005-selection-power/README.md) | At 100 independent trials the 0.95 DSR rule detected 3.75% of simulated-model alternatives analytically |
+| [Selection power](research/studies/005-selection-power/README.md) | At 100 independent trials the 0.95 DSR rule detected 3.75% of alternatives in the Gaussian model |
+| [Signal decay](research/studies/006-signal-decay/README.md) | The simulated signal was indistinguishable from zero at delay eight |
 
 <img alt="Portfolio volatility and weight stability by estimation window for four allocation rules, synthetic data" src="research/studies/003-portfolio-robustness/robustness.png" width="100%">
 
