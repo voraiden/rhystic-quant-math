@@ -1,0 +1,244 @@
+{
+  "design": "51051b5",
+  "seed": 1952,
+  "replicates": 20000,
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "rows": [
+    {
+      "trials": 1,
+      "true_sr": 0.0,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.04983268561444917,
+      "simulation": 0.05075,
+      "wilson95": [
+        0.04779346561960986,
+        0.05387907877680015
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 1,
+      "true_sr": 0.0,
+      "method": "DSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.04983268561444917,
+      "simulation": 0.05075,
+      "wilson95": [
+        0.04779346561960986,
+        0.05387907877680015
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 1,
+      "true_sr": 0.0,
+      "method": "Sidak",
+      "cutoff": 0.10399988705685294,
+      "theoretical": 0.050000000000000065,
+      "simulation": 0.05085,
+      "wilson95": [
+        0.047890613311229645,
+        0.053981892677969136
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 1,
+      "true_sr": 0.15,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.7667728120548896,
+      "simulation": 0.7689,
+      "wilson95": [
+        0.7630066075620708,
+        0.774690115446956
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 1,
+      "true_sr": 0.15,
+      "method": "DSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.7667728120548896,
+      "simulation": 0.7689,
+      "wilson95": [
+        0.7630066075620708,
+        0.774690115446956
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 1,
+      "true_sr": 0.15,
+      "method": "Sidak",
+      "cutoff": 0.10399988705685294,
+      "theoretical": 0.7672735000589965,
+      "simulation": 0.76915,
+      "wilson95": [
+        0.763258770462472,
+        0.7749378565285268
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.0,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.40020772670796245,
+      "simulation": 0.4027,
+      "wilson95": [
+        0.3959222667775624,
+        0.40951510343895553
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.0,
+      "method": "DSR",
+      "cutoff": 0.20448991432935718,
+      "theoretical": 0.006624494705997485,
+      "simulation": 0.0071,
+      "wilson95": [
+        0.0060272921824056965,
+        0.008362016961702244
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.0,
+      "method": "Sidak",
+      "cutoff": 0.16299322366727587,
+      "theoretical": 0.04999999999999998,
+      "simulation": 0.0528,
+      "wilson95": [
+        0.049785634487990955,
+        0.055986122560589026
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.15,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.8527755447559581,
+      "simulation": 0.8579,
+      "wilson95": [
+        0.8529923265507452,
+        0.8626702140402952
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.15,
+      "method": "DSR",
+      "cutoff": 0.20448991432935718,
+      "theoretical": 0.20165649145730052,
+      "simulation": 0.20425,
+      "wilson95": [
+        0.19871973659137315,
+        0.20989385273581268
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 10,
+      "true_sr": 0.15,
+      "method": "Sidak",
+      "cutoff": 0.16299322366727587,
+      "theoretical": 0.44600318867292055,
+      "simulation": 0.4525,
+      "wilson95": [
+        0.4456115992675973,
+        0.4594066441577327
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.0,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.9939742838819966,
+      "simulation": 0.9934,
+      "wilson95": [
+        0.9921791719019251,
+        0.9944313269179108
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.0,
+      "method": "DSR",
+      "cutoff": 0.2656905232342022,
+      "theoretical": 0.0017228993677361139,
+      "simulation": 0.00195,
+      "wilson95": [
+        0.0014268642897980277,
+        0.0026644228256877903
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.0,
+      "method": "Sidak",
+      "cutoff": 0.20928828784780454,
+      "theoretical": 0.05000000000000004,
+      "simulation": 0.0495,
+      "wilson95": [
+        0.046579398544236615,
+        0.05259362594231364
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.15,
+      "method": "PSR",
+      "cutoff": 0.10410315280225432,
+      "theoretical": 0.9985209333090286,
+      "simulation": 0.9981,
+      "wilson95": [
+        0.9973933437444168,
+        0.9986153499364917
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.15,
+      "method": "DSR",
+      "cutoff": 0.2656905232342022,
+      "theoretical": 0.03750853221693865,
+      "simulation": 0.0409,
+      "wilson95": [
+        0.03824211063896364,
+        0.04373421686775161
+      ],
+      "flagged": false
+    },
+    {
+      "trials": 100,
+      "true_sr": 0.15,
+      "method": "Sidak",
+      "cutoff": 0.20928828784780454,
+      "theoretical": 0.21753444959058654,
+      "simulation": 0.21865,
+      "wilson95": [
+        0.2129759601100373,
+        0.22443209857873278
+      ],
+      "flagged": false
+    }
+  ]
+}

@@ -37,3 +37,4 @@ RM-001D cycle 1. OpenAI Codex stabilized scale-free risk statistics and added an
 RM-001D cycle 2. OpenAI Codex verified the return cancellation defect, revised two inherited implementations, updated registry evidence and started the research ledger.
 RM-001D cycle 3. OpenAI Codex derived and checked an even series for Jensen-Shannon divergence and corrected marginal-product underflow.
 OpenAI Codex corrected selection quantiles and documented a synthetic selection experiment before execution.
+OpenAI Codex implemented the prespecified selection study and recorded null and alternative rejection probabilities.
