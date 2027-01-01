@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0",
+  "precision": "finite binary64 for statistics. Convert money at the accounting boundary using contract-specific decimal rounding.",
+  "timestamp": "UTC Z. as_of is the information cutoff. Availability is inclusive except training labels must precede validation. Forecast expiry is exclusive.",
+  "missing": "No absent fields, nonfinite numbers or nulls. Reject invalid rows. Do not impute.",
+  "error": "Raise ValueError on invalid data. Emit no downstream signal. No automatic retries or fallback values.",
+  "compatibility": "Exact version and type only. Negotiate new schema before changing fields. Never execute an artifact URI or order.",
+  "price": "quote currency per unit"
+}

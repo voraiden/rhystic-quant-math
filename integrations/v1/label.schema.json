@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:label",
+  "x-owner": "Codex.Research",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "target",
+    "start",
+    "end",
+    "available",
+    "value",
+    "unit"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "label"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "start": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "end": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "available": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "value": {
+      "type": "number",
+      "x-unit": "declared_by_unit"
+    },
+    "unit": {
+      "type": "string",
+      "x-unit": "label",
+      "minLength": 1
+    }
+  }
+}

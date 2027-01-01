@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:instrument",
+  "x-owner": "Claude.Data",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "asset_class",
+    "currency",
+    "multiplier",
+    "tick",
+    "expiry"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "instrument"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "asset_class": {
+      "type": "string",
+      "x-unit": "enum",
+      "minLength": 1
+    },
+    "currency": {
+      "type": "string",
+      "x-unit": "ISO4217",
+      "minLength": 1
+    },
+    "multiplier": {
+      "type": "number",
+      "x-unit": "currency_per_point",
+      "exclusiveMinimum": 0
+    },
+    "tick": {
+      "type": "number",
+      "x-unit": "price",
+      "exclusiveMinimum": 0
+    },
+    "expiry": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

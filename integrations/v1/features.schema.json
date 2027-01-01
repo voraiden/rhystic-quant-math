@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:features",
+  "x-owner": "Codex.Research",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "names",
+    "units",
+    "values",
+    "decisions",
+    "available",
+    "feature_version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "features"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "names",
+        "minLength": 1
+      },
+      "x-unit": "names"
+    },
+    "units": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "labels",
+        "minLength": 1
+      },
+      "x-unit": "labels"
+    },
+    "values": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 100000,
+        "items": {
+          "type": "number",
+          "x-unit": "per_column"
+        },
+        "x-unit": "per_column"
+      },
+      "x-unit": "per_column"
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "UTC",
+        "format": "date-time",
+        "pattern": "Z$"
+      },
+      "x-unit": "UTC"
+    },
+    "available": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "UTC",
+        "format": "date-time",
+        "pattern": "Z$"
+      },
+      "x-unit": "UTC"
+    },
+    "feature_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:model_artifact",
+  "x-owner": "Codex.Research",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "model_version",
+    "dataset_version",
+    "sha256",
+    "uri",
+    "training_end"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "model_artifact"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "x-unit": "digest",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "uri": {
+      "type": "string",
+      "x-unit": "locator",
+      "minLength": 1
+    },
+    "training_end": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    }
+  }
+}

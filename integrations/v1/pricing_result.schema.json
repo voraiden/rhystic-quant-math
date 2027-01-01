@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:pricing_result",
+  "x-owner": "Codex.Math",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "model",
+    "asset_class",
+    "price",
+    "converged",
+    "assumptions",
+    "method"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "pricing_result"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "x-unit": "enum",
+      "minLength": 1,
+      "enum": [
+        "black76",
+        "bachelier",
+        "bsm"
+      ]
+    },
+    "asset_class": {
+      "type": "string",
+      "x-unit": "enum",
+      "minLength": 1
+    },
+    "price": {
+      "type": "number",
+      "x-unit": "price"
+    },
+    "converged": {
+      "type": "boolean",
+      "x-unit": "flag"
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "text",
+        "minLength": 1
+      },
+      "x-unit": "text"
+    },
+    "method": {
+      "type": "string",
+      "x-unit": "label",
+      "minLength": 1
+    }
+  }
+}

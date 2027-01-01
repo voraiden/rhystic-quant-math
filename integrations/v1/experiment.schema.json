@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:experiment",
+  "x-owner": "Codex.Research",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "experiment_id",
+    "dataset_version",
+    "dataset_hash",
+    "feature_version",
+    "label_version",
+    "source_commit",
+    "model_version",
+    "parameters",
+    "seed",
+    "partitions",
+    "execution",
+    "metric",
+    "criterion",
+    "limitations",
+    "artifact"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "experiment"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "experiment_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "dataset_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "dataset_hash": {
+      "type": "string",
+      "x-unit": "digest",
+      "minLength": 1,
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "feature_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "label_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "source_commit": {
+      "type": "string",
+      "x-unit": "git",
+      "minLength": 1
+    },
+    "model_version": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "number",
+          "x-unit": "as_catalog",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "window"
+      ],
+      "additionalProperties": false
+    },
+    "seed": {
+      "type": "integer",
+      "x-unit": "integer",
+      "minimum": 0
+    },
+    "partitions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100000,
+      "items": {
+        "type": "string",
+        "x-unit": "labels",
+        "minLength": 1
+      },
+      "x-unit": "labels"
+    },
+    "execution": {
+      "type": "string",
+      "x-unit": "text",
+      "minLength": 1
+    },
+    "metric": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "criterion": {
+      "type": "string",
+      "x-unit": "text",
+      "minLength": 1
+    },
+    "limitations": {
+      "type": "string",
+      "x-unit": "text",
+      "minLength": 1
+    },
+    "artifact": {
+      "type": "string",
+      "x-unit": "locator",
+      "minLength": 1
+    }
+  }
+}

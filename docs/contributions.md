@@ -55,3 +55,4 @@ OpenAI Codex implemented and ran six synthetic workflows. Reported inconclusive 
 OpenAI Codex added reproducibility tests for studies 005–008 including the historical data digest and independent transaction and hedge identities.
 OpenAI Codex prepared two output-free notebooks, executed their Python cells in order and updated the research navigation.
 OpenAI Codex added six seeded accuracy and runtime comparisons and recorded 13 GitHub source pins with license review links.
+RD-002M.1. OpenAI Codex reconciled the existing registry, authored integration contracts and tested engine reference values. No downstream acceptance claimed.

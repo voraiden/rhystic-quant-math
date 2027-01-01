@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:qwen_tool",
+  "x-owner": "Codex.Math",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "tool_id",
+    "arguments",
+    "result",
+    "unit",
+    "validation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "qwen_tool"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "tool_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "arguments": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "number",
+          "x-unit": "as_catalog",
+          "exclusiveMinimum": 0
+        },
+        "multiplier": {
+          "type": "number",
+          "x-unit": "as_catalog",
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "tick",
+        "multiplier"
+      ],
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "number",
+      "x-unit": "declared_by_unit"
+    },
+    "unit": {
+      "type": "string",
+      "x-unit": "label",
+      "minLength": 1
+    },
+    "validation": {
+      "type": "string",
+      "x-unit": "text",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:risk",
+  "x-owner": "Codex.Math",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "confidence",
+    "var",
+    "expected_shortfall",
+    "drawdown",
+    "horizon",
+    "unit",
+    "model"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "risk"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "confidence": {
+      "type": "number",
+      "x-unit": "probability"
+    },
+    "var": {
+      "type": "number",
+      "x-unit": "declared_by_unit"
+    },
+    "expected_shortfall": {
+      "type": "number",
+      "x-unit": "declared_by_unit"
+    },
+    "drawdown": {
+      "type": "number",
+      "x-unit": "fraction"
+    },
+    "horizon": {
+      "type": "integer",
+      "x-unit": "bars",
+      "minimum": 1
+    },
+    "unit": {
+      "type": "string",
+      "x-unit": "label",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "x-unit": "label",
+      "minLength": 1
+    }
+  }
+}

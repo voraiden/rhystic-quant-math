@@ -1,0 +1,521 @@
+[
+ {
+  "name": "log_returns",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    1,
+    2,
+    1
+   ]
+  ],
+  "expected": [
+   0.6931471805599453,
+   -0.6931471805599453
+  ],
+  "unit": "fraction",
+  "input_shapes": [
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#log_returns"
+ },
+ {
+  "name": "simple_returns",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    1,
+    2,
+    1
+   ]
+  ],
+  "expected": [
+   1,
+   -0.5
+  ],
+  "unit": "fraction",
+  "input_shapes": [
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#simple_returns"
+ },
+ {
+  "name": "realized_volatility",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    0.1,
+    -0.1
+   ],
+   4
+  ],
+  "expected": 0.2,
+  "unit": "annual fraction",
+  "input_shapes": [
+   "vector",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#realized_volatility"
+ },
+ {
+  "name": "max_drawdown",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    100,
+    120,
+    90,
+    105
+   ]
+  ],
+  "expected": 0.25,
+  "unit": "positive fraction",
+  "input_shapes": [
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#max_drawdown"
+ },
+ {
+  "name": "sharpe_ratio",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    0,
+    1,
+    2
+   ]
+  ],
+  "expected": 1,
+  "unit": "per period",
+  "input_shapes": [
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#sharpe_ratio"
+ },
+ {
+  "name": "historical_var",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    -4,
+    -2,
+    0,
+    2
+   ],
+   0.5
+  ],
+  "expected": 1,
+  "unit": "loss fraction",
+  "input_shapes": [
+   "vector",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#historical_var"
+ },
+ {
+  "name": "historical_expected_shortfall",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    -4,
+    -2,
+    0,
+    2
+   ],
+   0.5
+  ],
+  "expected": 3,
+  "unit": "loss fraction",
+  "input_shapes": [
+   "vector",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#historical_expected_shortfall"
+ },
+ {
+  "name": "correlation",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    1,
+    2,
+    3
+   ],
+   [
+    5,
+    3,
+    1
+   ]
+  ],
+  "expected": -1,
+  "unit": "correlation",
+  "input_shapes": [
+   "vector",
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#correlation"
+ },
+ {
+  "name": "covariance_matrix",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     2,
+     4
+    ]
+   ]
+  ],
+  "expected": [
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    4
+   ]
+  ],
+  "unit": "squared returns",
+  "input_shapes": [
+   "time_or_asset x asset"
+  ],
+  "input_metadata": "../schemas/registry.json#covariance_matrix"
+ },
+ {
+  "name": "risk_contributions",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    0.5,
+    0.5
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ]
+  ],
+  "expected": [
+   0.2,
+   0.8
+  ],
+  "unit": "signed variance shares",
+  "input_shapes": [
+   "vector",
+   "time_or_asset x asset"
+  ],
+  "input_metadata": "../schemas/registry.json#risk_contributions"
+ },
+ {
+  "name": "ledoit_wolf_covariance",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     1
+    ],
+    [
+     0,
+     -1
+    ]
+   ]
+  ],
+  "expected": [
+   [
+    [
+     0.5,
+     0
+    ],
+    [
+     0,
+     0.5
+    ]
+   ],
+   1
+  ],
+  "unit": "population covariance and intensity, identical target convention",
+  "input_shapes": [
+   "time_or_asset x asset"
+  ],
+  "input_metadata": "../schemas/registry.json#ledoit_wolf_covariance"
+ },
+ {
+  "name": "min_variance_weights",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ]
+  ],
+  "expected": [
+   0.8,
+   0.2
+  ],
+  "unit": "capital fraction, shorts allowed",
+  "input_shapes": [
+   "time_or_asset x asset"
+  ],
+  "input_metadata": "../schemas/registry.json#min_variance_weights"
+ },
+ {
+  "name": "risk_parity_weights",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     4
+    ]
+   ]
+  ],
+  "expected": [
+   0.6666666666666666,
+   0.3333333333333333
+  ],
+  "unit": "capital fraction",
+  "input_shapes": [
+   "time_or_asset x asset"
+  ],
+  "input_metadata": "../schemas/registry.json#risk_parity_weights"
+ },
+ {
+  "name": "black_scholes_call",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": 10.450583572185565,
+  "unit": "price",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#black_scholes_call"
+ },
+ {
+  "name": "black_scholes_put",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": 5.573526022256971,
+  "unit": "price",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#black_scholes_put"
+ },
+ {
+  "name": "delta",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": 0.6368306511756191,
+  "unit": "shares",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#delta"
+ },
+ {
+  "name": "gamma",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": 0.018762017345846895,
+  "unit": "inverse price",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#gamma"
+ },
+ {
+  "name": "vega",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": 37.52403469169379,
+  "unit": "per unit volatility",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#vega"
+ },
+ {
+  "name": "theta",
+  "contract_since": "1.0.0",
+  "args": [
+   100,
+   100,
+   0.05,
+   0.2,
+   1
+  ],
+  "expected": -6.414027546438197,
+  "unit": "per year",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#theta"
+ },
+ {
+  "name": "stationary_bootstrap_indices",
+  "contract_since": "1.0.0",
+  "args": [
+   5,
+   1,
+   0
+  ],
+  "expected": [
+   3,
+   4,
+   2,
+   3,
+   4
+  ],
+  "unit": "indices, PCG64 restart each observation",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#stationary_bootstrap_indices"
+ },
+ {
+  "name": "probabilistic_sharpe_ratio",
+  "contract_since": "1.0.0",
+  "args": [
+   0,
+   0,
+   100
+  ],
+  "expected": 0.5,
+  "unit": "probability",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#probabilistic_sharpe_ratio"
+ },
+ {
+  "name": "implied_vol",
+  "contract_since": "1.0.0",
+  "args": [
+   10.450583572185565,
+   100,
+   100,
+   0.05,
+   1
+  ],
+  "expected": 0.2,
+  "unit": "annual fraction",
+  "input_shapes": [
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar",
+   "scalar"
+  ],
+  "input_metadata": "../schemas/registry.json#implied_vol"
+ },
+ {
+  "name": "half_life_from_series",
+  "contract_since": "1.0.0",
+  "args": [
+   [
+    1,
+    0.5,
+    0.25,
+    0.125,
+    0.0625
+   ]
+  ],
+  "expected": 1,
+  "unit": "observations",
+  "input_shapes": [
+   "vector"
+  ],
+  "input_metadata": "../schemas/registry.json#half_life_from_series"
+ }
+]

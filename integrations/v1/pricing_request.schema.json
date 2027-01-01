@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:pricing_request",
+  "x-owner": "Codex.Math",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "model",
+    "kind",
+    "underlying",
+    "strike",
+    "years",
+    "rate",
+    "volatility",
+    "yield_rate"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "pricing_request"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "x-unit": "enum",
+      "minLength": 1,
+      "enum": [
+        "black76",
+        "bachelier",
+        "bsm"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "x-unit": "enum",
+      "minLength": 1,
+      "enum": [
+        "call",
+        "put"
+      ]
+    },
+    "underlying": {
+      "type": "number",
+      "x-unit": "price"
+    },
+    "strike": {
+      "type": "number",
+      "x-unit": "price"
+    },
+    "years": {
+      "type": "number",
+      "x-unit": "years",
+      "exclusiveMinimum": 0
+    },
+    "rate": {
+      "type": "number",
+      "x-unit": "per_year"
+    },
+    "volatility": {
+      "type": "number",
+      "x-unit": "per_sqrt_year"
+    },
+    "yield_rate": {
+      "type": "number",
+      "x-unit": "per_year"
+    }
+  }
+}

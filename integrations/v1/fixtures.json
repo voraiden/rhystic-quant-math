@@ -1,0 +1,289 @@
+{
+  "instrument": {
+    "schema_version": "1.0.0",
+    "type": "instrument",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "asset_class": "future",
+    "currency": "USD",
+    "multiplier": 50,
+    "tick": 0.25,
+    "expiry": "2026-01-03T16:00:00Z"
+  },
+  "observation": {
+    "schema_version": "1.0.0",
+    "type": "observation",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "observed": "2026-01-01T16:00:00Z",
+    "available": "2026-01-02T16:00:00Z",
+    "bid": 99,
+    "ask": 101,
+    "volume": 7,
+    "open_interest": 14
+  },
+  "features": {
+    "schema_version": "1.0.0",
+    "type": "features",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "names": [
+      "return",
+      "momentum"
+    ],
+    "units": [
+      "decimal",
+      "decimal"
+    ],
+    "values": [
+      [
+        0.1,
+        0.2
+      ]
+    ],
+    "decisions": [
+      "2026-01-02T16:00:00Z"
+    ],
+    "available": [
+      "2026-01-01T16:00:00Z"
+    ],
+    "feature_version": "f1"
+  },
+  "label": {
+    "schema_version": "1.0.0",
+    "type": "label",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "target": "return",
+    "start": "2026-01-01T16:00:00Z",
+    "end": "2026-01-02T16:00:00Z",
+    "available": "2026-01-02T16:00:00Z",
+    "value": 0.02,
+    "unit": "decimal"
+  },
+  "pricing_request": {
+    "schema_version": "1.0.0",
+    "type": "pricing_request",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "model": "black76",
+    "kind": "call",
+    "underlying": 100,
+    "strike": 100,
+    "years": 1,
+    "rate": 0,
+    "volatility": 0.2,
+    "yield_rate": 0
+  },
+  "pricing_result": {
+    "schema_version": "1.0.0",
+    "type": "pricing_result",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "model": "black76",
+    "asset_class": "future",
+    "price": 7.965567455405804,
+    "converged": true,
+    "assumptions": [
+      "European",
+      "flat rates"
+    ],
+    "method": "analytic"
+  },
+  "greeks": {
+    "schema_version": "1.0.0",
+    "type": "greeks",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "delta": 0.539827837277029,
+    "gamma": 0.01984762737385059,
+    "vega": 39.69525474770118,
+    "theta": -3.969525474770118,
+    "rho": -7.965567455405804,
+    "model": "black76",
+    "scale": "unit"
+  },
+  "surface": {
+    "schema_version": "1.0.0",
+    "type": "surface",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "strikes": [
+      95,
+      100
+    ],
+    "years": [
+      0.5,
+      1
+    ],
+    "volatility": [
+      [
+        0.2,
+        0.2
+      ],
+      [
+        0.2,
+        0.2
+      ]
+    ],
+    "axes": [
+      "expiry",
+      "strike"
+    ],
+    "valid": true,
+    "diagnostics": [
+      "flat synthetic Black"
+    ],
+    "uncertainty": "not estimated"
+  },
+  "forecast": {
+    "schema_version": "1.0.0",
+    "type": "forecast",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "model_version": "mean-v1",
+    "dataset_version": "d1",
+    "horizon": 1,
+    "target": "return",
+    "unit": "decimal",
+    "estimate": 0,
+    "levels": [
+      0.05,
+      0.5,
+      0.95
+    ],
+    "quantiles": [
+      -0.02,
+      0,
+      0.02
+    ],
+    "validity": "closed bars only",
+    "expires": "2026-01-03T16:00:00Z"
+  },
+  "model_artifact": {
+    "schema_version": "1.0.0",
+    "type": "model_artifact",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "model_version": "mean-v1",
+    "dataset_version": "d1",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "uri": "local:models/model1",
+    "training_end": "2026-01-01T16:00:00Z"
+  },
+  "signal": {
+    "schema_version": "1.0.0",
+    "type": "signal",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "score": 0,
+    "expires": "2026-01-03T16:00:00Z",
+    "valid": false,
+    "reason": "insufficient evidence",
+    "activation": false
+  },
+  "optimization": {
+    "schema_version": "1.0.0",
+    "type": "optimization",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "assets": [
+      "A",
+      "B"
+    ],
+    "weights": [
+      0.5,
+      0.5
+    ],
+    "turnover": 0,
+    "cost": 0,
+    "variance": 0.005,
+    "utility_gap": 0
+  },
+  "risk": {
+    "schema_version": "1.0.0",
+    "type": "risk",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "confidence": 0.95,
+    "var": 0.02,
+    "expected_shortfall": 0.03,
+    "drawdown": 0.1,
+    "horizon": 1,
+    "unit": "decimal",
+    "model": "historical"
+  },
+  "experiment": {
+    "schema_version": "1.0.0",
+    "type": "experiment",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "experiment_id": "exp1",
+    "dataset_version": "d1",
+    "dataset_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "feature_version": "f1",
+    "label_version": "l1",
+    "source_commit": "47c5784",
+    "model_version": "mean-v1",
+    "parameters": {
+      "window": 20
+    },
+    "seed": 1,
+    "partitions": [
+      "train",
+      "validation"
+    ],
+    "execution": "none",
+    "metric": "MAE",
+    "criterion": "lower than persistence",
+    "limitations": "synthetic",
+    "artifact": "local:exp1"
+  },
+  "evaluation": {
+    "schema_version": "1.0.0",
+    "type": "evaluation",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "experiment_id": "exp1",
+    "metric": "MAE",
+    "value": 0.01,
+    "baseline": 0.009,
+    "interval": [
+      -0.004,
+      0.006
+    ],
+    "unit": "decimal",
+    "status": "INSUFFICIENT_EVIDENCE",
+    "limitations": "synthetic"
+  },
+  "qwen_tool": {
+    "schema_version": "1.0.0",
+    "type": "qwen_tool",
+    "instrument_id": "SYN-1",
+    "as_of": "2026-01-02T16:00:00Z",
+    "source": "synthetic:fixture-1",
+    "tool_id": "math.v1.tick_value",
+    "arguments": {
+      "tick": 0.25,
+      "multiplier": 50
+    },
+    "result": 12.5,
+    "unit": "USD per tick",
+    "validation": "analytical"
+  }
+}

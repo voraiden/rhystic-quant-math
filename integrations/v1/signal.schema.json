@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rhystic:math:v1:signal",
+  "x-owner": "Codex.Research",
+  "x-policy": "policy.json",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "instrument_id",
+    "as_of",
+    "source",
+    "score",
+    "expires",
+    "valid",
+    "reason",
+    "activation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "x-unit": "version",
+      "minLength": 1,
+      "const": "1.0.0"
+    },
+    "type": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1,
+      "const": "signal"
+    },
+    "instrument_id": {
+      "type": "string",
+      "x-unit": "id",
+      "minLength": 1
+    },
+    "as_of": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "source": {
+      "type": "string",
+      "x-unit": "provenance",
+      "minLength": 1
+    },
+    "score": {
+      "type": "number",
+      "x-unit": "dimensionless"
+    },
+    "expires": {
+      "type": "string",
+      "x-unit": "UTC",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "valid": {
+      "type": "boolean",
+      "x-unit": "flag"
+    },
+    "reason": {
+      "type": "string",
+      "x-unit": "text",
+      "minLength": 1
+    },
+    "activation": {
+      "type": "boolean",
+      "x-unit": "forbidden",
+      "const": false
+    }
+  }
+}

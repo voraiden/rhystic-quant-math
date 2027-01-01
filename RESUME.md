@@ -44,3 +44,4 @@ At cf428bf all 781 tests passed. GARCH forecasts returned zero instead of 1e-18 
 Study 008 protocol fixed before running six synthetic workflows. Implement and report all cells, keeping explanatory factors apart from forecasts.
 Study 008 executed from design e5fc738. All six workflows recorded. High costs eliminated the simulated spread gain. Variance comparison inconclusive. See study README and results.json.
 All four new study replay tests passed locally. Confirm the cross-platform runs and package checks.
+RD-002M.1 supersedes earlier continuation. Watchdog disabled, no automatic restarts authorized. 187 distinct legacy division callables at 0a23311. M1 IN_PROGRESS. Engine pins historical dd43614. 16 schema fixtures and 23 numerical bridge cases passed 48 checks. No Engine changes. Next futures and forward options. Research is isolated in the sibling private subsystem.
