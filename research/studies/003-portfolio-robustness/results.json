@@ -1,0 +1,111 @@
+{
+ "seed": 3,
+ "versions": {
+  "rhystic_math": "1.4.0",
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ },
+ "results": {
+  "optimum_vol": 0.1404535440406044,
+  "cells": {
+   "equal weight|30": {
+    "vol": 0.1624306604018342,
+    "gross": 1.0000000000000002,
+    "effective_assets": 20.000000000000004,
+    "turnover": 0.0
+   },
+   "min variance (sample)|30": {
+    "vol": 0.24380252719401657,
+    "gross": 3.5457372782221745,
+    "effective_assets": 12.76823666280519,
+    "turnover": 4.571828178086851
+   },
+   "min variance (Ledoit-Wolf)|30": {
+    "vol": 0.160604683967242,
+    "gross": 1.4965788836246652,
+    "effective_assets": 13.696778274082234,
+    "turnover": 1.4624073203197892
+   },
+   "risk parity (sample)|30": {
+    "vol": 0.1583092156098187,
+    "gross": 1.0,
+    "effective_assets": 18.039742309614653,
+    "turnover": 0.28703838053048547
+   },
+   "equal weight|60": {
+    "vol": 0.1624306604018342,
+    "gross": 1.0000000000000002,
+    "effective_assets": 20.000000000000004,
+    "turnover": 0.0
+   },
+   "min variance (sample)|60": {
+    "vol": 0.17035131316196206,
+    "gross": 2.128831841168676,
+    "effective_assets": 12.930697017979453,
+    "turnover": 2.220303953777736
+   },
+   "min variance (Ledoit-Wolf)|60": {
+    "vol": 0.15490477216142862,
+    "gross": 1.530453625899821,
+    "effective_assets": 13.515806051089822,
+    "turnover": 1.3438713507562274
+   },
+   "risk parity (sample)|60": {
+    "vol": 0.1580580310697667,
+    "gross": 1.0,
+    "effective_assets": 18.826220466476684,
+    "turnover": 0.1894242628863893
+   },
+   "equal weight|120": {
+    "vol": 0.1624306604018342,
+    "gross": 1.0000000000000002,
+    "effective_assets": 20.000000000000004,
+    "turnover": 0.0
+   },
+   "min variance (sample)|120": {
+    "vol": 0.15291213869548861,
+    "gross": 1.754496164886757,
+    "effective_assets": 13.131214059709025,
+    "turnover": 1.4234801827496464
+   },
+   "min variance (Ledoit-Wolf)|120": {
+    "vol": 0.1494798498560401,
+    "gross": 1.5328206270871232,
+    "effective_assets": 13.421425437303665,
+    "turnover": 1.1461174210265177
+   },
+   "risk parity (sample)|120": {
+    "vol": 0.157961563975886,
+    "gross": 1.0,
+    "effective_assets": 19.158280295850346,
+    "turnover": 0.13459446241651865
+   },
+   "equal weight|500": {
+    "vol": 0.1624306604018342,
+    "gross": 1.0000000000000002,
+    "effective_assets": 20.000000000000004,
+    "turnover": 0.0
+   },
+   "min variance (sample)|500": {
+    "vol": 0.14326945536139596,
+    "gross": 1.5537776873693168,
+    "effective_assets": 13.66388550948085,
+    "turnover": 0.6379893422659623
+   },
+   "min variance (Ledoit-Wolf)|500": {
+    "vol": 0.14307088595061285,
+    "gross": 1.5092937809907365,
+    "effective_assets": 13.67757505454614,
+    "turnover": 0.6085710977371164
+   },
+   "risk parity (sample)|500": {
+    "vol": 0.15787802830438602,
+    "gross": 1.0,
+    "effective_assets": 19.41416911116413,
+    "turnover": 0.06511459325602224
+   }
+  }
+ }
+}

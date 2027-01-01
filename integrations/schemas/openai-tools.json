@@ -1,0 +1,5503 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "acf",
+   "description": "[Financial Econometrics] Autocorrelations for lags 0..nlags.\n\n>>> acf([1, 2, 3, 4, 5], 2).shape\n(3,)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "description": "observed series [any consistent unit]"
+     },
+     "nlags": {
+      "type": "integer",
+      "description": "highest autocorrelation lag [periods]",
+      "default": 10
+     }
+    },
+    "required": [
+     "x"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "adf_statistic",
+   "description": "[Financial Econometrics] ADF t-statistic of gamma in  dy_t = a + gamma*y_{t-1} + sum phi_i dy_{t-i} + e_t.\n\nArgs:\n    y: series (levels, not returns).\n    lags: number of lagged differences to include.\nReturns:\n    t-statistic of gamma. More negative means stronger evidence of stationarity.\n\n>>> rng = np.random.default_rng(0); round(adf_statistic(np.cumsum(rng.normal(size=500))), 1) > -2.86\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "y": {
+      "description": "series (levels, not returns). target series [any consistent unit]"
+     },
+     "lags": {
+      "type": "integer",
+      "description": "number of lagged differences to include. Returns: t-statistic of gamma. More negative means stronger evidence of stationarity. number of lags [count]",
+      "default": 0
+     }
+    },
+    "required": [
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "adf_test",
+   "description": "[Financial Econometrics] ADF test with constant. Reject unit root (series is stationary) when stat < critical value.\n\nReturns dict: stat, crit (1%, 5%, 10%), stationary_5pct (bool).\n\n>>> rng = np.random.default_rng(1); adf_test(rng.normal(size=500))[\"stationary_5pct\"]\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "y": {
+      "description": "target series [any consistent unit]"
+     },
+     "lags": {
+      "type": "integer",
+      "description": "number of lags [count]",
+      "default": 0
+     }
+    },
+    "required": [
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "alpha",
+   "description": "[Asset Pricing] Alpha = realized return minus the CAPM expected return.\n\n>>> round(alpha(0.12, 1.5, 0.03, 0.08), 4)\n0.015",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "realized_return": {
+      "type": "number",
+      "description": "realised asset return over the period [decimal]"
+     },
+     "beta_i": {
+      "type": "number",
+      "description": "asset beta to the market [dimensionless]"
+     },
+     "rf": {
+      "type": "number",
+      "description": "risk-free rate, same period as the returns [decimal per period]"
+     },
+     "market_return": {
+      "type": "number",
+      "description": "market return over the period [decimal]"
+     }
+    },
+    "required": [
+     "realized_return",
+     "beta_i",
+     "rf",
+     "market_return"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "amihud_illiquidity",
+   "description": "[Market Dynamics] Amihud (2002): mean |return| / traded value. Units: 1 / currency; higher is less liquid.\n\n>>> round(amihud_illiquidity([0.01, -0.02], [1e6, 1e6]) * 1e8, 4)\n1.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "dollar_volume": {
+      "description": "traded value per period [currency]"
+     }
+    },
+    "required": [
+     "returns",
+     "dollar_volume"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "annualize_sharpe",
+   "description": "[Portfolio Science] SR_year = SR_period * sqrt(periods per year).\n\n>>> round(annualize_sharpe(0.1), 2)\n1.59",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sr_period": {
+      "type": "number",
+      "description": "per-period Sharpe ratio [dimensionless]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "observations per year [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "sr_period"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "annualize_vol",
+   "description": "[Financial Econometrics] Scale a per-period volatility to a year: sigma * sqrt(periods).\n\n>>> round(annualize_vol(0.01), 3)\n0.159",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma_daily": {
+      "description": "per-period volatility [decimal per period]"
+     },
+     "periods": {
+      "type": "integer",
+      "description": "number of observation periods [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "sigma_daily"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "as_quotes",
+   "description": "[Market Dynamics] Bid and ask centred on the reservation price: (r - spread/2, r + spread/2).\n\n>>> b, a = as_quotes(100, 0, 0.1, 0.02, 1, 1.5)\n>>> round(float(a - b), 4)\n1.2908",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mid": {
+      "description": "mid price [currency]"
+     },
+     "inventory": {
+      "description": "signed inventory held [units]"
+     },
+     "gamma": {
+      "description": "risk aversion coefficient [1 / currency]"
+     },
+     "sigma": {
+      "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
+     },
+     "time_left": {
+      "description": "time remaining to the horizon, T - t [same time unit as sigma]"
+     },
+     "k": {
+      "description": "decay of fill intensity with quote distance [1 / currency]"
+     }
+    },
+    "required": [
+     "mid",
+     "inventory",
+     "gamma",
+     "sigma",
+     "time_left",
+     "k"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "autocorrelation",
+   "description": "[Financial Econometrics] Lag-k autocorrelation (standard ACF estimator, demeaned, divided by variance).\n\nPositive means momentum, negative means mean reversion.\n\n>>> round(autocorrelation([1, -1, 1, -1, 1, -1], 1), 3)\n-0.833",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "description": "observed series [any consistent unit]"
+     },
+     "lag": {
+      "type": "integer",
+      "description": "lag [periods]",
+      "default": 1
+     }
+    },
+    "required": [
+     "x"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "bayes_posterior",
+   "description": "[Foundations] Posterior P(A | positive) with the evidence expanded by total probability.\n\nArgs:\n    prior: P(A), e.g. share of sick people or probability of a regime change.\n    p_pos_given_a: P(positive | A), the hit rate.\n    p_pos_given_not_a: P(positive | not A), the false alarm rate.\nReturns:\n    P(A | positive).\n\n>>> round(bayes_posterior(0.01, 0.99, 0.01), 4)\n0.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prior": {
+      "type": "number",
+      "description": "P(A), e.g. share of sick people or probability of a regime change. prior probability P(A) [probability in [0, 1]]"
+     },
+     "p_pos_given_a": {
+      "type": "number",
+      "description": "P(positive | A), the hit rate. true positive rate [probability in [0, 1]]"
+     },
+     "p_pos_given_not_a": {
+      "type": "number",
+      "description": "P(positive | not A), the false alarm rate. Returns: P(A | positive). false positive rate [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "prior",
+     "p_pos_given_a",
+     "p_pos_given_not_a"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "bayes_rule",
+   "description": "[Foundations] P(A | B) = P(B | A) P(A) / P(B).\n\nArgs:\n    p_b_given_a: likelihood P(B | A), in [0, 1].\n    p_a: prior P(A), in [0, 1].\n    p_b: evidence P(B), in (0, 1].\nReturns:\n    Posterior P(A | B).\n\n>>> round(bayes_rule(0.99, 0.01, 0.0198), 4)\n0.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p_b_given_a": {
+      "type": "number",
+      "description": "likelihood P(B | A), in [0, 1]. likelihood P(B given A) [probability in [0, 1]]"
+     },
+     "p_a": {
+      "type": "number",
+      "description": "prior P(A), in [0, 1]. prior P(A) [probability in [0, 1]]"
+     },
+     "p_b": {
+      "type": "number",
+      "description": "evidence P(B), in (0, 1]. Returns: Posterior P(A | B). evidence P(B) [probability in (0, 1]]"
+     }
+    },
+    "required": [
+     "p_b_given_a",
+     "p_a",
+     "p_b"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "benjamini_hochberg",
+   "description": "[Research Methodology] Benjamini-Hochberg adjusted p-values: controls the false discovery rate.\n\nValid for independent or positively dependent tests.\n\n>>> [round(x, 3) for x in benjamini_hochberg([0.01, 0.04, 0.03])]\n[0.03, 0.04, 0.04]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p_values": {
+      "description": "raw p-values [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "p_values"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "beta",
+   "description": "[Asset Pricing] Beta = Cov(R_i, R_m) / Var(R_m).\n\n>>> round(beta([0.02, 0.04, 0.06], [0.01, 0.02, 0.03]), 6)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "asset_returns": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "asset return series [decimal per period]"
+     },
+     "market_returns": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "market return series [decimal per period]"
+     }
+    },
+    "required": [
+     "asset_returns",
+     "market_returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "beta_binomial_posterior",
+   "description": "[Foundations] Posterior of a success probability: Beta(a + successes, b + failures).\n\nAssumes independent trials with one fixed probability. Returns the posterior\nparameters, mean and an equal-tailed credible interval. The default prior is uniform.\n\n>>> round(beta_binomial_posterior(7, 10)[\"mean\"], 4)\n0.6667",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "successes": {
+      "type": "integer",
+      "description": "number of successful trials [count]"
+     },
+     "trials": {
+      "type": "integer",
+      "description": "number of Bernoulli trials [count]"
+     },
+     "prior_a": {
+      "type": "number",
+      "description": "Beta prior shape a [dimensionless]",
+      "default": 1.0
+     },
+     "prior_b": {
+      "type": "number",
+      "description": "Beta prior shape b [dimensionless]",
+      "default": 1.0
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "successes",
+     "trials"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "binomial_option_price",
+   "description": "[Asset Pricing] Cox-Ross-Rubinstein binomial tree price, European or American.\n\nu = exp(sigma sqrt(dt)), d = 1/u, p = (exp((r-q) dt) - d) / (u - d).\nThe European value converges to Black-Scholes with error of order 1/steps,\noscillating with the parity of steps.\n\n>>> round(binomial_option_price(100, 100, 0.05, 0.2, 1, 2000), 2)\n10.45",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "steps": {
+      "type": "integer",
+      "description": "number of tree steps [count]",
+      "default": 500
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "american": {
+      "type": "boolean",
+      "description": "allow early exercise [true or false]",
+      "default": false
+     },
+     "q": {
+      "type": "number",
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "black_scholes_call",
+   "description": "[Asset Pricing] European call price, C = S e^(-qT) N(d1) - K e^(-rT) N(d2).\nq is a continuous dividend yield (Merton), default 0.\n\nArgs: spot S, strike K, rate r, volatility sigma (annual), time T (years).\n\n>>> round(float(black_scholes_call(100, 100, 0.05, 0.2, 1)), 2)\n10.45",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "black_scholes_put",
+   "description": "[Asset Pricing] European put price, P = K exp(-rT) N(-d2) - S e^(-qT) N(-d1) (q = dividend yield, default 0).\n\n>>> round(float(black_scholes_put(100, 100, 0.05, 0.2, 1)), 2)\n5.57",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "bonferroni_alpha",
+   "description": "[Research Methodology] Per-test threshold that keeps the family-wise error near alpha.\n\n>>> bonferroni_alpha(0.05, 20)\n0.0025",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "alpha": {
+      "type": "number",
+      "description": "significance level [probability in [0, 1]]"
+     },
+     "n_tests": {
+      "type": "integer",
+      "description": "number of hypotheses tested [count]"
+     }
+    },
+    "required": [
+     "alpha",
+     "n_tests"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "book_imbalance",
+   "description": "[Market Dynamics] I = Q_bid / (Q_bid + Q_ask), in [0, 1]. Above 0.5 the bid side is heavier.\n\n>>> float(book_imbalance(10, 30))\n0.25",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bid_size": {
+      "description": "size at best bid [units]"
+     },
+     "ask_size": {
+      "description": "size at best ask [units]"
+     }
+    },
+    "required": [
+     "bid_size",
+     "ask_size"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "breakeven_move",
+   "description": "[Asset Pricing] One-day (dt) break-even move for a delta-hedged long gamma position.\n\nThe hedge breaks even when |dS| = S * sigma_implied * sqrt(dt).\n\n>>> round(float(breakeven_move(0.20, 100, 1 / 252)), 3)\n1.26",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma_implied": {
+      "description": "implied volatility [decimal per square-root year]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "dt": {
+      "description": "time step [years]"
+     }
+    },
+    "required": [
+     "sigma_implied",
+     "S",
+     "dt"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "brier_score",
+   "description": "[Computational Intelligence] Mean squared error of probability forecasts for 0/1 outcomes; 0 is perfect.\n\n>>> brier_score([1.0, 0.0], [1, 0])\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "probabilities": {
+      "description": "forecast probabilities [probability in [0, 1]]"
+     },
+     "outcomes": {
+      "description": "realised outcomes [0 or 1]"
+     }
+    },
+    "required": [
+     "probabilities",
+     "outcomes"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "brownian_increments",
+   "description": "[Stochastic Systems] Independent Brownian increments dW ~ N(0, dt) with dt = t / n_steps.\n\nReturns:\n    Array of shape (n_paths, n_steps).\n\n>>> brownian_increments(250, 1.0, 3, seed=0).shape\n(3, 250)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_steps": {
+      "type": "integer",
+      "description": "number of time steps [count]"
+     },
+     "t": {
+      "type": "number",
+      "description": "time horizon [years or steps]",
+      "default": 1.0
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 1
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "random generator seed [integer]",
+      "default": null
+     }
+    },
+    "required": [
+     "n_steps"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "call_from_put",
+   "description": "[Asset Pricing] Call price from put-call parity, C = P + S - K exp(-rT).\n\n>>> round(float(call_from_put(5.57, 100, 100, 0.05, 1)), 2)\n10.45",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "put": {
+      "description": "put price [currency]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "put",
+     "S",
+     "K",
+     "r",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "capm_expected_return",
+   "description": "[Asset Pricing] CAPM: E[R_i] = rf + beta * (E[R_m] - rf).\n\n>>> round(capm_expected_return(1.5, 0.03, 0.08), 4)\n0.105",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "beta_i": {
+      "type": "number",
+      "description": "asset beta to the market [dimensionless]"
+     },
+     "rf": {
+      "type": "number",
+      "description": "risk-free rate, same period as the returns [decimal per period]"
+     },
+     "market_return": {
+      "type": "number",
+      "description": "market return over the period [decimal]"
+     }
+    },
+    "required": [
+     "beta_i",
+     "rf",
+     "market_return"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "check_strategy",
+   "description": "[Research Methodology] Check a strategy's returns: Sharpe significance, deflation, drawdown, risk, Kelly, verdict.\n\nArgs:\n    returns: periodic strategy returns as decimals (0.01 = 1%), at least 10 values.\n    periods_per_year: 252 daily, 52 weekly, 12 monthly.\n    n_trials: how many strategy variants/parameters you tried before picking this one.\n    trials_sharpe_std: std of the ANNUALIZED Sharpe across your trials. Default: the\n        standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is\n        the spread of Sharpes from pure noise strategies of the same length.\n    risk_free: annual risk-free rate (decimal), subtracted from returns.\n    confidence: confidence for VaR/ES and for the minimum track record length.\n\nReturns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p,\npsr, dsr (None if n_trials == 1), min_track_record, max_drawdown,\nlongest_drawdown_periods, var/es (historical and parametric, fractions of capital),\nskew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons.\nA statistical check only, never proof.\n\n>>> import numpy as np\n>>> rng = np.random.default_rng(0)\n>>> res = check_strategy(rng.normal(0.0, 0.01, 500))\n>>> res[\"verdict\"] in (\"no evidence of edge\", \"promising but unproven\", \"edge looks real\")\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "type": "array",
+      "description": "periodic strategy returns as decimals (0.01 = 1%), at least 10 values. series of per-period returns, decimals [decimal]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "252 daily, 52 weekly, 12 monthly. observations per year [count]",
+      "default": 252
+     },
+     "n_trials": {
+      "type": "integer",
+      "description": "how many strategy variants/parameters you tried before picking this one. number of strategies or configurations tried [count]",
+      "default": 1
+     },
+     "trials_sharpe_std": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "std of the ANNUALIZED Sharpe across your trials. Default: the standard error of this series' Sharpe, 1/sqrt(n_obs - 1) per period, which is the spread of Sharpes from pure noise strategies of the same length. standard deviation of per-period Sharpe across trials [dimensionless]",
+      "default": null
+     },
+     "risk_free": {
+      "type": "number",
+      "description": "annual risk-free rate (decimal), subtracted from returns. risk-free rate per period [decimal per period]",
+      "default": 0.0
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence for VaR/ES and for the minimum track record length. Returns a dict with n_obs, ann_return, ann_vol, sharpe, sharpe_t, sharpe_p, psr, dsr (None if n_trials == 1), min_track_record, max_drawdown, longest_drawdown_periods, var/es (historical and parametric, fractions of capital), skew, kurtosis (raw), kelly_full, kelly_half, verdict and reasons. A statistical check only, never proof. confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "christoffersen_test",
+   "description": "[Risk Analytics] Christoffersen independence test: do VaR exceptions cluster? (LR, chi-squared 1.)\n\nArgs:\n    hits: 0/1 series, 1 where the loss exceeded VaR.\n\n>>> christoffersen_test([0] * 45 + [1] * 5 + [0] * 50)[\"p_value\"] < 0.001\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "hits": {
+      "description": "0/1 series, 1 where the loss exceeded VaR. VaR exception indicator [0 or 1]"
+     }
+    },
+    "required": [
+     "hits"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "classification_metrics",
+   "description": "[Computational Intelligence] Confusion counts, accuracy, precision, recall and F1 for 0/1 labels.\n\n>>> classification_metrics([1, 0, 0, 0], [0, 0, 0, 0])[\"accuracy\"]\n0.75",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "y_true": {
+      "description": "true labels [0 or 1]"
+     },
+     "y_pred": {
+      "description": "predicted values or labels [same units as y (0 or 1 for classification)]"
+     }
+    },
+    "required": [
+     "y_true",
+     "y_pred"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "coint_test",
+   "description": "[Financial Econometrics] Engle-Granger cointegration test: OLS ln A = c + beta ln B, then ADF on the residual\njudged against MacKinnon cointegration critical values (not ordinary ADF ones).\n\nReturns dict: stat, crit (1%, 5%, 10%), beta, cointegrated_5pct (bool).\n\n>>> rng = np.random.default_rng(3); b = np.cumsum(rng.normal(size=500))\n>>> coint_test(b + rng.normal(size=500), b)[\"cointegrated_5pct\"]\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "log_a": {
+      "description": "log price of asset A [log currency]"
+     },
+     "log_b": {
+      "description": "log price of asset B [log currency]"
+     },
+     "lags": {
+      "type": "integer",
+      "description": "number of lags [count]",
+      "default": 0
+     }
+    },
+    "required": [
+     "log_a",
+     "log_b"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "condition_number",
+   "description": "[Mathematical Methods] kappa = lambda_max / lambda_min of a symmetric matrix.\n\nReturns inf if the matrix is singular. A large kappa means the inverse\namplifies small errors in the data by about kappa.\n\n>>> round(condition_number([[1, 0.99], [0.99, 1]]), 1)\n199.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "conditional_entropy",
+   "description": "[Foundations] H(Y | X) for a joint table with X along rows and Y along columns.\n\n>>> conditional_entropy([[0.5, 0.0], [0.0, 0.5]])\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "joint": {
+      "description": "joint probability table [probabilities summing to 1]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "joint"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "constant_correlation_target",
+   "description": "[Portfolio Science] Target F: same variances as S, every pair has the average correlation.\n\n>>> constant_correlation_target([[1, 0.2], [0.2, 1]]).round(2).tolist()\n[[1.0, 0.2], [0.2, 1.0]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sample": {
+      "description": "sample covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sample"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "correlation",
+   "description": "[Financial Econometrics] Pearson correlation rho = Cov(X, Y) / (sigma_x sigma_y).\n\n>>> round(correlation([1, 2, 3], [2, 4, 6]), 6)\n1.0\n>>> round(correlation([-2, -1, 0, 1, 2], [4, 1, 0, 1, 4]), 6)  # Corr(X, X^2) = 0\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "observed series [any consistent unit]"
+     },
+     "y": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "target series [any consistent unit]"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "coupon_collector_expectation",
+   "description": "[Foundations] Expected rolls to see all n faces (coupon collector): n * (1 + 1/2 + ... + 1/n).\n\n>>> round(coupon_collector_expectation(6), 1)\n14.7",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer",
+      "description": "count [count]"
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "covariance_from_vols_corr",
+   "description": "[Mathematical Methods] Build Sigma from volatilities and a correlation matrix: D R D.\n\n>>> covariance_from_vols_corr([0.2, 0.2], [[1, 0.5], [0.5, 1]]).round(4).tolist()\n[[0.04, 0.02], [0.02, 0.04]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "vols": {
+      "description": "asset volatilities [decimal per period]"
+     },
+     "corr": {
+      "description": "correlation matrix [dimensionless]"
+     }
+    },
+    "required": [
+     "vols",
+     "corr"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "covariance_matrix",
+   "description": "[Mathematical Methods] Sample covariance matrix of asset returns.\n\nArgs:\n    returns: array of shape (T, N): T observations of N assets.\n    ddof: 1 for the unbiased estimator (default), 0 for the plain mean.\n\nReturns:\n    (N, N) symmetric matrix, Sigma_ij = Cov(r_i, r_j).\n\n>>> covariance_matrix([[1, 2], [2, 4], [3, 6]]).round(2).tolist()\n[[1.0, 2.0], [2.0, 4.0]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "array of shape (T, N): T observations of N assets. series of per-period returns, decimals [decimal]"
+     },
+     "ddof": {
+      "type": "integer",
+      "description": "1 for the unbiased estimator (default), 0 for the plain mean. delta degrees of freedom [0 or 1]",
+      "default": 1
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "d1_d2",
+   "description": "[Asset Pricing] Black-Scholes d1 and d2.\n\nd1 = [ln(S/K) + (r - q + sigma^2/2) T] / (sigma sqrt(T)), d2 = d1 - sigma sqrt(T).\nq is a continuous dividend yield (Merton), default 0.\n\n>>> round(float(d1_d2(100, 100, 0.05, 0.2, 1)[0]), 2)\n0.35",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "deannualize_vol",
+   "description": "[Financial Econometrics] Inverse of annualize_vol: sigma / sqrt(periods).\n\n>>> round(deannualize_vol(0.1587), 4)\n0.01",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma_annual": {
+      "description": "annualised volatility [decimal per square-root year]"
+     },
+     "periods": {
+      "type": "integer",
+      "description": "number of observation periods [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "sigma_annual"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "deflated_sharpe_ratio",
+   "description": "[Research Methodology] Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of\n``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark).\n\nThis is significance after multiple testing. It does not prove the best\nstrategy is real, only that it is unlikely to be the lucky winner of n_trials.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sr": {
+      "type": "number",
+      "description": "observed per-period Sharpe ratio, not annualised [dimensionless]"
+     },
+     "n_trials": {
+      "type": "integer",
+      "description": "number of strategies or configurations tried [count]"
+     },
+     "sr_std": {
+      "type": "number",
+      "description": "standard deviation of per-period Sharpe across trials [dimensionless]"
+     },
+     "n_obs": {
+      "type": "integer",
+      "description": "number of observations [count]"
+     },
+     "skew": {
+      "type": "number",
+      "description": "skewness [dimensionless]",
+      "default": 0.0
+     },
+     "kurtosis": {
+      "type": "number",
+      "description": "raw kurtosis, 3 for a normal [dimensionless]",
+      "default": 3.0
+     }
+    },
+    "required": [
+     "sr",
+     "n_trials",
+     "sr_std",
+     "n_obs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "delta",
+   "description": "[Asset Pricing] Delta, dV/dS. Call: e^(-qT) N(d1). Put: e^(-qT) (N(d1) - 1).\n\n>>> round(float(delta(100, 100, 0.05, 0.2, 1)), 2)\n0.64",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "digital_option_price",
+   "description": "[Asset Pricing] Cash-or-nothing European option: payout * exp(-rT) N(±d2).\n\n>>> round(digital_option_price(100, 100, 0.05, 0.2, 1), 4)\n0.5323",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "q": {
+      "type": "number",
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     },
+     "payout": {
+      "type": "number",
+      "description": "cash paid if the option finishes in the money [currency]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "diversification_ratio",
+   "description": "[Portfolio Science] Weighted average volatility divided by portfolio volatility (Choueifaty). Long-only.\n\n>>> round(diversification_ratio([0.5, 0.5], [[0.04, 0], [0, 0.04]]), 4)\n1.4142",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "description": "portfolio weights [fraction of capital]"
+     },
+     "cov": {
+      "description": "covariance matrix [N by N matrix, squared return units per period]"
+     }
+    },
+    "required": [
+     "weights",
+     "cov"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "doubling_strategy_ruin_probability",
+   "description": "[Stochastic Systems] Probability that a double-after-loss strategy hits a bankroll it cannot\ncover: losing streaks of length k where first_bet * (2^k - 1) > bankroll.\nEach round ends with a win (+first_bet) or a wipe-out; in a fair game the\nexpected profit stays 0 (martingale), the rare wipe-out cancels the small wins.\n\nReturns the chance that one round ends in wipe-out.\n\n>>> round(doubling_strategy_ruin_probability(1023, 1.0, 0.5), 6)\n0.000977",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bankroll": {
+      "type": "number",
+      "description": "starting capital [currency]"
+     },
+     "first_bet": {
+      "type": "number",
+      "description": "initial stake [currency]",
+      "default": 1.0
+     },
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]",
+      "default": 0.5
+     }
+    },
+    "required": [
+     "bankroll"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "effective_number_of_assets",
+   "description": "[Portfolio Science] Inverse Herfindahl index of gross weights: 1 / sum(s_i^2), s_i = |w_i| / sum|w|.\n\n>>> effective_number_of_assets([0.25, 0.25, 0.25, 0.25])\n4.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "description": "portfolio weights [fraction of capital]"
+     }
+    },
+    "required": [
+     "weights"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "eigen_decomposition",
+   "description": "[Mathematical Methods] Eigenvalues (descending) and eigenvectors (columns) of a symmetric matrix.\n\nSigma = Q diag(lam) Q'.\n\n>>> lam, q = eigen_decomposition([[2, 0], [0, 1]])\n>>> lam.tolist()\n[2.0, 1.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "equality_constrained_quadratic",
+   "description": "[Mathematical Methods] Minimize 0.5 x'Qx - c'x subject to A x = b by solving the KKT system.\n\nArgs: Q (n,n) symmetric positive definite, c (n,), A (m,n), b (m,).\nReturns: (x, lam) with Qx - c + A'lam = 0 and Ax = b.\n\n>>> x, lam = equality_constrained_quadratic([[2,0],[0,2]], [0,0], [[1,1]], [1])\n>>> [round(float(v), 3) for v in x]\n[0.5, 0.5]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "Q": {
+      "description": "quadratic term matrix [objective units per squared unit of x]"
+     },
+     "c": {
+      "description": "linear term vector [objective units per unit of x]"
+     },
+     "A": {
+      "description": "constraint matrix [constraint units per unit of x]"
+     },
+     "b": {
+      "description": "constraint right-hand side [units of Ax]"
+     }
+    },
+    "required": [
+     "Q",
+     "c",
+     "A",
+     "b"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_duration",
+   "description": "[Computational Intelligence] Expected number of periods a regime lasts once entered: 1 / (1 - P_ii).\n\n>>> expected_duration([[0.9, 0.1], [0.2, 0.8]]).round(2).tolist()\n[10.0, 5.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "P": {
+      "description": "row-stochastic transition matrix [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "P"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_false_wins",
+   "description": "[Research Methodology] Expected number of fake winners: N * alpha.\n\n>>> expected_false_wins(20, 0.05)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_tests": {
+      "type": "number",
+      "description": "number of hypotheses tested [count]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "significance level [probability in [0, 1]]",
+      "default": 0.05
+     }
+    },
+    "required": [
+     "n_tests"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_fixed_points",
+   "description": "[Foundations] Expected number of cards in their own spot after a random shuffle of n cards.\n\nEach card sits in its own spot with probability 1/n, so the sum is n * 1/n = 1.\n\n>>> expected_fixed_points(52)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer",
+      "description": "count [count]"
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_max_sharpe",
+   "description": "[Research Methodology] SR0: the Sharpe the luckiest of N worthless tries is expected to show.\n\nSR0 = sr_std * [(1-g) * Phi^-1(1 - 1/N) + g * Phi^-1(1 - 1/(N e))], g = Euler gamma.\n\n>>> round(expected_max_sharpe(50, 0.5), 2)\n1.14",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_trials": {
+      "type": "integer",
+      "description": "number of strategies or configurations tried [count]"
+     },
+     "sr_std": {
+      "type": "number",
+      "description": "standard deviation of per-period Sharpe across trials [dimensionless]"
+     }
+    },
+    "required": [
+     "n_trials",
+     "sr_std"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_portfolio_pnl",
+   "description": "[Foundations] Expected P&L of a book = sum of weight * expected P&L per position.\n\n>>> expected_portfolio_pnl([1, 2], [100.0, 50.0])\n200.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "type": "array",
+      "description": "number or weight of each position [multiplier]"
+     },
+     "expected_pnls": {
+      "type": "array",
+      "description": "expected P&L per position [currency]"
+     }
+    },
+    "required": [
+     "weights",
+     "expected_pnls"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_sum",
+   "description": "[Foundations] E[X1 + ... + Xn] = sum of E[Xi], dependence does not matter.\n\n>>> expected_sum([1.0, 2.5, -0.5])\n3.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "means": {
+      "type": "array",
+      "description": "expected value of each term [unit of X]"
+     }
+    },
+    "required": [
+     "means"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "expected_trials_until_success",
+   "description": "[Foundations] Expected number of independent trials until the first success: 1 / p.\n\nDerived with total expectation: E = 1 + (1 - p) E.\n\n>>> expected_trials_until_success(1 / 6)\n6.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "p"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "f1_score",
+   "description": "[Computational Intelligence] F1 = 2PR / (P + R), the harmonic mean of precision and recall.\n\n>>> round(f1_score(8, 2, 8), 3)\n0.615",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tp": {
+      "type": "number",
+      "description": "true positives [count]"
+     },
+     "fp": {
+      "type": "number",
+      "description": "false positives [count]"
+     },
+     "fn": {
+      "type": "number",
+      "description": "false negatives [count]"
+     }
+    },
+    "required": [
+     "tp",
+     "fp",
+     "fn"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "fama_french_expected_excess",
+   "description": "[Asset Pricing] Model excess return: alpha + b*MKT + s*SMB + h*HML (error term has mean 0).\n\n>>> round(fama_french_expected_excess(0.0, 1.0, 0.5, 0.3, 0.06, 0.02, 0.03), 4)\n0.079",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "alpha_i": {
+      "type": "number",
+      "description": "asset's abnormal return [decimal per period]"
+     },
+     "b": {
+      "type": "number",
+      "description": "market factor loading [dimensionless]"
+     },
+     "s": {
+      "type": "number",
+      "description": "size factor loading [dimensionless]"
+     },
+     "h": {
+      "type": "number",
+      "description": "value factor loading [dimensionless]"
+     },
+     "mkt": {
+      "type": "number",
+      "description": "market excess factor return or loading [decimal or dimensionless]"
+     },
+     "smb": {
+      "type": "number",
+      "description": "size factor return or loading [decimal or dimensionless]"
+     },
+     "hml": {
+      "type": "number",
+      "description": "value factor return or loading [decimal or dimensionless]"
+     }
+    },
+    "required": [
+     "alpha_i",
+     "b",
+     "s",
+     "h",
+     "mkt",
+     "smb",
+     "hml"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "fit_gaussian_hmm",
+   "description": "[Computational Intelligence] Fit a Gaussian HMM with Baum-Welch (EM). Returns (P, means, stds, log_likelihood).\n\nStates are sorted by mean, lowest first. Fit on past data only, then call\n``hmm_filter`` on new data.\n\n>>> rng = np.random.default_rng(0)\n>>> x = np.r_[rng.normal(0, 0.01, 300), rng.normal(0, 0.05, 300)]\n>>> P, mu, sd, ll = fit_gaussian_hmm(x, 2)\n>>> bool(sd.max() > 2 * sd.min())\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "n_states": {
+      "type": "integer",
+      "description": "number of hidden states [count]",
+      "default": 2
+     },
+     "n_iter": {
+      "type": "integer",
+      "description": "number of EM iterations [count]",
+      "default": 100
+     },
+     "seed": {
+      "type": "integer",
+      "description": "random generator seed [integer]",
+      "default": 0
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gamblers_ruin_unfair",
+   "description": "[Stochastic Systems] P(reach target before 0) for +1/-1 bets with win probability p.\nEquals start/target when p = 0.5.\n\n>>> round(gamblers_ruin_unfair(30, 100, 0.5), 4)\n0.3",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "integer",
+      "description": "starting capital in bet units [count]"
+     },
+     "target": {
+      "type": "integer",
+      "description": "goal capital in bet units [count]"
+     },
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "start",
+     "target",
+     "p"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gamblers_ruin_win_probability",
+   "description": "[Stochastic Systems] Fair game, stop at 0 or target: P(reach target) = start / target.\n\n>>> gamblers_ruin_win_probability(30, 100)\n0.3",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "number",
+      "description": "starting capital in bet units [count]"
+     },
+     "target": {
+      "type": "number",
+      "description": "goal capital in bet units [count]"
+     }
+    },
+    "required": [
+     "start",
+     "target"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gamma",
+   "description": "[Asset Pricing] Gamma, d2V/dS2 = pdf(d1) / (S sigma sqrt(T)). Same for call and put.\n\n>>> round(float(gamma(100, 100, 0.05, 0.2, 1)), 4)\n0.0188",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gamma_pnl",
+   "description": "[Asset Pricing] Gamma P&L of a delta-hedged option over dt years.\n\nP&L ~ 0.5 * Gamma * S^2 * (sigma_realized^2 - sigma_implied^2) * dt.\n\n>>> round(float(gamma_pnl(0.0188, 100, 0.30, 0.20, 1 / 252)), 4)\n0.0187",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "gamma_": {
+      "description": "option gamma [delta per unit of spot]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "realized_vol": {
+      "description": "realised volatility [decimal per square-root year]"
+     },
+     "implied_vol_": {
+      "description": "implied volatility [decimal per square-root year]"
+     },
+     "dt": {
+      "description": "time step [years]"
+     }
+    },
+    "required": [
+     "gamma_",
+     "S",
+     "realized_vol",
+     "implied_vol_",
+     "dt"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garch_forecast",
+   "description": "[Financial Econometrics] Variance forecasts for steps 1..horizon given the one-step variance var_now.\n\nE[sigma_{t+h}^2] = V + (alpha+beta)^(h-1) (var_now - V), V = long-run variance.\nStep 1 equals var_now.\n\n>>> garch_forecast(0.1, 0.1, 0.8, 2.0, 2).round(2).tolist()\n[2.0, 1.9]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "omega": {
+      "type": "number",
+      "description": "GARCH constant [variance units]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
+     },
+     "beta": {
+      "type": "number",
+      "description": "GARCH coefficient, weight on the last variance [dimensionless]"
+     },
+     "var_now": {
+      "type": "number",
+      "description": "current conditional variance [squared decimal return]"
+     },
+     "horizon": {
+      "type": "integer",
+      "description": "forecast horizon [periods]"
+     }
+    },
+    "required": [
+     "omega",
+     "alpha",
+     "beta",
+     "var_now",
+     "horizon"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garch_long_run_variance",
+   "description": "[Financial Econometrics] omega / (1 - alpha - beta). Requires alpha + beta < 1.\n\n>>> round(garch_long_run_variance(0.1, 0.1, 0.8), 6)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "omega": {
+      "type": "number",
+      "description": "GARCH constant [variance units]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
+     },
+     "beta": {
+      "type": "number",
+      "description": "GARCH coefficient, weight on the last variance [dimensionless]"
+     }
+    },
+    "required": [
+     "omega",
+     "alpha",
+     "beta"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garch_neg_loglik",
+   "description": "[Financial Econometrics] Gaussian negative log-likelihood of GARCH(1,1). Pass to scipy.optimize.minimize to fit.\n\nparams = (omega, alpha, beta).\n\n>>> garch_neg_loglik((0.1, 0.1, 0.8), [0.5, -0.5, 0.2]) > 0\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "params": {
+      "description": "(omega, alpha, beta) [variance units, dimensionless, dimensionless]"
+     },
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     }
+    },
+    "required": [
+     "params",
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garch_next_variance",
+   "description": "[Financial Econometrics] sigma_t^2 = omega + alpha eps_{t-1}^2 + beta sigma_{t-1}^2.\n\n>>> round(garch_next_variance(0.1, 0.1, 0.8, 1.0, 1.0), 2)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "omega": {
+      "type": "number",
+      "description": "GARCH constant [variance units]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
+     },
+     "beta": {
+      "type": "number",
+      "description": "GARCH coefficient, weight on the last variance [dimensionless]"
+     },
+     "eps_prev": {
+      "type": "number",
+      "description": "previous innovation [decimal return]"
+     },
+     "var_prev": {
+      "type": "number",
+      "description": "previous conditional variance [squared decimal return]"
+     }
+    },
+    "required": [
+     "omega",
+     "alpha",
+     "beta",
+     "eps_prev",
+     "var_prev"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garch_variance_path",
+   "description": "[Financial Econometrics] Conditional variances sigma_t^2 for each return (residual eps_t = r_t, zero mean).\n\npath[0] = init_var (default: sample variance); path[t] uses r[t-1] and path[t-1].\n\n>>> garch_variance_path([0.0, 0.0], 0.1, 0.1, 0.8, init_var=1.0).round(2).tolist()\n[1.0, 0.9]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "omega": {
+      "type": "number",
+      "description": "GARCH constant [variance units]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "ARCH coefficient, weight on the last squared shock [dimensionless]"
+     },
+     "beta": {
+      "type": "number",
+      "description": "GARCH coefficient, weight on the last variance [dimensionless]"
+     },
+     "init_var": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "initial conditional variance [squared decimal return]",
+      "default": null
+     }
+    },
+    "required": [
+     "returns",
+     "omega",
+     "alpha",
+     "beta"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "garman_klass_volatility",
+   "description": "[Market Dynamics] Garman-Klass (1980): 0.5 ln(H/L)^2 - (2 ln 2 - 1) ln(C/O)^2, averaged over bars.\n\n>>> round(garman_klass_volatility([100], [101], [99], [100], 252), 4)\n0.2245",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "open_": {
+      "description": "bar open [currency]"
+     },
+     "high": {
+      "description": "bar high [currency]"
+     },
+     "low": {
+      "description": "bar low [currency]"
+     },
+     "close": {
+      "description": "bar close [currency]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "observations per year [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "open_",
+     "high",
+     "low",
+     "close"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gbm_expected_price",
+   "description": "[Stochastic Systems] E[S_t] = S0 * exp(mu t).\n\n>>> round(gbm_expected_price(100, 0.1, 1.0), 4)\n110.5171",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "s0": {
+      "type": "number",
+      "description": "initial price or state [currency or state units]"
+     },
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "t": {
+      "type": "number",
+      "description": "time horizon [years or steps]"
+     }
+    },
+    "required": [
+     "s0",
+     "mu",
+     "t"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gbm_log_drift",
+   "description": "[Stochastic Systems] Drift of ln S: mu - sigma^2 / 2 (the typical growth rate).\n\n>>> round(gbm_log_drift(0.10, 0.20), 4)\n0.08",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "mu",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gbm_terminal_price",
+   "description": "[Stochastic Systems] Exact GBM solution: S_t = S0 * exp((mu - sigma^2/2) t + sigma W_t).\n\nAlways positive when s0 > 0.\n\n>>> round(float(gbm_terminal_price(100, 0.1, 0.2, 1.0, 0.0)), 4)\n108.3287",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "s0": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "initial price or state [currency or state units]"
+     },
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     },
+     "t": {
+      "type": "number",
+      "description": "time horizon [years or steps]"
+     },
+     "w_t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "Brownian motion value W_t [square-root time]"
+     }
+    },
+    "required": [
+     "s0",
+     "mu",
+     "sigma",
+     "t",
+     "w_t"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "gd_converges",
+   "description": "[Mathematical Methods] True if gradient descent converges on L = 0.5*curvature*theta^2.\n\nEach step multiplies theta by (1 - lr*curvature); it shrinks only if |.| < 1.\n\n>>> gd_converges(0.5, 2.0), gd_converges(1.5, 2.0)\n(True, False)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "lr": {
+      "type": "number",
+      "description": "learning rate [parameter units squared per objective unit]"
+     },
+     "curvature": {
+      "type": "number",
+      "description": "second derivative of the quadratic objective [objective units per parameter squared]"
+     }
+    },
+    "required": [
+     "lr",
+     "curvature"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "geometric_pmf",
+   "description": "[Foundations] P(first success on trial k) = (1 - p)^(k-1) p, k = 1, 2, ...\n\n>>> round(geometric_pmf(1, 1 / 6), 4)\n0.1667",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "k": {
+      "type": "integer",
+      "description": "count or index [count]"
+     },
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "k",
+     "p"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "half_life",
+   "description": "[Financial Econometrics] Half-life in bars of a spread with ds_t = lambda * s_{t-1} + e_t.\n\nDiscrete truth: s_t = (1 + lambda) s_{t-1}, so the half-life is\n-ln 2 / ln(1 + lambda) for -1 < lambda < 0. The continuous-time shortcut\n-ln 2 / lambda is only close for small lambda (a series halving every bar,\nlambda = -0.5, has half-life exactly 1, not 1.386).\nFor -2 < lambda <= -1 the spread flips sign each bar while shrinking; the\nhalf-life is then that of its amplitude, ln 2 / -ln|1 + lambda| (0 at\nlambda = -1). lambda >= 0 or lambda <= -2 is not mean-reverting: ValueError.\n\n>>> round(half_life(-0.05), 1)\n13.5\n>>> half_life(-0.5)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "lam": {
+      "type": "number",
+      "description": "mean reversion speed, negative when reverting [per bar]"
+     }
+    },
+    "required": [
+     "lam"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "half_life_from_series",
+   "description": "[Financial Econometrics] Estimate lambda from the spread, then return its half-life (inf if not reverting).\n\n>>> round(half_life_from_series(0.9 ** np.arange(50)), 1)\n6.6",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "s": {
+      "description": "spread series [any consistent unit]"
+     }
+    },
+    "required": [
+     "s"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "half_spread_cost_bps",
+   "description": "[Market Dynamics] Cost of crossing the spread once (half the spread), in bps.\n\nA round trip (buy at ask, sell at bid) costs the full spread.\n\n>>> round(float(half_spread_cost_bps(99.98, 100.02)), 6)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bid": {
+      "description": "best bid [currency]"
+     },
+     "ask": {
+      "description": "best ask [currency]"
+     }
+    },
+    "required": [
+     "bid",
+     "ask"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "hedge_ratio",
+   "description": "[Financial Econometrics] OLS fit ln A = c + beta ln B. Returns (beta, intercept).\n\n>>> b, c = hedge_ratio([1, 2, 3], [0.5, 1, 1.5]); round(b, 3)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "log_a": {
+      "description": "log price of asset A [log currency]"
+     },
+     "log_b": {
+      "description": "log price of asset B [log currency]"
+     }
+    },
+    "required": [
+     "log_a",
+     "log_b"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "historical_expected_shortfall",
+   "description": "[Risk Analytics] Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for any sample size.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "historical_var",
+   "description": "[Risk Analytics] Historical value at risk: minus the empirical (1 - confidence) quantile (linear interpolation).\n\nRefuses samples with less than one expected observation in the tail.\n\n>>> round(historical_var([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.0215",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "hmm_filter",
+   "description": "[Computational Intelligence] Filtered state probabilities P(s_t | r_1..r_t) for a Gaussian HMM.\n\nUses only returns up to t, so there is no look-ahead. (Smoothed or Viterbi\nlabels use the whole sample and must not be used to trade.)\n\n>>> p = hmm_filter([0.01, -0.05], [[0.9, 0.1], [0.1, 0.9]], [0.01, -0.04], [0.01, 0.03])\n>>> bool(p[1, 1] > p[1, 0])\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "P": {
+      "description": "row-stochastic transition matrix [probability in [0, 1]]"
+     },
+     "means": {
+      "description": "state mean returns [decimal per period]"
+     },
+     "stds": {
+      "description": "state standard deviations [decimal per period]"
+     },
+     "init": {
+      "description": "initial state probabilities [probabilities summing to 1]",
+      "default": null
+     }
+    },
+    "required": [
+     "returns",
+     "P",
+     "means",
+     "stds"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "holm_adjust",
+   "description": "[Research Methodology] Holm step-down adjusted p-values: controls the family-wise error under any dependence.\n\n>>> [round(x, 3) for x in holm_adjust([0.01, 0.04, 0.03])]\n[0.03, 0.06, 0.06]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p_values": {
+      "description": "raw p-values [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "p_values"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "implementation_shortfall",
+   "description": "[Market Dynamics] Shortfall = paper P&L - real P&L, as a cost in currency (positive = you lost).\n\nside is \"buy\" or \"sell\". Paper trade: the whole order at decision_price.\nReal trade: the fills. Unfilled quantity (if total_quantity is larger than\nthe filled amount) is charged against final_price (opportunity cost).\n\n>>> round(implementation_shortfall(\"buy\", 100, [100.1, 100.3], [50, 50]), 6)\n20.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "side": {
+      "type": "string",
+      "description": "trade direction, 'buy' or 'sell' (or +1 / -1) [text]"
+     },
+     "decision_price": {
+      "type": "number",
+      "description": "price when the trade was decided [currency]"
+     },
+     "fill_prices": {
+      "description": "price of each fill [currency]"
+     },
+     "fill_quantities": {
+      "description": "size of each fill [units]"
+     },
+     "total_quantity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "intended order size [units]",
+      "default": null
+     },
+     "final_price": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "price at the end of the evaluation window [currency]",
+      "default": null
+     }
+    },
+    "required": [
+     "side",
+     "decision_price",
+     "fill_prices",
+     "fill_quantities"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "implied_vol",
+   "description": "[Asset Pricing] Implied volatility: the sigma with BS(sigma) = market price (Brent root find).\n\nRaises ValueError if the price is outside no-arbitrage bounds.\nIf the root lies above ``hi`` the upper bracket is doubled (up to a vol of\n1000, i.e. 100000%), so very high vols such as 6.0 round-trip.\n``q`` is the continuous dividend yield (default 0).\n\n>>> round(implied_vol(10.4506, 100, 100, 0.05, 1), 3)\n0.2",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "price": {
+      "description": "observed option price [currency]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "lo": {
+      "type": "number",
+      "description": "lower search bound for volatility [decimal per square-root year]",
+      "default": 1e-06
+     },
+     "hi": {
+      "type": "number",
+      "description": "upper search bound for volatility [decimal per square-root year]",
+      "default": 5.0
+     },
+     "q": {
+      "type": "number",
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "price",
+     "S",
+     "K",
+     "r",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "is_positive_semidefinite",
+   "description": "[Mathematical Methods] True if the symmetric matrix has no eigenvalue below -tol.\n\nA covariance matrix must pass: w' Sigma w is a variance, so it cannot be negative.\n\n>>> is_positive_semidefinite([[1, 0.5], [0.5, 1]])\nTrue\n>>> is_positive_semidefinite([[1, 2], [2, 1]])\nFalse",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     },
+     "tol": {
+      "type": "number",
+      "description": "numerical convergence tolerance [absolute]",
+      "default": 1e-10
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ito_diffusion",
+   "description": "[Stochastic Systems] Coefficient of dW in df: sigma * f_x.\n\n>>> float(ito_diffusion(2.0, 0.5))\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "f_x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "first derivative of f in x [unit of f per unit of x]"
+     },
+     "sigma": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "f_x",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ito_drift",
+   "description": "[Stochastic Systems] Drift of df under dX = mu dt + sigma dW: f_t + mu f_x + 1/2 sigma^2 f_xx.\n\nHere mu and sigma are the absolute drift and diffusion of X.\n\n>>> float(ito_drift(0.0, 1.0, 0.0, 0.1, 0.2))\n0.1",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "f_t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "derivative of f in time [unit of f per unit time]"
+     },
+     "f_x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "first derivative of f in x [unit of f per unit of x]"
+     },
+     "f_xx": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "second derivative of f in x [unit of f per squared unit of x]"
+     },
+     "mu": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "drift or expected return [decimal per year]"
+     },
+     "sigma": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "f_t",
+     "f_x",
+     "f_xx",
+     "mu",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ito_log_drift",
+   "description": "[Stochastic Systems] Ito applied to f = ln S for dS = mu S dt + sigma S dW.\nWith f_x = 1/S, f_xx = -1/S^2 the drift of d(ln S) is mu - sigma^2/2.\n\n>>> round(ito_log_drift(0.10, 0.20), 4)\n0.08",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "mu",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "js_divergence",
+   "description": "[Foundations] Jensen-Shannon divergence: mean KL divergence of p and q from their midpoint.\n\nSymmetric and finite; at most 1 bit for base 2.\n\n>>> js_divergence([1.0, 0.0], [0.0, 1.0])\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "description": "first probability distribution [probabilities summing to 1]"
+     },
+     "q": {
+      "description": "second probability distribution [probabilities summing to 1]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "p",
+     "q"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "kelly_bet_fraction",
+   "description": "[Portfolio Science] Kelly for a bet: f* = (b*p - q) / b with q = 1 - p, b = net odds.\n\nNegative result means no edge (do not bet).\n\n>>> round(kelly_bet_fraction(0.55, 1.0), 4)\n0.1",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]"
+     },
+     "b": {
+      "type": "number",
+      "description": "net odds received on a win [multiple of the stake]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "p"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "kelly_continuous",
+   "description": "[Portfolio Science] Kelly leverage for a continuous asset: f* = (mu - rf) / sigma^2.\n\n>>> round(kelly_continuous(0.10, 0.02, 0.20), 4)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "rf": {
+      "type": "number",
+      "description": "risk-free rate, same period as the returns [decimal per period]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "mu",
+     "rf",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "kl_divergence",
+   "description": "[Foundations] Relative entropy D(p || q) = sum p log(p / q). Infinite if q is 0 where p is not.\n\n>>> kl_divergence([0.5, 0.5], [0.5, 0.5])\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "p": {
+      "description": "first probability distribution [probabilities summing to 1]"
+     },
+     "q": {
+      "description": "second probability distribution [probabilities summing to 1]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "p",
+     "q"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "kupiec_test",
+   "description": "[Risk Analytics] Kupiec proportion-of-failures test of VaR coverage (likelihood ratio, chi-squared 1).\n\nNull: the exception probability is 1 - confidence. Low power in short samples.\n\n>>> round(kupiec_test(5, 100, 0.95)[\"stat\"], 6)\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "exceptions": {
+      "type": "integer",
+      "description": "number of VaR exceptions [count]"
+     },
+     "n_obs": {
+      "type": "integer",
+      "description": "number of observations [count]"
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "exceptions",
+     "n_obs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "lag_signal",
+   "description": "[Research Methodology] Shift a signal forward in time so it is traded only after it is known.\n\nSignal at t becomes the position at t + lag. The first ``lag`` positions are 0.\n\n>>> lag_signal([1, -1, 1]).tolist()\n[0.0, 1.0, -1.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "signal": {
+      "description": "position signal [fraction of capital]"
+     },
+     "lag": {
+      "type": "integer",
+      "description": "lag [periods]",
+      "default": 1
+     }
+    },
+    "required": [
+     "signal"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "lagrange_max_product",
+   "description": "[Mathematical Methods] Maximize x*y subject to x + y = total.\n\nLagrange: y = lam, x = lam, so x = y = total/2.\nReturns: (x, y, max product).\n\n>>> lagrange_max_product(10.0)\n(5.0, 5.0, 25.0)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "total": {
+      "type": "number",
+      "description": "required sum of x and y [unit of x]"
+     }
+    },
+    "required": [
+     "total"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ledoit_wolf_covariance",
+   "description": "[Portfolio Science] Ledoit-Wolf shrunk covariance (toward scaled identity) and its delta.\n\n>>> import numpy as np\n>>> x = np.random.default_rng(0).normal(size=(30, 10))\n>>> sig, delta = ledoit_wolf_covariance(x)\n>>> sig.shape\n(10, 10)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ledoit_wolf_intensity",
+   "description": "[Portfolio Science] Ledoit-Wolf (2004) shrinkage intensity toward the scaled identity.\n\nUses the (T, N) returns. Returns delta in [0, 1]. Higher when there is\nlittle data relative to the number of assets.\n\n>>> import numpy as np\n>>> x = np.random.default_rng(0).normal(size=(30, 10))\n>>> 0.0 <= ledoit_wolf_intensity(x) <= 1.0\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ljung_box",
+   "description": "[Financial Econometrics] Ljung-Box Q = n(n+2) sum rho_k^2/(n-k), chi-squared with `lags` degrees of freedom.\n\nNull: no autocorrelation up to `lags`. For residuals of a fitted model the\ndegrees of freedom would need reducing; this function does not do that.\n\n>>> ljung_box([1, -1] * 20, 1)[\"p_value\"] < 0.001\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "description": "observed series [any consistent unit]"
+     },
+     "lags": {
+      "type": "integer",
+      "description": "number of lags [count]",
+      "default": 10
+     }
+    },
+    "required": [
+     "x"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "log_returns",
+   "description": "[Financial Econometrics] Log returns r_t = ln(P_t / P_{t-1}). They add up over time.\n\n>>> round(float(log_returns([100, 101])[0]), 5)\n0.00995",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prices": {
+      "description": "price series [currency]"
+     }
+    },
+    "required": [
+     "prices"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mackinnon_coint_crit",
+   "description": "[Financial Econometrics] MacKinnon (2010) finite-sample critical values for Engle-Granger, 2 variables, constant.\n\nPlain ADF values (-2.86 at 5%) are far too lenient for an OLS-fitted spread,\nbecause OLS picks the beta that makes the residual look as stationary as possible.\n\n>>> c = mackinnon_coint_crit(100); round(c[\"5%\"], 2)\n-3.4\n>>> round(mackinnon_coint_crit(10**6)[\"5%\"], 2)\n-3.34",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_obs": {
+      "type": "integer",
+      "description": "number of observations [count]"
+     }
+    },
+    "required": [
+     "n_obs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "max_drawdown",
+   "description": "[Risk Analytics] Largest peak-to-trough fall of an equity curve, as a positive fraction.\n\n>>> round(max_drawdown([100, 120, 90, 110, 80, 130]), 4)\n0.3333",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "equity": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "equity curve [currency or index level]"
+     }
+    },
+    "required": [
+     "equity"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "max_stable_learning_rate",
+   "description": "[Mathematical Methods] Largest lr for which descent converges on a quadratic with Hessian = curvature: 2/curvature.\n\n>>> max_stable_learning_rate(2.0)\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "curvature": {
+      "type": "number",
+      "description": "second derivative of the quadratic objective [objective units per parameter squared]"
+     }
+    },
+    "required": [
+     "curvature"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mean_reversion_speed",
+   "description": "[Financial Econometrics] lambda from  ds_t = lambda * s_{t-1} + c + e_t  (OLS). Negative means reverting.\n\n>>> s = 0.9 ** np.arange(50); round(mean_reversion_speed(s), 2)\n-0.1",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "s": {
+      "description": "spread series [any consistent unit]"
+     }
+    },
+    "required": [
+     "s"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mean_variance_weights",
+   "description": "[Portfolio Science] Markowitz weights w* = (1/gamma) * inv(Sigma) @ mu (no budget constraint).\n\nArgs: expected returns mu (n,), covariance (n,n), risk aversion gamma > 0.\nReturns: weights (n,).\n\n>>> [round(float(w), 2) for w in mean_variance_weights([0.1], [[0.04]], 2.0)]\n[1.25]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mu": {
+      "type": "array",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "cov": {
+      "description": "covariance matrix [N by N matrix, squared return units per period]"
+     },
+     "gamma": {
+      "type": "number",
+      "description": "risk aversion coefficient [1 / currency]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "mu",
+     "cov"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mean_variance_weights_budget",
+   "description": "[Portfolio Science] Mean-variance weights that sum to 1 (Lagrange on the budget).\n\nw = inv(S) (mu - lam*1) / gamma with lam chosen so sum(w) = 1.\n\n>>> [round(float(w), 2) for w in mean_variance_weights_budget([0.1, 0.1], [[0.04, 0], [0, 0.04]])]\n[0.5, 0.5]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mu": {
+      "type": "array",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "cov": {
+      "description": "covariance matrix [N by N matrix, squared return units per period]"
+     },
+     "gamma": {
+      "type": "number",
+      "description": "risk aversion coefficient [1 / currency]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "mu",
+     "cov"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mid_price",
+   "description": "[Market Dynamics] Mid price (bid + ask) / 2.\n\n>>> float(mid_price(99.98, 100.02))\n100.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bid": {
+      "description": "best bid [currency]"
+     },
+     "ask": {
+      "description": "best ask [currency]"
+     }
+    },
+    "required": [
+     "bid",
+     "ask"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "min_track_record_length",
+   "description": "[Research Methodology] Observations needed for the PSR to reach ``confidence`` (per-period SR).\n\nMinTRL = 1 + [1 - skew*SR + (kurtosis-1)/4 * SR^2] * (z_c / (SR - SR*))^2\n\nBailey & Lopez de Prado (2012). ``kurtosis`` is raw (3 = normal).\nReturns None when SR <= benchmark (no track record length is enough).\n\n>>> round(min_track_record_length(0.1, 0.0))\n273",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sr": {
+      "type": "number",
+      "description": "observed per-period Sharpe ratio [dimensionless]"
+     },
+     "sr_benchmark": {
+      "type": "number",
+      "description": "benchmark per-period Sharpe ratio [dimensionless]"
+     },
+     "skew": {
+      "type": "number",
+      "description": "skewness [dimensionless]",
+      "default": 0.0
+     },
+     "kurtosis": {
+      "type": "number",
+      "description": "raw kurtosis, 3 for a normal [dimensionless]",
+      "default": 3.0
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "sr",
+     "sr_benchmark"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "min_variance_weights",
+   "description": "[Portfolio Science] Fully-invested minimum variance weights: Sigma^-1 1 / (1' Sigma^-1 1).\n\nThese are the raw optimizer weights that explode when Sigma is ill-conditioned.\n\n>>> min_variance_weights([[0.04, 0], [0, 0.04]]).tolist()\n[0.5, 0.5]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "monte_carlo_option_price",
+   "description": "[Asset Pricing] European price by exact simulation of the terminal price, with its standard error.\n\nWith antithetic=True, n_paths is rounded down to pairs and the standard error\nis computed on pair averages (the independent units).\n\n>>> out = monte_carlo_option_price(100, 100, 0.05, 0.2, 1, 200_000, seed=1)\n>>> abs(out[\"price\"] - 10.4506) < 4 * out[\"std_error\"]\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 100000
+     },
+     "seed": {
+      "type": "integer",
+      "description": "random generator seed [integer]",
+      "default": 0
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "antithetic": {
+      "type": "boolean",
+      "description": "use antithetic variates [true or false]",
+      "default": true
+     },
+     "q": {
+      "type": "number",
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "mutual_information",
+   "description": "[Foundations] I(X; Y) = sum p(x,y) log[p(x,y) / (p(x) p(y))] for a joint probability table.\n\nPlug-in estimates from sample frequencies are biased upward in small samples.\n\n>>> mutual_information([[0.25, 0.25], [0.25, 0.25]])\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "joint": {
+      "description": "joint probability table [probabilities summing to 1]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "joint"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "newey_west_se",
+   "description": "[Financial Econometrics] OLS with Newey-West (Bartlett kernel) heteroskedasticity and autocorrelation robust errors.\n\nArgs:\n    X: (n,) or (n, k) regressors.\n    y: (n,) target.\n    lags: kernel bandwidth; 0 gives White's heteroskedasticity-robust errors.\nReturns coefficients and standard errors (no small-sample correction).\n\n>>> round(newey_west_se([1, 2, 3, 4, 5], [1, 2, 3, 4, 6], 1)[\"coef\"][1], 2)\n1.2",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "X": {
+      "description": "(n,) or (n, k) regressors. regressor matrix [any consistent unit]"
+     },
+     "y": {
+      "description": "(n,) target. target series [any consistent unit]"
+     },
+     "lags": {
+      "type": "integer",
+      "description": "kernel bandwidth; 0 gives White's heteroskedasticity-robust errors. Returns coefficients and standard errors (no small-sample correction). number of lags [count]"
+     },
+     "add_intercept": {
+      "type": "boolean",
+      "description": "include an intercept term [true or false]",
+      "default": true
+     }
+    },
+    "required": [
+     "X",
+     "y",
+     "lags"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "normal_coverage",
+   "description": "[Foundations] Probability a normal variable lands within k standard deviations of its mean.\n\n>>> round(normal_coverage(1), 3), round(normal_coverage(2), 3), round(normal_coverage(3), 3)\n(0.683, 0.954, 0.997)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "k": {
+      "type": "number",
+      "description": "count or index [count]"
+     }
+    },
+    "required": [
+     "k"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ols_beta",
+   "description": "[Financial Econometrics] OLS weights beta = (X'X)^-1 X'y, solved with least squares.\n\nArgs:\n    X: (n,) or (n, k) regressors.\n    y: (n,) target.\n    add_intercept: prepend a column of ones (first coefficient is the intercept).\nReturns:\n    Array of coefficients.\n\n>>> x = [1, 2, 3, 4]; y = [2, 4, 6, 8]\n>>> [round(float(b), 6) for b in ols_beta(x, y)]\n[2.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "X": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "(n,) or (n, k) regressors. regressor matrix [any consistent unit]"
+     },
+     "y": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "(n,) target. target series [any consistent unit]"
+     },
+     "add_intercept": {
+      "type": "boolean",
+      "description": "prepend a column of ones (first coefficient is the intercept). Returns: Array of coefficients. include an intercept term [true or false]",
+      "default": false
+     }
+    },
+    "required": [
+     "X",
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ols_beta_one_variable",
+   "description": "[Financial Econometrics] One-variable slope: beta = Cov(x, y) / Var(x).\n\n>>> round(ols_beta_one_variable([1, 2, 3, 4], [2, 4, 6, 8]), 6)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "observed series [any consistent unit]"
+     },
+     "y": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "target series [any consistent unit]"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ols_factor_loadings",
+   "description": "[Asset Pricing] OLS fit of R_i - rf = alpha + b*MKT + s*SMB + h*HML + eps.\n\nArgs:\n    excess_returns: shape (T,), asset return minus risk-free.\n    factors: shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML.\nReturns:\n    array [alpha, b_1, ..., b_k].\n\n>>> f = [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 1], [2, 1, 0]]\n>>> y = [0.01 + 1.0*a + 0.5*b + 0.2*c for a, b, c in f]\n>>> [round(float(v), 6) for v in ols_factor_loadings(y, f)]\n[0.01, 1.0, 0.5, 0.2]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "excess_returns": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "shape (T,), asset return minus risk-free. asset returns minus risk-free [decimal per period]"
+     },
+     "factors": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "shape (T, k) (or (T,) for one factor), e.g. columns MKT, SMB, HML. Returns: array [alpha, b_1, ..., b_k]. factor return matrix [decimal per period]"
+     }
+    },
+    "required": [
+     "excess_returns",
+     "factors"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "ols_fit",
+   "description": "[Financial Econometrics] Fit y = alpha + beta x. Returns (alpha, beta, r_squared).\n\n>>> a, b, r2 = ols_fit([1, 2, 3, 4], [3, 5, 7, 9])\n>>> round(a, 6), round(b, 6), round(r2, 6)\n(1.0, 2.0, 1.0)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "observed series [any consistent unit]"
+     },
+     "y": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "target series [any consistent unit]"
+     }
+    },
+    "required": [
+     "x",
+     "y"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "optimal_spread",
+   "description": "[Market Dynamics] Avellaneda-Stoikov total spread = gamma sigma^2 (T - t) + (2/gamma) ln(1 + gamma/k).\n\n>>> round(float(optimal_spread(0.1, 0.02, 1, 1.5)), 4)\n1.2908",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "gamma": {
+      "description": "risk aversion coefficient [1 / currency]"
+     },
+     "sigma": {
+      "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
+     },
+     "time_left": {
+      "description": "time remaining to the horizon, T - t [same time unit as sigma]"
+     },
+     "k": {
+      "description": "decay of fill intensity with quote distance [1 / currency]"
+     }
+    },
+    "required": [
+     "gamma",
+     "sigma",
+     "time_left",
+     "k"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "option_pnl_taylor",
+   "description": "[Asset Pricing] Option P&L ~ delta*dS + 0.5*gamma*dS^2 + theta*dt.\n\nArgs: greeks, price move d_s (float or array), time step dt (theta per unit dt).\nReturns: approximate P&L.\n\n>>> option_pnl_taylor(0.5, 0.1, -0.02, 2.0, 1.0)\n1.18",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "delta": {
+      "type": "number",
+      "description": "option delta [value per unit of spot]"
+     },
+     "gamma": {
+      "type": "number",
+      "description": "option gamma [delta per unit of spot]"
+     },
+     "theta": {
+      "type": "number",
+      "description": "option theta [currency per unit of dt]"
+     },
+     "d_s": {
+      "description": "price move [currency]"
+     },
+     "dt": {
+      "type": "number",
+      "description": "time step [years]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "delta",
+     "gamma",
+     "theta",
+     "d_s"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "parametric_es",
+   "description": "[Risk Analytics] Normal expected shortfall = sigma * phi(z) / (1 - c) * V.\n\n>>> round(parametric_es(0.02, 1_000_000, 0.95), -2)\n41300.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "type": "number",
+      "description": "volatility over the shortfall horizon [decimal per horizon]"
+     },
+     "value": {
+      "type": "number",
+      "description": "portfolio value [currency]"
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "sigma",
+     "value"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "parametric_var",
+   "description": "[Risk Analytics] Normal VaR = z * sigma * V (z = 1.645 at 95%; exact quantile used).\n\n>>> round(parametric_var(0.02, 1_000_000, 0.95), -2)\n32900.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "type": "number",
+      "description": "volatility over the VaR horizon [decimal per horizon]"
+     },
+     "value": {
+      "type": "number",
+      "description": "portfolio value [currency]"
+     },
+     "confidence": {
+      "type": "number",
+      "description": "confidence level [fraction in (0, 1)]",
+      "default": 0.95
+     }
+    },
+    "required": [
+     "sigma",
+     "value"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "parity_gap",
+   "description": "[Asset Pricing] Arbitrage gap (C - P) - (S - K exp(-rT)). Zero means no arbitrage.\n\nPositive: calls rich vs puts (sell call, buy put, buy stock, borrow).\nNegative: calls cheap vs puts (buy call, sell put, short stock, lend).\n\n>>> round(float(parity_gap(10.45, 5.57, 100, 100, 0.05, 1)), 2)\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "call": {
+      "description": "call price [currency]"
+     },
+     "put": {
+      "description": "put price [currency]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "call",
+     "put",
+     "S",
+     "K",
+     "r",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "parkinson_volatility",
+   "description": "[Market Dynamics] Parkinson (1980): sigma^2 = mean(ln(H/L)^2) / (4 ln 2).\n\n>>> round(parkinson_volatility([101], [99], 252), 4)\n0.1907",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "high": {
+      "description": "bar high [currency]"
+     },
+     "low": {
+      "description": "bar low [currency]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "observations per year [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "high",
+     "low"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pca_components",
+   "description": "[Mathematical Methods] Top-k principal components: (shares, loadings).\n\nloadings has shape (N, k); the sign is fixed so each column sums to >= 0.\n\n>>> shares, load = pca_components([[1, 0.5], [0.5, 1]], 1)\n>>> round(float(shares[0]), 2)\n0.75",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     },
+     "k": {
+      "type": "integer",
+      "description": "count or index [count]",
+      "default": 1
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pca_explained_variance",
+   "description": "[Mathematical Methods] Share of total variance of each principal component: lambda_k / sum(lambda).\n\n>>> pca_explained_variance([[1, 0.5], [0.5, 1]]).round(2).tolist()\n[0.75, 0.25]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "periods_for_t_stat",
+   "description": "[Research Methodology] Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2.\n\n>>> periods_for_t_stat(1.0, 2.0)\n4.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sharpe": {
+      "type": "number",
+      "description": "Sharpe ratio per period [dimensionless]"
+     },
+     "t_target": {
+      "type": "number",
+      "description": "target t statistic [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "sharpe"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "poisson_cdf",
+   "description": "[Foundations] P(K <= k) for a Poisson(lam), e.g. chance of at most k orders in an interval.\n\n>>> round(poisson_cdf(2, 3.0), 4)\n0.4232",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "k": {
+      "type": "integer",
+      "description": "count or index [count]"
+     },
+     "lam": {
+      "type": "number",
+      "description": "Poisson mean count [events per interval]"
+     }
+    },
+    "required": [
+     "k",
+     "lam"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "poisson_pmf",
+   "description": "[Foundations] Poisson P(K = k) = lam^k e^(-lam) / k!  (k scalar or array of ints >= 0).\n\n>>> round(poisson_pmf(2, 3.0), 4)\n0.224",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "k": {
+      "description": "count or index [count]"
+     },
+     "lam": {
+      "type": "number",
+      "description": "Poisson mean count [events per interval]"
+     }
+    },
+    "required": [
+     "k",
+     "lam"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "population_stability_index",
+   "description": "[Computational Intelligence] PSI = sum (a_i - e_i) ln(a_i / e_i) over quantile bins of the reference sample.\n\nA heuristic drift measure, not a test; its value depends on the binning.\nRaises if any bin is empty in either sample instead of substituting a small number.\n\n>>> population_stability_index(list(range(100)), list(range(100)))\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "expected": {
+      "description": "reference sample [any consistent unit]"
+     },
+     "actual": {
+      "description": "sample to compare [any consistent unit]"
+     },
+     "bins": {
+      "type": "integer",
+      "description": "number of histogram bins [count]",
+      "default": 10
+     }
+    },
+    "required": [
+     "expected",
+     "actual"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "portfolio_variance",
+   "description": "[Portfolio Science] Portfolio variance w' Sigma w.\n\n>>> round(portfolio_variance([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 4)\n0.03",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "description": "portfolio weights [fraction of capital]"
+     },
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "weights",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "portfolio_volatility",
+   "description": "[Portfolio Science] Portfolio volatility sqrt(w' Sigma w).\n\n>>> round(portfolio_volatility([0.5, 0.5], [[0.04, 0.02], [0.02, 0.04]]), 3)\n0.173",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "description": "portfolio weights [fraction of capital]"
+     },
+     "sigma": {
+      "description": "covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "weights",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "precision",
+   "description": "[Computational Intelligence] P = TP / (TP + FP): how often a 'yes' is right. Returns 0.0 if there are no 'yes'.\n\n>>> precision(8, 2)\n0.8",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tp": {
+      "type": "number",
+      "description": "true positives [count]"
+     },
+     "fp": {
+      "type": "number",
+      "description": "false positives [count]"
+     }
+    },
+    "required": [
+     "tp",
+     "fp"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "prob_at_least_one_false_win",
+   "description": "[Research Methodology] P(at least one false win) = 1 - (1 - alpha)^N.\n\n>>> round(prob_at_least_one_false_win(20, 0.05), 2)\n0.64",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_tests": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "number of hypotheses tested [count]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "significance level [probability in [0, 1]]",
+      "default": 0.05
+     }
+    },
+    "required": [
+     "n_tests"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "probabilistic_sharpe_ratio",
+   "description": "[Research Methodology] Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe).\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sr": {
+      "type": "number",
+      "description": "observed per-period Sharpe ratio, not annualised [dimensionless]"
+     },
+     "sr_benchmark": {
+      "type": "number",
+      "description": "benchmark per-period Sharpe ratio [dimensionless]"
+     },
+     "n_obs": {
+      "type": "integer",
+      "description": "number of observations [count]"
+     },
+     "skew": {
+      "type": "number",
+      "description": "skewness [dimensionless]",
+      "default": 0.0
+     },
+     "kurtosis": {
+      "type": "number",
+      "description": "raw kurtosis, 3 for a normal [dimensionless]",
+      "default": 3.0
+     }
+    },
+    "required": [
+     "sr",
+     "sr_benchmark",
+     "n_obs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "purged_kfold_splits",
+   "description": "[Research Methodology] K-fold splits of ordered data with contiguous test blocks, purging and an embargo.\n\nRemoves `purge` training points before each test block and `embargo` points\nafter it. Training data may come after the test block, so this measures\nmodel stability, not a tradable backtest.\n\n>>> [list(map(len, pair)) for pair in purged_kfold_splits(10, 5, 1, 1)]\n[[7, 2], [6, 2], [6, 2], [6, 2], [7, 2]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer",
+      "description": "count [count]"
+     },
+     "n_splits": {
+      "type": "integer",
+      "description": "number of folds [count]",
+      "default": 5
+     },
+     "purge": {
+      "type": "integer",
+      "description": "observations removed before the test block [count]",
+      "default": 0
+     },
+     "embargo": {
+      "type": "integer",
+      "description": "observations dropped after each test block [count]",
+      "default": 0
+     }
+    },
+    "required": [
+     "n"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "put_from_call",
+   "description": "[Asset Pricing] Put price from put-call parity, P = C - S + K exp(-rT).\n\n>>> round(float(put_from_call(10.45, 100, 100, 0.05, 1)), 2)\n5.57",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "call": {
+      "description": "call price [currency]"
+     },
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "call",
+     "S",
+     "K",
+     "r",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "quadratic_variation",
+   "description": "[Stochastic Systems] Sum of squared increments of a path. For Brownian motion this tends to t,\nwhich is the meaning of (dW)^2 = dt.\n\n>>> round(quadratic_variation([0.0, 1.0, 0.0]), 6)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "path": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "sampled path [state units]"
+     }
+    },
+    "required": [
+     "path"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "r_squared",
+   "description": "[Financial Econometrics] R^2 = 1 - SS_res / SS_tot.\n\n>>> r_squared([1, 2, 3], [1, 2, 3])\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "y": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "target series [any consistent unit]"
+     },
+     "y_pred": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "predicted values or labels [same units as y (0 or 1 for classification)]"
+     }
+    },
+    "required": [
+     "y",
+     "y_pred"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "random_walk_typical_distance",
+   "description": "[Stochastic Systems] Typical distance from the start (one standard deviation): sigma * sqrt(t).\n\n>>> float(random_walk_typical_distance(100))\n10.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "number of steps [count]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "standard deviation of one step [step units]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "t"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "random_walk_variance",
+   "description": "[Stochastic Systems] Variance of a random walk after t steps: Var = t * sigma^2.\n\nArgs:\n    t: number of steps (or time), >= 0.\n    sigma: standard deviation of one step, >= 0.\nReturns:\n    Variance of S_t - S_0.\n\n>>> float(random_walk_variance(100))\n100.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "t": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "number of steps (or time), >= 0. number of steps [count]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "standard deviation of one step, >= 0. Returns: Variance of S_t - S_0. standard deviation of one step [step units]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "t"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "realized_volatility",
+   "description": "[Market Dynamics] sqrt(mean(r^2) * periods_per_year): zero-mean realized volatility.\n\n>>> round(realized_volatility([0.01, -0.01], 252), 4)\n0.1587",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "observations per year [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "recall",
+   "description": "[Computational Intelligence] R = TP / (TP + FN): how many real winners you catch. Returns 0.0 if none exist.\n\n>>> recall(8, 8)\n0.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "tp": {
+      "type": "number",
+      "description": "true positives [count]"
+     },
+     "fn": {
+      "type": "number",
+      "description": "false negatives [count]"
+     }
+    },
+    "required": [
+     "tp",
+     "fn"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "required_sample_size",
+   "description": "[Foundations] Observations needed so that sigma / sqrt(n) equals target_se.\n\n>>> required_sample_size(1.0, 0.05)\n400.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "type": "number",
+      "description": "standard deviation of one observation [unit of the observations]"
+     },
+     "target_se": {
+      "type": "number",
+      "description": "target standard error [unit of the observations]"
+     }
+    },
+    "required": [
+     "sigma",
+     "target_se"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "reservation_price",
+   "description": "[Market Dynamics] Avellaneda-Stoikov reservation price r = s - q * gamma * sigma^2 * (T - t).\n\nLong inventory (q > 0) pushes r below the mid, so you sell more easily.\n\n>>> round(float(reservation_price(100, 5, 0.1, 2, 1)), 6)\n98.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mid": {
+      "description": "mid price [currency]"
+     },
+     "inventory": {
+      "description": "signed inventory held [units]"
+     },
+     "gamma": {
+      "description": "risk aversion coefficient [1 / currency]"
+     },
+     "sigma": {
+      "description": "mid-price volatility, absolute not percentage [currency per square-root time]"
+     },
+     "time_left": {
+      "description": "time remaining to the horizon, T - t [same time unit as sigma]"
+     }
+    },
+    "required": [
+     "mid",
+     "inventory",
+     "gamma",
+     "sigma",
+     "time_left"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "rho",
+   "description": "[Asset Pricing] Rho, dV/dr per 1.00 of rate.\n\n>>> round(float(rho(100, 100, 0.05, 0.2, 1)), 2)\n53.23",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "risk_contributions",
+   "description": "[Portfolio Science] Each asset's share of portfolio variance, w_i (Cov w)_i / (w' Cov w). Shares sum to 1.\n\n>>> [round(x, 2) for x in risk_contributions([0.5, 0.5], [[0.04, 0], [0, 0.01]])]\n[0.8, 0.2]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "weights": {
+      "description": "portfolio weights [fraction of capital]"
+     },
+     "cov": {
+      "description": "covariance matrix [N by N matrix, squared return units per period]"
+     }
+    },
+    "required": [
+     "weights",
+     "cov"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "risk_parity_weights",
+   "description": "[Portfolio Science] Long-only, fully invested weights with equal risk contributions.\n\nCyclical coordinate descent on the convex problem 0.5 x'Cx - (1/N) sum ln x_i,\nthen normalised. Raises if it does not converge.\n\n>>> [round(x, 4) for x in risk_parity_weights([[0.04, 0], [0, 0.01]])]\n[0.3333, 0.6667]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "cov": {
+      "description": "covariance matrix [N by N matrix, squared return units per period]"
+     },
+     "tol": {
+      "type": "number",
+      "description": "numerical convergence tolerance [absolute]",
+      "default": 1e-10
+     },
+     "max_iter": {
+      "type": "integer",
+      "description": "maximum iterations [count]",
+      "default": 10000
+     }
+    },
+    "required": [
+     "cov"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "rogers_satchell_volatility",
+   "description": "[Market Dynamics] Rogers-Satchell (1991): ln(H/C) ln(H/O) + ln(L/C) ln(L/O). Unaffected by drift.\n\n>>> rogers_satchell_volatility([100], [110], [100], [110], 252)\n0.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "open_": {
+      "description": "bar open [currency]"
+     },
+     "high": {
+      "description": "bar high [currency]"
+     },
+     "low": {
+      "description": "bar low [currency]"
+     },
+     "close": {
+      "description": "bar close [currency]"
+     },
+     "periods_per_year": {
+      "type": "number",
+      "description": "observations per year [count]",
+      "default": 252
+     }
+    },
+    "required": [
+     "open_",
+     "high",
+     "low",
+     "close"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "roll_spread",
+   "description": "[Market Dynamics] Roll (1984) effective spread: 2 sqrt(-Cov(dp_t, dp_{t-1})), in price units.\n\nRaises when the covariance is positive, where the model has no real solution.\n\n>>> round(roll_spread([100, 101, 100, 101, 100, 101]), 4)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prices": {
+      "description": "price series [currency]"
+     }
+    },
+    "required": [
+     "prices"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "round_trip_return",
+   "description": "[Portfolio Science] Compound a sequence of simple returns and return the total return.\n\n>>> round(round_trip_return(0.5, -0.5), 4)\n-0.25",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "description": "List of values."
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sample_standard_error",
+   "description": "[Foundations] Standard error of the mean of a sample (uses ddof=1).\n\n>>> round(sample_standard_error([1, 2, 3, 4, 5]), 4)\n0.7071",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "x": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "observed series [any consistent unit]"
+     }
+    },
+    "required": [
+     "x"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "scaled_identity_target",
+   "description": "[Portfolio Science] Target F = mean variance * identity (the Ledoit-Wolf 2004 target).\n\n>>> scaled_identity_target([[2, 1], [1, 4]]).tolist()\n[[3.0, 0.0], [0.0, 3.0]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sample": {
+      "description": "sample covariance matrix [squared return units]"
+     }
+    },
+    "required": [
+     "sample"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "shannon_entropy",
+   "description": "[Foundations] Shannon entropy H = -sum p log p, in bits for base 2.\n\n>>> shannon_entropy([0.5, 0.5])\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "probs": {
+      "description": "probabilities [probabilities summing to 1]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]",
+      "default": 2.0
+     }
+    },
+    "required": [
+     "probs"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sharpe_p_value",
+   "description": "[Research Methodology] Normal-approximation p-value for a Sharpe t-stat.\n\n>>> round(sharpe_p_value(1.0, 4), 4)\n0.0455",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sharpe": {
+      "type": "number",
+      "description": "Sharpe ratio per period [dimensionless]"
+     },
+     "periods": {
+      "type": "number",
+      "description": "number of observation periods [count]"
+     },
+     "two_sided": {
+      "type": "boolean",
+      "description": "use a two-sided test [true or false]",
+      "default": true
+     }
+    },
+    "required": [
+     "sharpe",
+     "periods"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sharpe_ratio",
+   "description": "[Portfolio Science] Sharpe ratio = mean(R - rf) / std(R) (sample std, per period).\n\n>>> round(sharpe_ratio([0.02, 0.0, 0.01, 0.03]), 4)\n1.1619",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "rf": {
+      "type": "number",
+      "description": "risk-free rate, same period as the returns [decimal per period]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sharpe_t_stat",
+   "description": "[Research Methodology] t-stat of a Sharpe ratio: t ~ SR * sqrt(T).\n\nSR and T must use the same period units (monthly SR with months,\nannual SR with years).\n\n>>> round(sharpe_t_stat(0.2, 36), 2)\n1.2\n>>> sharpe_t_stat(1.0, 4)\n2.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sharpe": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "Sharpe ratio per period [dimensionless, same period as `periods`]"
+     },
+     "periods": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "number of periods [count]"
+     }
+    },
+    "required": [
+     "sharpe",
+     "periods"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sharpe_t_stat_autocorr",
+   "description": "[Research Methodology] Sharpe t-stat adjusted for autocorrelation with a Newey-West (Bartlett) correction.\n\nThis corrects the standard error of the mean only; it ignores the estimation\nerror of the standard deviation that Lo (2002) also treats. The iid formula ignores serial correlation, which inflates t for\ntrending (positively autocorrelated) returns. Here\nt = SR * sqrt(T) / eta, eta = sqrt(1 + 2 * sum_{k=1..q} (1 - k/(q+1)) rho_k),\nwith sample autocorrelations rho_k and Bartlett weights (keeps eta positive).\nPositive autocorrelation gives eta > 1 and a smaller t than ``sharpe_t_stat``.\nSR is per period (mean / sample std).\n\nArgs:\n    returns: per-period returns.\n    max_lag: q, number of autocorrelation lags (default int(T ** (1/3))).\n\n>>> r = 0.01 + 0.02 * np.sin(np.arange(60) / 3.0)  # smooth, trending returns\n>>> sharpe_t_stat_autocorr(r) < sharpe_t_stat(r.mean() / r.std(ddof=1), r.size)\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "per-period returns. series of per-period returns, decimals [decimal]"
+     },
+     "max_lag": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "q, number of autocorrelation lags (default int(T ** (1/3))). highest lag included [periods]",
+      "default": null
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "shrink_covariance",
+   "description": "[Portfolio Science] Sigma_hat = delta F + (1 - delta) S.\n\n>>> shrink_covariance([[1, 0.8], [0.8, 1]], [[1, 0], [0, 1]], 0.5).tolist()\n[[1.0, 0.4], [0.4, 1.0]]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sample": {
+      "description": "sample covariance matrix [squared return units]"
+     },
+     "target": {
+      "description": "shrinkage target matrix [squared return units]"
+     },
+     "delta": {
+      "type": "number",
+      "description": "shrinkage intensity [fraction in [0, 1]]"
+     }
+    },
+    "required": [
+     "sample",
+     "target",
+     "delta"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "simple_returns",
+   "description": "[Financial Econometrics] Simple returns P_t / P_{t-1} - 1.\n\n>>> round(float(simple_returns([100, 110])[0]), 6)\n0.1",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prices": {
+      "description": "price series [currency]"
+     }
+    },
+    "required": [
+     "prices"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "simulate_brownian_motion",
+   "description": "[Stochastic Systems] Simulate Brownian paths W with W_0 = 0, W_t ~ N(0, t).\n\nReturns:\n    Array of shape (n_paths, n_steps + 1).\n\n>>> simulate_brownian_motion(10, 1.0, 2, seed=0)[:, 0].tolist()\n[0.0, 0.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_steps": {
+      "type": "integer",
+      "description": "number of time steps [count]"
+     },
+     "t": {
+      "type": "number",
+      "description": "time horizon [years or steps]",
+      "default": 1.0
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 1
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "random generator seed [integer]",
+      "default": null
+     }
+    },
+    "required": [
+     "n_steps"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "simulate_gamblers_ruin",
+   "description": "[Stochastic Systems] Monte Carlo estimate of P(reach target before 0) with +1/-1 bets.\n\n>>> 0.2 < simulate_gamblers_ruin(30, 100, 0.5, 2000, seed=0) < 0.4\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "start": {
+      "type": "integer",
+      "description": "starting capital in bet units [count]"
+     },
+     "target": {
+      "type": "integer",
+      "description": "goal capital in bet units [count]"
+     },
+     "p": {
+      "type": "number",
+      "description": "probability of success [probability in [0, 1]]",
+      "default": 0.5
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 10000
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "random generator seed [integer]",
+      "default": null
+     }
+    },
+    "required": [
+     "start",
+     "target"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "simulate_gbm",
+   "description": "[Stochastic Systems] Simulate GBM paths with the exact discretisation. Shape (n_paths, n_steps + 1).\n\n>>> bool((simulate_gbm(100, 0.05, 0.2, 1.0, 50, 4, seed=0) > 0).all())\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "s0": {
+      "type": "number",
+      "description": "initial price or state [currency or state units]"
+     },
+     "mu": {
+      "type": "number",
+      "description": "drift or expected return [decimal per year]"
+     },
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     },
+     "t": {
+      "type": "number",
+      "description": "time horizon [years or steps]"
+     },
+     "n_steps": {
+      "type": "integer",
+      "description": "number of time steps [count]"
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 1
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "random generator seed [integer]",
+      "default": null
+     }
+    },
+    "required": [
+     "s0",
+     "mu",
+     "sigma",
+     "t",
+     "n_steps"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "simulate_random_walk",
+   "description": "[Stochastic Systems] Simulate fair +1/-1 random walks.\n\nReturns:\n    Array of shape (n_paths, n_steps + 1); column 0 is s0.\n\n>>> simulate_random_walk(100, 5, seed=1).shape\n(5, 101)",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n_steps": {
+      "type": "integer",
+      "description": "number of time steps [count]"
+     },
+     "n_paths": {
+      "type": "integer",
+      "description": "number of simulated paths [count]",
+      "default": 1
+     },
+     "s0": {
+      "type": "number",
+      "description": "initial price or state [currency or state units]",
+      "default": 0.0
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "random generator seed [integer]",
+      "default": null
+     }
+    },
+    "required": [
+     "n_steps"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "spread",
+   "description": "[Financial Econometrics] Spread s = ln A - beta ln B. If beta is None it is estimated by OLS.\n\n>>> spread([100, 100, 100], [100, 100, 100], beta=1.0).tolist()\n[0.0, 0.0, 0.0]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "price_a": {
+      "description": "price of asset A [currency]"
+     },
+     "price_b": {
+      "description": "price of asset B [currency]"
+     },
+     "beta": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "coefficient [dimensionless]",
+      "default": null
+     }
+    },
+    "required": [
+     "price_a",
+     "price_b"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "spread_bps",
+   "description": "[Market Dynamics] Quoted spread in basis points of the mid: (ask - bid) / mid * 1e4.\n\n>>> round(float(spread_bps(99.98, 100.02)), 6)\n4.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bid": {
+      "description": "best bid [currency]"
+     },
+     "ask": {
+      "description": "best ask [currency]"
+     }
+    },
+    "required": [
+     "bid",
+     "ask"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sqrt_impact",
+   "description": "[Market Dynamics] Square-root impact: dP/P = Y * sigma * sqrt(Q / V).\n\nsigma is the daily volatility (0.02 = 2%). Returns a fraction of price.\n\n>>> round(float(sqrt_impact(0.02, 1, 100)), 6)\n0.002",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "description": "daily volatility [decimal per day]"
+     },
+     "order_size": {
+      "description": "order quantity [units]"
+     },
+     "daily_volume": {
+      "description": "average daily volume [units]"
+     },
+     "y": {
+      "type": "number",
+      "description": "empirical impact coefficient [dimensionless]",
+      "default": 1.0
+     }
+    },
+    "required": [
+     "sigma",
+     "order_size",
+     "daily_volume"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "sqrt_taylor",
+   "description": "[Mathematical Methods] Estimate sqrt(n) by Taylor expansion around a nearby point base**2.\n\nArgs: n >= 0, base > 0 (a point whose square is near n).\nReturns: second-order estimate of sqrt(n).\n\n>>> round(sqrt_taylor(101, 10), 4)\n10.0499",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "number",
+      "description": "count [count]"
+     },
+     "base": {
+      "type": "number",
+      "description": "logarithm base [dimensionless]"
+     }
+    },
+    "required": [
+     "n",
+     "base"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "standard_error",
+   "description": "[Foundations] Standard error of a mean: SE = sigma / sqrt(n).\n\nArgs:\n    sigma: standard deviation of one observation (>= 0).\n    n: number of observations (> 0).\nReturns:\n    The uncertainty of the average.\n\n>>> round(standard_error(0.02, 100), 4)\n0.002\n>>> standard_error(1.0, 400) / standard_error(1.0, 100)  # 4x data, half the error\n0.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "standard deviation of one observation (>= 0). standard deviation of one observation [unit of the observations]"
+     },
+     "n": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "array"
+       }
+      ],
+      "description": "number of observations (> 0). Returns: The uncertainty of the average. count [count]"
+     }
+    },
+    "required": [
+     "sigma",
+     "n"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "stationary_bootstrap_indices",
+   "description": "[Research Methodology] Indices for one stationary-bootstrap resample (Politis-Romano 1994).\n\nBlocks start uniformly at random, have geometric length with the given mean\nand wrap around the end of the series.\n\n>>> len(stationary_bootstrap_indices(50, 5, seed=1))\n50",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer",
+      "description": "count [count]"
+     },
+     "mean_block": {
+      "type": "number",
+      "description": "expected bootstrap block length [observations]"
+     },
+     "seed": {
+      "type": "integer",
+      "description": "random generator seed [integer]",
+      "default": 0
+     }
+    },
+    "required": [
+     "n",
+     "mean_block"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "stationary_distribution",
+   "description": "[Computational Intelligence] Long-run share of time spent in each state: pi P = pi.\n\n>>> stationary_distribution([[0.9, 0.1], [0.2, 0.8]]).round(4).tolist()\n[0.6667, 0.3333]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "P": {
+      "description": "row-stochastic transition matrix [probability in [0, 1]]"
+     }
+    },
+    "required": [
+     "P"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "strategy_returns",
+   "description": "[Research Methodology] Per-period strategy return: position * asset return - cost * |trade|.\n\n``signal`` is traded ``lag`` bars later (default 1: signal at t, trade at t+1).\n``lag=0`` is look-ahead and is only useful to show how fake it looks.\n``cost`` is the proportional cost per unit traded (0.001 = 10 bps).\n\n>>> strategy_returns([1, 1, 0], [0.01, 0.02, -0.01], cost=0.001).round(4).tolist()\n[0.0, 0.019, -0.01]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "signal": {
+      "description": "position signal [fraction of capital]"
+     },
+     "asset_returns": {
+      "description": "asset return series [decimal per period]"
+     },
+     "cost": {
+      "type": "number",
+      "description": "proportional trading cost per unit of turnover [decimal]",
+      "default": 0.0
+     },
+     "lag": {
+      "type": "integer",
+      "description": "lag [periods]",
+      "default": 1
+     }
+    },
+    "required": [
+     "signal",
+     "asset_returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "survivorship_bias",
+   "description": "[Research Methodology] Average return of survivors minus the average of everything that was ever listed.\n\n``returns`` holds one return per asset, ``survived`` a boolean flag per asset.\nA positive number is the fake edge you get by testing only today's survivors.\n\n>>> survivorship_bias([0.10, 0.06, -0.50, -0.30], [True, True, False, False])\n0.24",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "survived": {
+      "description": "whether each asset survived [true or false]"
+     }
+    },
+    "required": [
+     "returns",
+     "survived"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "taylor_approx",
+   "description": "[Mathematical Methods] Second-order Taylor: f(x+h) ~ f(x) + f'(x) h + 0.5 f''(x) h^2.\n\nArgs: f0 = f(x), f1 = f'(x), f2 = f''(x), h = step (floats or arrays).\nReturns: the approximation of f(x+h).\n\n>>> round(taylor_approx(10.0, 0.05, -0.0025, 1.0), 4)\n10.0488",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "f0": {
+      "description": "f(x) [unit of f]"
+     },
+     "f1": {
+      "description": "first derivative f'(x) [unit of f per unit of x]"
+     },
+     "f2": {
+      "description": "second derivative f''(x) [unit of f per squared unit of x]"
+     },
+     "h": {
+      "description": "step from the expansion point [unit of x]"
+     }
+    },
+    "required": [
+     "f0",
+     "f1",
+     "f2",
+     "h"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "tests_for_false_win_prob",
+   "description": "[Research Methodology] Number of tests at which P(>=1 false win) reaches target_prob.\n\n>>> round(tests_for_false_win_prob(0.5, 0.05), 1)\n13.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "target_prob": {
+      "type": "number",
+      "description": "target probability [probability in (0, 1)]"
+     },
+     "alpha": {
+      "type": "number",
+      "description": "significance level [probability in [0, 1]]",
+      "default": 0.05
+     }
+    },
+    "required": [
+     "target_prob"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "theta",
+   "description": "[Asset Pricing] Theta, dV/dt per year (negative for long options; divide by 365 for per day).\n\n>>> round(float(theta(100, 100, 0.05, 0.2, 1)), 2)\n-6.41",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "kind": {
+      "type": "string",
+      "description": "'call' or 'put' [text]",
+      "default": "call"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "total_expectation",
+   "description": "[Foundations] E[X] = sum over scenarios of P(Y = y) * E[X | Y = y].\n\n>>> total_expectation([0.7, 0.3], [10.0, -20.0])\n1.0",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "scenario_probs": {
+      "type": "array",
+      "description": "probability of each scenario [probabilities summing to 1]"
+     },
+     "conditional_means": {
+      "type": "array",
+      "description": "E[X] within each scenario [unit of X]"
+     }
+    },
+    "required": [
+     "scenario_probs",
+     "conditional_means"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "twap",
+   "description": "[Market Dynamics] Time-weighted average price: equal slices over time, so the plain mean.\n\n>>> twap([100, 101])\n100.5",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prices": {
+      "description": "price series [currency]"
+     }
+    },
+    "required": [
+     "prices"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "two_asset_volatility",
+   "description": "[Portfolio Science] Volatility of a two-asset portfolio with weights w1 and 1 - w1.\n\n>>> round(two_asset_volatility(0.5, 0.2, 0.2, 0.5), 3)\n0.173",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "w1": {
+      "type": "number",
+      "description": "weight of asset 1 [fraction of capital]"
+     },
+     "vol1": {
+      "type": "number",
+      "description": "volatility of asset 1 [decimal per period]"
+     },
+     "vol2": {
+      "type": "number",
+      "description": "volatility of asset 2 [decimal per period]"
+     },
+     "rho": {
+      "type": "number",
+      "description": "correlation coefficient [dimensionless in [-1, 1]]"
+     }
+    },
+    "required": [
+     "w1",
+     "vol1",
+     "vol2",
+     "rho"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "variance",
+   "description": "[Foundations] Var(X) = E[X^2] - (E[X])^2 for a discrete distribution.\n\nArgs:\n    values: outcomes.\n    probs: probabilities summing to 1 (default: equal weights).\nReturns:\n    Population variance.\n\n>>> round(variance([1, 2, 3, 4, 5, 6]), 4)\n2.9167",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "values": {
+      "type": "array",
+      "description": "outcomes. outcomes [unit of X]"
+     },
+     "probs": {
+      "anyOf": [
+       {
+        "type": "array",
+        "description": "List of numbers (nested lists for a matrix)."
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "description": "probabilities summing to 1 (default: equal weights). Returns: Population variance. probabilities [probabilities summing to 1]",
+      "default": null
+     }
+    },
+    "required": [
+     "values"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "variance_of_sum",
+   "description": "[Foundations] Var(X + Y) = Var X + Var Y + 2 Cov(X, Y).\n\nRaises ValueError if a variance is negative or |cov| exceeds sqrt(Var X Var Y).\n\n>>> round(variance_of_sum(0.04, 0.04, 0.02), 4)\n0.12",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "var_x": {
+      "type": "number",
+      "description": "variance of X [squared unit of X]"
+     },
+     "var_y": {
+      "type": "number",
+      "description": "variance of Y [squared unit of Y]"
+     },
+     "cov_xy": {
+      "type": "number",
+      "description": "covariance of X and Y [product of their units]"
+     }
+    },
+    "required": [
+     "var_x",
+     "var_y",
+     "cov_xy"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "variance_ratio",
+   "description": "[Financial Econometrics] Lo-MacKinlay variance ratio VR(q) = Var(q-period return) / (q Var(1-period return)).\n\nVR = 1 under a random walk; above 1 suggests momentum, below 1 mean reversion.\nUses overlapping returns with the unbiased corrections; z assumes iid\n(homoskedastic) increments and is not valid under volatility clustering.\n\n>>> variance_ratio([1, -1] * 50, 2)[\"ratio\"] < 0.1\nTrue",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "returns": {
+      "description": "series of per-period returns, decimals [decimal]"
+     },
+     "q": {
+      "type": "integer",
+      "description": "aggregation horizon [periods]",
+      "default": 2
+     }
+    },
+    "required": [
+     "returns"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "vega",
+   "description": "[Asset Pricing] Vega, dV/dsigma = S pdf(d1) sqrt(T), per 1.00 of vol (divide by 100 for 1 vol point).\n\n>>> round(float(vega(100, 100, 0.05, 0.2, 1)), 2)\n37.52",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "S": {
+      "description": "spot price [currency]"
+     },
+     "K": {
+      "description": "strike price [currency]"
+     },
+     "r": {
+      "description": "continuously compounded risk-free rate [decimal per year]"
+     },
+     "sigma": {
+      "description": "volatility [decimal per square-root year]"
+     },
+     "T": {
+      "description": "time to expiry [years]"
+     },
+     "q": {
+      "description": "continuous dividend yield [decimal per year]",
+      "default": 0.0
+     }
+    },
+    "required": [
+     "S",
+     "K",
+     "r",
+     "sigma",
+     "T"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "volatility_drag",
+   "description": "[Stochastic Systems] Volatility drag: sigma^2 / 2 per year, the gap between the average\nreturn mu and the compounded (log) growth.\n\n>>> round(volatility_drag(0.20), 4)\n0.02",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "sigma": {
+      "type": "number",
+      "description": "volatility [decimal per square-root year]"
+     }
+    },
+    "required": [
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "volatility_drag_growth",
+   "description": "[Portfolio Science] Geometric growth ~ arithmetic mean - sigma^2/2.\n\n>>> round(volatility_drag_growth(0.10, 0.20), 4)\n0.08",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "mean": {
+      "description": "arithmetic mean return [decimal per period]"
+     },
+     "sigma": {
+      "description": "volatility over the same period as mean [decimal per period]"
+     }
+    },
+    "required": [
+     "mean",
+     "sigma"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "vwap",
+   "description": "[Market Dynamics] Volume-weighted average price: sum(p*q) / sum(q).\n\n>>> vwap([100, 101], [10, 30])\n100.75",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "prices": {
+      "description": "price series [currency]"
+     },
+     "quantities": {
+      "description": "size of each trade [units]"
+     }
+    },
+    "required": [
+     "prices",
+     "quantities"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "walk_forward_splits",
+   "description": "[Research Methodology] Yield (train_idx, test_idx) pairs that roll forward through time.\n\nTrain is always strictly before test. ``purge`` removes the last ``purge``\nsamples of the train block, so labels that look ahead into the test block\ndo not leak. ``expanding=True`` keeps the train start fixed at 0.\n\n>>> [(tr.tolist(), te.tolist()) for tr, te in walk_forward_splits(6, 3, 1)]\n[([0, 1, 2], [3]), ([1, 2, 3], [4]), ([2, 3, 4], [5])]",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "n": {
+      "type": "integer",
+      "description": "count [count]"
+     },
+     "train_size": {
+      "type": "integer",
+      "description": "observations in each training window [count]"
+     },
+     "test_size": {
+      "type": "integer",
+      "description": "observations in each test window [count]"
+     },
+     "purge": {
+      "type": "integer",
+      "description": "observations removed before the test block [count]",
+      "default": 0
+     },
+     "expanding": {
+      "type": "boolean",
+      "description": "use an expanding training window [true or false]",
+      "default": false
+     }
+    },
+    "required": [
+     "n",
+     "train_size",
+     "test_size"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "weighted_mid",
+   "description": "[Market Dynamics] Size-weighted mid (P_bid*Q_ask + P_ask*Q_bid) / (Q_bid + Q_ask).\n\nA thin ask pulls fair value toward the ask, a thin bid toward the bid.\n\n>>> round(float(weighted_mid(99.98, 100.02, 10, 30)), 6)\n99.99",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "bid": {
+      "description": "best bid [currency]"
+     },
+     "ask": {
+      "description": "best ask [currency]"
+     },
+     "bid_size": {
+      "description": "size at best bid [units]"
+     },
+     "ask_size": {
+      "description": "size at best ask [units]"
+     }
+    },
+    "required": [
+     "bid",
+     "ask",
+     "bid_size",
+     "ask_size"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+]

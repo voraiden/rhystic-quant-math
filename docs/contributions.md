@@ -1,0 +1,34 @@
+# Contribution records
+
+## Inherited mathematical implementations
+All 152 public functions, their original tests and the formula explanations, from the upstream project. See [ATTRIBUTION.md](../ATTRIBUTION.md).
+
+## New Rhystic implementations
+No new mathematical functions.
+
+| ID | Date | Contribution | AI assistance | Verification |
+|---|---|---|---|---|
+| C000 | 2026-12-31 | Project setup: documentation, templates, CI, publication check | Produced by Claude | Tests |
+| C001 | 2026-12-31 | Identity, ten-division architecture, `rhystic_math` interface, compatibility aliases, graphics | Produced by Claude; emblem and specification from the maintainer | Tests, visual inspection |
+| C002 | 2026-12-31 | Selection-bias and volatility-drag examples | Produced by Claude | Tests |
+| C003 | 2026-12-31 | Black-Scholes price verification | Produced by Claude | Numerical integration |
+| C004 | 2026-12-31 | AI integration layer and guides | Produced by Claude; specification from the maintainer | Tests, live local-model runs |
+| C005 | 2026-12-31 | Audit of inherited functions, corrections and reference tests | Produced by Claude; specification from the maintainer | NumPy, SciPy, statsmodels, scikit-learn, finite differences, simulation (AI-run) |
+| C006 | 2026-12-31 | Metadata registry and audit registry | Produced by Claude | Completeness tests |
+| C007 | 2026-12-31 | Established methods added in `rhystic_math/native/` | Produced by Claude | Reference and boundary tests (AI-run) |
+| C008 | 2026-12-31 | Deterministic checks and audit records at the model boundary | Produced by Claude; requirement from the maintainer | Tests and live local-model runs (AI-run) |
+| C009 | 2026-12-31 | Draft studies 001-004 | Produced by Claude; questions from the maintainer's order | Fixed seeds; findings written from the run output (AI-run) |
+| C010 | 2026-12-31 | Bounded research runner and launcher | Produced by Claude; requirement from the maintainer | Tests and one short live session (AI-run) |
+| C011 | 2026-12-31 | Learning guide, diagrams, README and roadmap update | Produced by Claude | Link and publication checks |
+
+## The maintainer's mathematical investigations
+None recorded yet. An entry here needs work the maintainer did and can explain, using the [template](templates/contribution-record.md).
+
+## Independently verified results
+[Black-Scholes call and put prices](../benchmarks/black-scholes-verification.md) (AI-run, not human-reviewed).
+
+## Open research questions
+[research/open-questions.md](../research/open-questions.md)
+
+- M009 and M009.1 added optional host approvals, adapter metadata, session controls, evaluation and setup guidance. Windows Python 3.12 passed 475 tests. Generated and tested with OpenAI Codex. No human review claimed.
+RM-001A/B. OpenAI Codex recovered snapshots, tested combined code and prepared provenance, packaging and rights notices for Aiden Yeung.

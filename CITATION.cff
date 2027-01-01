@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the exact revision used for your research."
+title: Rhystic Math
+type: software
+authors:
+  - family-names: Yeung
+    given-names: Aiden
+repository-code: https://github.com/voraiden/rhystic-quant-math

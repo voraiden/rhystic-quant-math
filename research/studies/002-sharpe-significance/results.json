@@ -1,0 +1,104 @@
+{
+ "seed": 2,
+ "versions": {
+  "rhystic_math": "1.4.0",
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ },
+ "results": {
+  "rates": {
+   "normal|20": [
+    0.06475,
+    0.09125
+   ],
+   "normal|60": [
+    0.0525,
+    0.06825
+   ],
+   "normal|252": [
+    0.05025,
+    0.05875
+   ],
+   "normal|1260": [
+    0.0515,
+    0.0555
+   ],
+   "student t(4)|20": [
+    0.0555,
+    0.084
+   ],
+   "student t(4)|60": [
+    0.05475,
+    0.071
+   ],
+   "student t(4)|252": [
+    0.05125,
+    0.061
+   ],
+   "student t(4)|1260": [
+    0.04675,
+    0.05325
+   ],
+   "negative skew|20": [
+    0.09775,
+    0.116
+   ],
+   "negative skew|60": [
+    0.064,
+    0.08025
+   ],
+   "negative skew|252": [
+    0.05675,
+    0.06475
+   ],
+   "negative skew|1260": [
+    0.05175,
+    0.05525
+   ],
+   "autocorrelated|20": [
+    0.17275,
+    0.14775
+   ],
+   "autocorrelated|60": [
+    0.16025,
+    0.09375
+   ],
+   "autocorrelated|252": [
+    0.1515,
+    0.06625
+   ],
+   "autocorrelated|1260": [
+    0.1565,
+    0.0605
+   ]
+  },
+  "selection": [
+   {
+    "trials": 1,
+    "mean_best_annual_sharpe": 0.01143996344704715,
+    "psr_pass": 0.056,
+    "dsr_pass": 0.056
+   },
+   {
+    "trials": 5,
+    "mean_best_annual_sharpe": 1.1824708004963254,
+    "psr_pass": 0.226,
+    "dsr_pass": 0.0
+   },
+   {
+    "trials": 20,
+    "mean_best_annual_sharpe": 1.916659037785489,
+    "psr_pass": 0.686,
+    "dsr_pass": 0.0
+   },
+   {
+    "trials": 100,
+    "mean_best_annual_sharpe": 2.5351598716530135,
+    "psr_pass": 0.998,
+    "dsr_pass": 0.0
+   }
+  ]
+ }
+}

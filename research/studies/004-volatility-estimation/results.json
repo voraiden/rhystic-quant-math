@@ -1,0 +1,170 @@
+{
+ "seed": 4,
+ "versions": {
+  "rhystic_math": "1.4.0",
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "scipy": "1.18.1",
+  "matplotlib": "3.11.2"
+ },
+ "results": {
+  "sampling": {
+   "13": {
+    "close-to-close": {
+     "mean_vol": 0.1965966717028229,
+     "variance_bias": -0.01151509343103474,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.1655948664467941,
+     "variance_bias": -0.30974334065070985,
+     "efficiency": 6.781005515907919
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.15127362727498275,
+     "variance_bias": -0.42494723087833897,
+     "efficiency": 13.182543526761217
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.14937645548123907,
+     "variance_bias": -0.43748506304368284,
+     "efficiency": 8.573687016631444
+    }
+   },
+   "78": {
+    "close-to-close": {
+     "mean_vol": 0.19772015648311259,
+     "variance_bias": 0.0004379834194052634,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.1848884154937519,
+     "variance_bias": -0.14065489889302674,
+     "efficiency": 5.650346661731908
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.17908002391607508,
+     "variance_bias": -0.19515828372447164,
+     "efficiency": 9.354433308421338
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.17875546027906875,
+     "variance_bias": -0.19694661869848995,
+     "efficiency": 6.929174395795478
+    }
+   },
+   "390": {
+    "close-to-close": {
+     "mean_vol": 0.19843365042108646,
+     "variance_bias": 0.006819530801612128,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.19296593051866273,
+     "variance_bias": -0.06455597273406477,
+     "efficiency": 5.338293307612405
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.1902606218562294,
+     "variance_bias": -0.0921279272719897,
+     "efficiency": 8.723739991992087
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.1899933385084609,
+     "variance_bias": -0.09389289948624668,
+     "efficiency": 6.867880230751603
+    }
+   },
+   "4680": {
+    "close-to-close": {
+     "mean_vol": 0.19811967735981126,
+     "variance_bias": 0.0053529651921007115,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.19768111764837137,
+     "variance_bias": -0.01835219667206489,
+     "efficiency": 5.25477571632678
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.19693178603560124,
+     "variance_bias": -0.02750936702962603,
+     "efficiency": 8.562633485895478
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.19682206793278073,
+     "variance_bias": -0.027804896664255674,
+     "efficiency": 6.758689109942232
+    }
+   }
+  },
+  "stress": {
+   "base": {
+    "close-to-close": {
+     "mean_vol": 0.19843365042108646,
+     "variance_bias": 0.006819530801612128,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.19296593051866273,
+     "variance_bias": -0.06455597273406477,
+     "efficiency": 5.338293307612405
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.1902606218562294,
+     "variance_bias": -0.0921279272719897,
+     "efficiency": 8.723739991992087
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.1899933385084609,
+     "variance_bias": -0.09389289948624668,
+     "efficiency": 6.867880230751603
+    }
+   },
+   "drift 100% per year": {
+    "close-to-close": {
+     "mean_vol": 0.2079734232921049,
+     "variance_bias": 0.10517634129749354,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.19662862262713124,
+     "variance_bias": -0.028530602428085028,
+     "efficiency": 5.487801905244086
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.19149849945316424,
+     "variance_bias": -0.08018084083185062,
+     "efficiency": 9.39010623416501
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.1896155646343076,
+     "variance_bias": -0.09738676542126867,
+     "efficiency": 7.704231826843384
+    }
+   },
+   "30% of variance overnight": {
+    "close-to-close": {
+     "mean_vol": 0.19853806940209145,
+     "variance_bias": 0.007549602318651427,
+     "efficiency": 1.0
+    },
+    "Parkinson": {
+     "mean_vol": 0.1613830406418645,
+     "variance_bias": -0.3457507645975586,
+     "efficiency": 10.702427516073252
+    },
+    "Garman-Klass": {
+     "mean_vol": 0.15925703840305125,
+     "variance_bias": -0.3638382038828598,
+     "efficiency": 16.606582866235037
+    },
+    "Rogers-Satchell": {
+     "mean_vol": 0.15909104326339762,
+     "variance_bias": -0.3645066717278389,
+     "efficiency": 12.671300511620474
+    }
+   }
+  }
+ }
+}

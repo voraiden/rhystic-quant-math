@@ -1,0 +1,13 @@
+{
+ "objective": "Compare three ways of pricing the same European call: spot 100, strike 105, rate 4%, volatility 25%, one year.",
+ "model": "qwen3.5:9b",
+ "steps": [
+  "Price the call (spot 100, strike 105, rate 4%, volatility 25%, one year) with the Black-Scholes formula.",
+  "Price the same call with a binomial tree of 500 steps."
+ ],
+ "allowed_functions": ["black_scholes_call", "binomial_option_price", "monte_carlo_option_price"],
+ "max_turns_per_step": 6,
+ "max_total_turns": 16,
+ "max_seconds": 300,
+ "checkpoint_every": 2
+}

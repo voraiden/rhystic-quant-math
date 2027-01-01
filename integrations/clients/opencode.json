@@ -1,0 +1,5 @@
+{
+  "mcp": {
+    "rhystic-math": { "type": "local", "command": ["rhystic-mcp"], "enabled": true }
+  }
+}

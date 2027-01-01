@@ -1,0 +1,26 @@
+# Rhystic Math plot style (BRAND_GUIDELINES.md). Use: plt.style.use("brand/rhystic.mplstyle")
+figure.facecolor: 080B12
+figure.figsize: 10, 5.6
+figure.dpi: 160
+savefig.facecolor: 080B12
+axes.facecolor: 080B12
+axes.edgecolor: 15294A
+axes.labelcolor: C4CCD8
+axes.titlecolor: F1F4F9
+axes.titlesize: 15
+axes.titlelocation: left
+axes.titlepad: 14
+axes.grid: True
+axes.spines.top: False
+axes.spines.right: False
+axes.prop_cycle: cycler('color', ['638DDF', 'F1F4F9', 'C4CCD8', '15294A']) + cycler('linestyle', ['-', '--', ':', '-'])
+grid.color: 181B20
+grid.linewidth: 1.0
+text.color: F1F4F9
+xtick.color: C4CCD8
+ytick.color: C4CCD8
+legend.frameon: False
+lines.linewidth: 1.8
+font.family: sans-serif
+font.sans-serif: Inter, DejaVu Sans
+font.monospace: JetBrains Mono, DejaVu Sans Mono

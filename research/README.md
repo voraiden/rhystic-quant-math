@@ -1,0 +1,13 @@
+# Research
+
+Research notes live here. Start from the [paper template](../docs/templates/research-paper.md) and follow the [standards](../docs/math-standards.md). Unresolved questions are tracked in [open-questions.md](open-questions.md).
+
+## Draft studies
+Computer experiments on synthetic data, AI-assisted and not yet reviewed by a person.
+
+| Study | Question |
+|---|---|
+| [001](studies/001-option-pricing-convergence/README.md) | How fast do tree and Monte Carlo prices converge? |
+| [002](studies/002-sharpe-significance/README.md) | How often does no skill look significant? |
+| [003](studies/003-portfolio-robustness/README.md) | Which allocation rules survive covariance estimation error? |
+| [004](studies/004-volatility-estimation/README.md) | What biases daily-bar volatility estimators? |

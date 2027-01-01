@@ -1,0 +1,502 @@
+[
+ {
+  "id": "I.1",
+  "upstream_id": "1.1",
+  "division": "Foundations",
+  "name": "Bayes' rule",
+  "formula": "P(A | B) = P(B | A) P(A) / P(B)",
+  "meaning": "Update a belief when new evidence arrives.",
+  "application": "Update the odds that the regime changed after a news print.",
+  "question": "Test is 99% accurate, 1% are sick. You test positive: P(sick) = 50%."
+ },
+ {
+  "id": "I.2",
+  "upstream_id": "1.2",
+  "division": "Foundations",
+  "name": "Linearity of expectation",
+  "formula": "E[X + Y] = E[X] + E[Y]",
+  "meaning": "The average of a sum is the sum of averages, even if they depend on each other.",
+  "application": "Expected P&L of a book = sum of each position's expected P&L.",
+  "question": "Random shuffle of n cards: expected cards in their own spot = 1."
+ },
+ {
+  "id": "I.3",
+  "upstream_id": "1.3",
+  "division": "Foundations",
+  "name": "Variance",
+  "formula": "Var(X) = E[X²] - (E[X])²",
+  "meaning": "How widely outcomes spread around the average.",
+  "application": "Var(X + Y) = Var X + Var Y + 2 Cov(X, Y) is why diversification works.",
+  "question": "Variance of one fair die roll = 35/12 = 2.92."
+ },
+ {
+  "id": "I.4",
+  "upstream_id": "1.4",
+  "division": "Foundations",
+  "name": "Total expectation",
+  "formula": "E[X] = E[ E[X | Y] ]",
+  "meaning": "Average over scenarios, weighted by how likely each one is.",
+  "application": "Price a trade by weighting its payoff in each market regime.",
+  "question": "Expected rolls of a die until the first 6 = 6."
+ },
+ {
+  "id": "I.5",
+  "upstream_id": "1.5",
+  "division": "Foundations",
+  "name": "Key distributions",
+  "formula": "Geometric E = 1/p · Poisson P(k) = λᵏ e^(-λ) / k! · Normal 68/95/99.7",
+  "meaning": "The shapes randomness usually takes.",
+  "application": "Poisson for order arrivals. Normal for returns, but real returns have fatter tails.",
+  "question": "Expected rolls to see all 6 faces = 14.7."
+ },
+ {
+  "id": "I.6",
+  "upstream_id": "2.1",
+  "division": "Foundations",
+  "name": "Standard error",
+  "formula": "SE = σ / √n",
+  "meaning": "How uncertain an average is.",
+  "application": "Tells you if your average trade is really above zero.",
+  "question": "To halve the error you need 4x the data."
+ },
+ {
+  "id": "II.1",
+  "upstream_id": "3.1",
+  "division": "Mathematical Methods",
+  "name": "Covariance matrix",
+  "formula": "Σᵢⱼ = Cov(rᵢ, rⱼ)",
+  "meaning": "A table of how every pair of assets moves together.",
+  "application": "The input to every portfolio and risk model.",
+  "question": "Why must Σ be positive semi-definite?"
+ },
+ {
+  "id": "II.2",
+  "upstream_id": "3.3",
+  "division": "Mathematical Methods",
+  "name": "Eigenvalues and PCA",
+  "formula": "Σ = Q Λ Qᵀ · share = λₖ / Σλ",
+  "meaning": "Find the few hidden drivers behind many series.",
+  "application": "First component of stocks is roughly the market. Yield curves: level, slope, curvature.",
+  "question": "What does the first principal component of a stock universe mean?"
+ },
+ {
+  "id": "II.3",
+  "upstream_id": "3.4",
+  "division": "Mathematical Methods",
+  "name": "Inverse and conditioning",
+  "formula": "κ = λₘₐₓ / λₘᵢₙ",
+  "meaning": "A large κ means Σ⁻¹ blows up small errors.",
+  "application": "Why raw optimizer weights explode on noisy data.",
+  "question": "Why is your optimizer unstable with 500 assets?"
+ },
+ {
+  "id": "II.4",
+  "upstream_id": "4.1",
+  "division": "Mathematical Methods",
+  "name": "Taylor expansion",
+  "formula": "f(x + h) ≈ f(x) + f′(x)h + ½ f″(x)h²",
+  "meaning": "Approximate any smooth function near a point.",
+  "application": "Option P&L ≈ Δ·dS + ½Γ·dS² + Θ·dt.",
+  "question": "Estimate √101 in your head: about 10.05."
+ },
+ {
+  "id": "II.5",
+  "upstream_id": "4.2",
+  "division": "Mathematical Methods",
+  "name": "Gradient descent",
+  "formula": "θ ← θ - η ∇L(θ)",
+  "meaning": "Step downhill on the error, again and again.",
+  "application": "How every machine-learning model is trained.",
+  "question": "What happens if the learning rate η is too big? It diverges."
+ },
+ {
+  "id": "II.6",
+  "upstream_id": "4.3",
+  "division": "Mathematical Methods",
+  "name": "Lagrange multipliers",
+  "formula": "∇f = λ ∇g",
+  "meaning": "Optimize something under a constraint.",
+  "application": "Maximum return for a fixed risk or budget.",
+  "question": "Maximize xy with x + y = 10: answer 25."
+ },
+ {
+  "id": "II.7",
+  "upstream_id": "4.5",
+  "division": "Mathematical Methods",
+  "name": "Convexity and Jensen",
+  "formula": "E[f(X)] ≥ f(E[X]) for convex f",
+  "meaning": "Averages of curved functions are not the function of the average.",
+  "application": "Volatility drag: growth ≈ mean - σ²/2. 10% mean, 20% vol: about 8%.",
+  "question": "+50% then -50%: you are down 25%."
+ },
+ {
+  "id": "III.1",
+  "upstream_id": "2.3",
+  "division": "Financial Econometrics",
+  "name": "OLS regression",
+  "formula": "β = (XᵀX)⁻¹ Xᵀ y",
+  "meaning": "The best-fit linear weights. One variable: β = Cov(x, y) / Var(x).",
+  "application": "Hedge ratios, factor exposures, signal weights.",
+  "question": "Derive the one-variable β from scratch."
+ },
+ {
+  "id": "III.2",
+  "upstream_id": "2.4",
+  "division": "Financial Econometrics",
+  "name": "Correlation and R²",
+  "formula": "ρ = Cov(X, Y) / (σₓ σy) · R² = 1 - SSᵣₑₛ / SSₜₒₜ",
+  "meaning": "How tightly two series move together, and how much variance a model explains.",
+  "application": "In markets a tiny R² can still be a real, tradable edge.",
+  "question": "X symmetric around 0: Corr(X, X²) = 0, yet they are not independent."
+ },
+ {
+  "id": "III.3",
+  "upstream_id": "5.1",
+  "division": "Financial Econometrics",
+  "name": "Log returns",
+  "formula": "r = ln(Pₜ / Pₜ₋₁) · σyr = σday √252",
+  "meaning": "Returns that add up over time.",
+  "application": "1% daily vol is about 15.9% a year.",
+  "question": "Why use log returns, not simple returns?"
+ },
+ {
+  "id": "III.4",
+  "upstream_id": "5.2",
+  "division": "Financial Econometrics",
+  "name": "Autocorrelation",
+  "formula": "ρₖ = Corr(rₜ, rₜ₋ₖ)",
+  "meaning": "Does today say anything about tomorrow?",
+  "application": "Positive: momentum. Negative: mean reversion.",
+  "question": "What does negative lag-1 autocorrelation imply?"
+ },
+ {
+  "id": "III.5",
+  "upstream_id": "5.3",
+  "division": "Financial Econometrics",
+  "name": "Stationarity (ADF)",
+  "formula": "Δyₜ = α + γ yₜ₋₁ + … + εₜ",
+  "meaning": "Reject γ = 0 and the series keeps returning to its mean.",
+  "application": "Only stationary spreads can be traded for reversion.",
+  "question": "Are prices stationary? No. Returns roughly are."
+ },
+ {
+  "id": "III.6",
+  "upstream_id": "5.4",
+  "division": "Financial Econometrics",
+  "name": "Cointegration and half-life",
+  "formula": "s = ln A - β ln B · half-life = -ln 2 / ln(1 + λ)",
+  "meaning": "Two prices tied together, and how fast their gap closes.",
+  "application": "Pairs trading. λ = -0.05 gives a 13.5-day half-life.",
+  "question": "Correlation vs cointegration: explain the difference."
+ },
+ {
+  "id": "III.7",
+  "upstream_id": "5.5",
+  "division": "Financial Econometrics",
+  "name": "GARCH(1,1)",
+  "formula": "σₜ² = ω + α εₜ₋₁² + β σₜ₋₁²",
+  "meaning": "Volatility clusters: calm follows calm, storms follow storms.",
+  "application": "Forecast vol for sizing. Long-run variance = ω / (1 - α - β).",
+  "question": "Why does volatility cluster?"
+ },
+ {
+  "id": "IV.1",
+  "upstream_id": "6.1",
+  "division": "Stochastic Systems",
+  "name": "Random walk",
+  "formula": "Sₜ = S₀ + Σ Xᵢ · Var = t σ²",
+  "meaning": "Distance grows with √time, not time.",
+  "application": "Why risk scales with the square root of the horizon.",
+  "question": "100 fair ±1 steps: typical distance from start = 10."
+ },
+ {
+  "id": "IV.2",
+  "upstream_id": "6.2",
+  "division": "Stochastic Systems",
+  "name": "Brownian motion",
+  "formula": "Wₜ ~ N(0, t) · (dW)² = dt",
+  "meaning": "A continuous random walk with independent steps.",
+  "application": "The building block of every continuous-time price model.",
+  "question": "Why is (dW)² = dt and not 0?"
+ },
+ {
+  "id": "IV.3",
+  "upstream_id": "6.3",
+  "division": "Stochastic Systems",
+  "name": "Geometric Brownian motion",
+  "formula": "dS = μS dt + σS dW",
+  "meaning": "Solution: Sₜ = S₀ exp((μ - σ²/2)t + σWₜ).",
+  "application": "The standard stock model, and the engine of Monte Carlo pricing.",
+  "question": "Why can a GBM price never go negative?"
+ },
+ {
+  "id": "IV.4",
+  "upstream_id": "6.4",
+  "division": "Stochastic Systems",
+  "name": "Itô's lemma",
+  "formula": "df = (fₜ + μ fₓ + ½σ² fₓₓ) dt + σ fₓ dW",
+  "meaning": "The chain rule for random processes, with an extra ½σ² term.",
+  "application": "How Black-Scholes is derived, and where volatility drag comes from.",
+  "question": "Apply Itô to f = ln S."
+ },
+ {
+  "id": "IV.5",
+  "upstream_id": "6.5",
+  "division": "Stochastic Systems",
+  "name": "Martingales and gambler's ruin",
+  "formula": "E[Xₜ₊₁ | now] = Xₜ · P(win) = i / N",
+  "meaning": "In a fair game no betting system has an edge.",
+  "application": "Start with 30, stop at 100 or 0 on a fair coin: 30% chance to win.",
+  "question": "Can doubling your bet after losses beat a fair game?"
+ },
+ {
+  "id": "V.1",
+  "upstream_id": "7.1",
+  "division": "Asset Pricing",
+  "name": "Black-Scholes",
+  "formula": "C = S N(d₁) - K e⁻ʳᵀ N(d₂)",
+  "meaning": "d₁ = [ln(S/K) + (r + σ²/2)T] / (σ√T), d₂ = d₁ - σ√T.",
+  "application": "S = K = 100, r = 5%, σ = 20%, T = 1: call = 10.45.",
+  "question": "What are the model's assumptions, and which fail first?"
+ },
+ {
+  "id": "V.2",
+  "upstream_id": "7.2",
+  "division": "Asset Pricing",
+  "name": "Put-call parity",
+  "formula": "C - P = S - K e⁻ʳᵀ",
+  "meaning": "Calls and puts are locked together.",
+  "application": "Same example: put = 10.45 - 100 + 95.12 = 5.57.",
+  "question": "Given a call price, find the put. Spot the arbitrage."
+ },
+ {
+  "id": "V.3",
+  "upstream_id": "7.3",
+  "division": "Asset Pricing",
+  "name": "The Greeks",
+  "formula": "Δ = ∂V/∂S · Γ = ∂²V/∂S² · Θ = ∂V/∂t · ν = ∂V/∂σ",
+  "meaning": "How the price reacts to each risk.",
+  "application": "Hedge with them. In the example above, Δ = N(d₁) = 0.64.",
+  "question": "Why is gamma highest at the money near expiry?"
+ },
+ {
+  "id": "V.4",
+  "upstream_id": "7.4",
+  "division": "Asset Pricing",
+  "name": "Implied volatility",
+  "formula": "σ such that BS(σ) = market price",
+  "meaning": "The volatility the market is pricing in.",
+  "application": "Compare implied vs realized vol to find rich or cheap options.",
+  "question": "What is the volatility smile and why does it exist?"
+ },
+ {
+  "id": "V.5",
+  "upstream_id": "7.5",
+  "division": "Asset Pricing",
+  "name": "Gamma P&L",
+  "formula": "P&L ≈ ½ Γ S² (σ²realized - σ²implied) dt",
+  "meaning": "A delta-hedged option wins when realized vol beats implied.",
+  "application": "The core of volatility trading.",
+  "question": "You are long gamma and the market goes flat. What happens?"
+ },
+ {
+  "id": "V.6",
+  "upstream_id": "8.1",
+  "division": "Asset Pricing",
+  "name": "CAPM",
+  "formula": "E[Rᵢ] = r(f) + βᵢ (E[Rₘ] - r(f)) · β = Cov(Rᵢ, Rₘ)/Var(Rₘ)",
+  "meaning": "Return you should expect just for taking market risk.",
+  "application": "Separate real alpha from plain market exposure.",
+  "question": "What is beta, and what is alpha?"
+ },
+ {
+  "id": "V.7",
+  "upstream_id": "8.2",
+  "division": "Asset Pricing",
+  "name": "Fama-French 3-factor",
+  "formula": "Rᵢ - r(f) = α + b MKT + s SMB + h HML + ε",
+  "meaning": "Market, size and value explain much of stock returns.",
+  "application": "Check if your 'alpha' is just a size or value tilt.",
+  "question": "Name the factors and what each one captures."
+ },
+ {
+  "id": "VI.1",
+  "upstream_id": "3.2",
+  "division": "Portfolio Science",
+  "name": "Portfolio variance",
+  "formula": "σₚ² = wᵀ Σ w",
+  "meaning": "Total risk of a portfolio from its weights and Σ.",
+  "application": "2 assets, 20% vol each, ρ = 0.5, 50/50: portfolio vol = 17.3%.",
+  "question": "When does adding an asset lower risk? When ρ < 1."
+ },
+ {
+  "id": "VI.2",
+  "upstream_id": "3.5",
+  "division": "Portfolio Science",
+  "name": "Shrinkage",
+  "formula": "Σ̂ = δ F + (1 - δ) S",
+  "meaning": "Blend the noisy sample matrix S with a simple target F (Ledoit-Wolf).",
+  "application": "More stable weights and risk estimates.",
+  "question": "Explain the bias-variance trade-off."
+ },
+ {
+  "id": "VI.3",
+  "upstream_id": "4.4",
+  "division": "Portfolio Science",
+  "name": "Mean-variance weights",
+  "formula": "w* = (1/γ) Σ⁻¹ μ",
+  "meaning": "Weights grow with expected return and shrink with risk (Markowitz).",
+  "application": "The base of portfolio construction.",
+  "question": "Why does it pile into estimation errors?"
+ },
+ {
+  "id": "VI.4",
+  "upstream_id": "8.3",
+  "division": "Portfolio Science",
+  "name": "Sharpe ratio",
+  "formula": "SR = (R - r(f)) / σ · SRyr = SRday × √252",
+  "meaning": "Return per unit of risk.",
+  "application": "Daily SR 0.1 is about 1.59 a year.",
+  "question": "Why can a high Sharpe strategy still blow up?"
+ },
+ {
+  "id": "VI.5",
+  "upstream_id": "8.4",
+  "division": "Portfolio Science",
+  "name": "Kelly criterion",
+  "formula": "f* = (bp - q) / b · f* = (μ - r) / σ²",
+  "meaning": "The bet size that maximizes long-run growth.",
+  "application": "p = 0.55, even odds: bet 10%. Most pros bet half.",
+  "question": "Why is full Kelly dangerous in practice?"
+ },
+ {
+  "id": "VII.1",
+  "upstream_id": "8.5",
+  "division": "Risk Analytics",
+  "name": "VaR, ES and drawdown",
+  "formula": "VaR₉₅ = 1.645 σ V · ES₉₅ = σ φ(1.645)/0.05 V",
+  "meaning": "Loss on a bad day, and the average loss beyond it.",
+  "application": "$1M, 2% daily vol: VaR $32.9k, ES $41.3k. Max DD = largest peak-to-trough fall.",
+  "question": "Why is VaR not enough on its own?"
+ },
+ {
+  "id": "VIII.1",
+  "upstream_id": "9.1",
+  "division": "Market Dynamics",
+  "name": "Spread and mid",
+  "formula": "mid = (bid + ask)/2 · spread = (ask - bid)/mid × 10⁴ bps",
+  "meaning": "The fair price, and the cost to cross.",
+  "application": "Every round trip pays the spread.",
+  "question": "Who earns the spread, and what risk do they take?"
+ },
+ {
+  "id": "VIII.2",
+  "upstream_id": "9.2",
+  "division": "Market Dynamics",
+  "name": "Order-book imbalance",
+  "formula": "I = Q(bid) / (Q(bid) + Q(ask))",
+  "meaning": "Which side of the book is heavier.",
+  "application": "A short-term direction signal. Weighted mid = (P(bid) Q(ask) + P(ask) Q(bid)) / total size.",
+  "question": "Bid 99.98 × 10, ask 100.02 × 30: where is fair value?"
+ },
+ {
+  "id": "VIII.3",
+  "upstream_id": "9.3",
+  "division": "Market Dynamics",
+  "name": "Square-root impact",
+  "formula": "ΔP/P ≈ Y σ √(Q / V)",
+  "meaning": "Big orders move price, but less than in proportion.",
+  "application": "σ = 2%, order = 1% of daily volume, Y = 1: about 0.2% impact.",
+  "question": "Why split a large order over time?"
+ },
+ {
+  "id": "VIII.4",
+  "upstream_id": "9.4",
+  "division": "Market Dynamics",
+  "name": "VWAP, TWAP, shortfall",
+  "formula": "VWAP = Σ pq / Σ q",
+  "meaning": "TWAP = equal slices over time. Shortfall = paper P&L - real P&L.",
+  "application": "The benchmarks every execution is judged against.",
+  "question": "When would you trade at TWAP instead of VWAP?"
+ },
+ {
+  "id": "VIII.5",
+  "upstream_id": "9.5",
+  "division": "Market Dynamics",
+  "name": "Avellaneda-Stoikov",
+  "formula": "r = s - q γ σ² (T - t)",
+  "meaning": "Spread = γσ²(T - t) + (2/γ) ln(1 + γ/k).",
+  "application": "Market making that skews quotes to get rid of inventory.",
+  "question": "You are long inventory. How do you move your quotes?"
+ },
+ {
+  "id": "IX.1",
+  "upstream_id": "10.4",
+  "division": "Computational Intelligence",
+  "name": "Precision, recall, F1",
+  "formula": "P = TP/(TP+FP) · R = TP/(TP+FN) · F1 = 2PR/(P+R)",
+  "meaning": "How often your 'yes' is right, and how many real winners you catch.",
+  "application": "Judge meta-labeling filters that decide take or skip.",
+  "question": "Accuracy is 99%. Why can the model still be useless?"
+ },
+ {
+  "id": "IX.2",
+  "upstream_id": "10.5",
+  "division": "Computational Intelligence",
+  "name": "Regime models (HMM)",
+  "formula": "P(sₜ | sₜ₋₁) = transition matrix",
+  "meaning": "Hidden market states, inferred from returns.",
+  "application": "Switch strategies on and off by regime.",
+  "question": "How do you avoid look-ahead when labeling regimes?"
+ },
+ {
+  "id": "X.1",
+  "upstream_id": "2.2",
+  "division": "Research Methodology",
+  "name": "t-stat of a Sharpe",
+  "formula": "t ≈ SR × √T",
+  "meaning": "Signal-to-noise of a return series (SR and T in the same period units).",
+  "application": "Monthly SR 0.2 over 36 months gives t = 1.2. Not significant.",
+  "question": "Annual Sharpe 1 over 4 years: t = 2. Borderline."
+ },
+ {
+  "id": "X.2",
+  "upstream_id": "2.5",
+  "division": "Research Methodology",
+  "name": "Multiple testing",
+  "formula": "P(≥1 false win) = 1 - (1 - α)ᴺ",
+  "meaning": "Test enough ideas and some pass by luck.",
+  "application": "20 tests at 5% gives a 64% chance of at least one fake winner.",
+  "question": "Why is your best backtest overstated?"
+ },
+ {
+  "id": "X.3",
+  "upstream_id": "10.1",
+  "division": "Research Methodology",
+  "name": "Backtest biases",
+  "formula": "signal at t → trade at t + 1",
+  "meaning": "Look-ahead, survivorship, data snooping, missing costs.",
+  "application": "The four leaks behind most fake backtests.",
+  "question": "Name three ways a backtest can lie."
+ },
+ {
+  "id": "X.4",
+  "upstream_id": "10.2",
+  "division": "Research Methodology",
+  "name": "Walk-forward validation",
+  "formula": "train [past] → test [next block] → roll",
+  "meaning": "Always test on data the model has never seen. Purge overlapping labels.",
+  "application": "The only honest estimate of out-of-sample performance.",
+  "question": "Why is shuffled k-fold wrong for time series?"
+ },
+ {
+  "id": "X.5",
+  "upstream_id": "10.3",
+  "division": "Research Methodology",
+  "name": "Deflated Sharpe",
+  "formula": "SR₀ = σ(SR) [(1-γ)Φ⁻¹(1 - 1/N) + γΦ⁻¹(1 - 1/(Ne))]",
+  "meaning": "The Sharpe the luckiest of N worthless tries would show.",
+  "application": "N = 50, σ(SR) = 0.5: you must beat 1.14.",
+  "question": "You tested 100 strategies. Is the best one real?"
+ }
+]
