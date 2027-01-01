@@ -792,3 +792,16 @@ def test_rebalance_reference():
         expected = np.clip(.5 + tilt, .25, .65)
         close(result["weights"], [expected, 1-expected], abs_=1e-7)
         close(result["cost"], .02*abs(expected-.5), abs_=1e-8)
+
+
+@verifies("rank_ic", method="SciPy Spearman with statsmodels intercept-only HAC and delayed prices")
+def test_rank_ic():
+    rng = np.random.default_rng(119)
+    s = rng.integers(0, 5, size=(50, 35))
+    p = np.exp(rng.normal(size=(56, 35)))
+    ic = [stats.spearmanr(s[t], p[t+6]/p[t+2]-1).statistic for t in range(50)]
+    fit = sm.OLS(ic, np.ones(50)).fit(cov_type="HAC", cov_kwds={"maxlags":5, "use_correction":False})
+    out = rm.rank_ic(s, p, 4, 5, 2)
+    close(out["ic"], ic)
+    close(out["mean_ic"], fit.params[0])
+    close(out["hac_se"], fit.bse[0])

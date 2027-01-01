@@ -1,6 +1,6 @@
 # MCP and AI integration
 
-`rhystic-mcp` is a Model Context Protocol server over stdio with 184 tools, one per function that accepts JSON input. Its server name is `rhystic-math`. The server runs locally and needs no API key.
+`rhystic-mcp` is a Model Context Protocol server over stdio with 185 tools, one per function that accepts JSON input. Its server name is `rhystic-math`. The server runs locally and needs no API key.
 
 ## Connect
 

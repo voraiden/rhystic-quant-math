@@ -13,7 +13,7 @@ Rhystic Math does not depend on any model or provider. Every interface calls the
 | Python | `import rhystic_math` (no added validation) | [Custom agents](custom-agents.md) |
 | No tool calling | copy and paste | [Plain text](plain-text.md) |
 
-## Discovery instead of 184 tools
+## Discovery instead of 185 tools
 Small models struggle with long tool lists. `rhystic-ai` always uses four tools: `search_functions`, `describe_function`, `call_function`, `list_divisions`. MCP and REST offer the same with `rhystic-mcp --discovery` and `/openapi-discovery.json`.
 
 ## What each function exposes

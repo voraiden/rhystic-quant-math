@@ -16,7 +16,7 @@
 
 To make quantitative finance mathematics inspectable: every method with its assumptions stated, its numbers reproducible and its limits named. Rhystic Math is part of the Rhystic initiative, established 2026. It is an educational research library, not a source of trading advice.
 
-**Where the project stands.** 152 implementations and most explanations come from an upstream MIT project. Rhystic has added 34 native methods, an audit that corrected inherited defects, metadata, AI safety checks and draft studies, all produced with AI assistance and **none reviewed by a person**. It has **no original mathematical research yet**. The [contribution records](docs/contributions.md) track this as it changes.
+**Where the project stands.** 152 implementations and most explanations come from an upstream MIT project. Rhystic has added 35 native methods, an audit that corrected inherited defects, metadata, AI safety checks and draft studies, all produced with AI assistance and **none reviewed by a person**. It has **no original mathematical research yet**. The [contribution records](docs/contributions.md) track this as it changes.
 
 ## Maintainer
 
@@ -49,7 +49,7 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 
 <img alt="Architecture: Python, command line, MCP and compatibility interfaces over ten divisions and one set of implementations" src="assets/brand/diagrams/architecture.svg" width="100%">
 
-- **186 functions** across the ten divisions, on NumPy and SciPy only.
+- **187 functions** across the ten divisions, on NumPy and SciPy only.
 - **A strategy check** (`rhystic-check`) that asks whether a return series survives significance, selection-bias and drawdown tests.
 - **AI interfaces** (MCP, local REST, local models, tool schemas), so a model can call the functions instead of estimating numbers.
 - **A [formula reference](docs/formula-reference.md)** of 50 results with notes in each division.
@@ -143,7 +143,7 @@ A passing test shows that code matches the values written in the test. It does n
 
 | Claim | Level |
 |---|---|
-| 186 functions agree with an independent method on the tested inputs, 59 of them after a correction | Independently verified on those inputs (AI-run); [audit registry](docs/audit-registry.md) |
+| 187 functions agree with an independent method on the tested inputs, 59 of them after a correction | Independently verified on those inputs (AI-run); [audit registry](docs/audit-registry.md) |
 | Black-Scholes call and put prices agree with direct numerical integration on 360 cases | [Independently verified](benchmarks/black-scholes-verification.md) (AI-run) |
 | Any function, derivation or study | **Not** human-reviewed |
 

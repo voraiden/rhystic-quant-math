@@ -163,6 +163,7 @@ stationary_distribution,rhystic_math._inherited.level10_research_ml,inherited fr
 expected_duration,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Grimmett & Stirzaker, Probability and Random Processes']"
 hmm_filter,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Rabiner (1989), A tutorial on hidden Markov models']"
 fit_gaussian_hmm,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Rabiner (1989), A tutorial on hidden Markov models']"
+rank_ic,rhystic_math.native.signals,rhystic (AI-assisted),verified_against_reference,"['Spearman (1904), The Proof and Measurement of Association between Two Things', 'Newey & West (1987)']"
 point_in_time_split,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,"['Lopez de Prado, Advances in Financial Machine Learning']"
 holm_adjust,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,['Holm (1979)']
 benjamini_hochberg,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,['Benjamini & Hochberg (1995)']

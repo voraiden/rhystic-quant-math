@@ -12,7 +12,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | Status | Functions |
 |---|---|
 | corrected | 59 |
-| verified_against_reference | 127 |
+| verified_against_reference | 128 |
 
 ## I. Foundations
 
@@ -241,6 +241,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `prob_at_least_one_false_win` | inherited | corrected | binomial distribution, including a tiny-alpha precision case | Correlated tests lower the probability. Source: Casella & Berger, Statistical Inference. | Returned 0 for tiny alpha through cancellation; uses expm1/log1p. |
 | `probabilistic_sharpe_ratio` | inherited | corrected | simulation of the Sharpe estimator under normal returns | Not a probability that the strategy is profitable in future. Source: Bailey & Lopez de Prado (2012), The Sharpe Ratio Efficient Frontier. | Accepted impossible skew/kurtosis pairs. |
 | `purged_kfold_splits` | Rhystic | verified_against_reference | invariants and block-length statistics | Trains on the future; not a backtest. Source: Lopez de Prado, Advances in Financial Machine Learning. |  |
+| `rank_ic` | Rhystic | verified_against_reference | SciPy Spearman with statsmodels intercept-only HAC and delayed prices | Constant rows invalid. HAC may be unreliable in small samples. Source: Spearman (1904), The Proof and Measurement of Association between Two Things; Newey & West (1987). |  |
 | `sharpe_p_value` | inherited | verified_against_reference | scipy one-sample t statistic and normal tail | Anti-conservative for small T (t distribution is wider). Source: Lo (2002), The Statistics of Sharpe Ratios. |  |
 | `sharpe_t_stat` | inherited | verified_against_reference | scipy one-sample t statistic and normal tail | Approximation; ignores skew and kurtosis. Source: Lo (2002), The Statistics of Sharpe Ratios. |  |
 | `sharpe_t_stat_autocorr` | inherited | corrected | statsmodels HAC (Bartlett) standard error of the mean | Unreliable for short series. Source: Newey & West (1987); Lo (2002), The Statistics of Sharpe Ratios. | Constant-series check fixed; docstring no longer attributes the method to Lo (2002) alone. |

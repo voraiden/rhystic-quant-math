@@ -1,6 +1,7 @@
 """(latex, output unit, domain, assumptions, failure cases, reference keys, complexity) per function."""
 
 REFERENCES = {
+    "spearman": "Spearman (1904), The Proof and Measurement of Association between Two Things",
     "gs": "Grimmett & Stirzaker, Probability and Random Processes",
     "cb": "Casella & Berger, Statistical Inference",
     "gvl": "Golub & Van Loan, Matrix Computations",
@@ -52,6 +53,7 @@ _HMM = "Gaussian emissions, fixed first-order transition matrix."
 _RANGE = "Continuous trading, no overnight gap, constant volatility within a bar."
 
 ENTRIES = {
+    "rank_ic": (r"IC_t=\rho_S(s_t, P_{t+d+h}/P_{t+d}-1)", "rank correlations and HAC SE", "Positive prices, n and assets >= 3, d and h >= 1, h-1 <= lags < n.", "Point-in-time scores, fixed universe, equally spaced weakly stationary IC observations.", "Constant rows invalid. HAC may be unreliable in small samples.", "spearman nw", "O(n A log A + n L)"),
     "constrained_rebalance": (r"\max_w\ \mu^T w-\gamma w^T Cw/2-c^T|w-w_0|", "weights and per-period utility diagnostics", "1 to 100 assets, long only, unit budget, PSD covariance, positive risk aversion.", "Linear trading costs debited from return with a separate reserve.", "Rejects infeasible constraints or excessive numerical gap. Ignores market impact and partial fills.", "mark bv", "Dense O(n^2) storage, iterative QP and LP"),
     "point_in_time_split": (r"y_i<c-g,\quad c\le d_j<s", "row indices", "Ordered UTC integer ticks within JSON safe range, gap >= 0.", "Truthful point-in-time inputs, labels available no earlier than decision.", "Rejects future features and empty sets. Cannot detect falsified timestamps or survivorship bias.", "lpd", "O(n)"),
     # I. Foundations

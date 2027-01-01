@@ -27,6 +27,7 @@ Module: `rhystic_math.research_methodology`
 | `prob_at_least_one_false_win` | P(at least one false win) = 1 - (1 - alpha)^N. |
 | `probabilistic_sharpe_ratio` | Normal-approximation score for exceeding a per-period Sharpe benchmark. |
 | `purged_kfold_splits` | K-fold splits of ordered data with contiguous test blocks, purging and an embargo. |
+| `rank_ic` | Cross-sectional Spearman IC against subsequent holding-period returns. |
 | `sharpe_p_value` | Normal-approximation p-value for a Sharpe t-stat. |
 | `sharpe_t_stat` | t-stat of a Sharpe ratio: t ~ SR * sqrt(T). |
 | `sharpe_t_stat_autocorr` | Sharpe t-stat adjusted for autocorrelation with a Newey-West (Bartlett) correction. |

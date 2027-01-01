@@ -3893,6 +3893,44 @@
   }
  },
  {
+  "name": "rank_ic",
+  "title": "X. Research Methodology: rank_ic",
+  "description": "[Research Methodology] Cross-sectional Spearman IC against subsequent holding-period returns.\n\nRows are equally spaced times and columns are the same assets throughout.\nScore t must be known at t. Entry occurs at t+delay and exit at\nt+delay+horizon, with both intervals strictly positive. Supply only\nevaluation scores and exactly delay+horizon additional price rows.\nUses average ranks for ties. Returns one IC per score row, its mean\nand Bartlett HAC standard error without a finite-sample correction.\nRequire at least three dates and three assets, nonconstant cross sections,\nand lags from horizon-1 to number of scores minus one. Rejects missing\nobservations. The caller must establish a point-in-time universe.\n\n>>> x = [[1, 2, 3], [3, 2, 1], [1, 3, 2]]\n>>> p = [[1, 1, 1], [1, 1, 1], [1, 2, 3], [1, 4, 9], [1, 8, 27]]\n>>> round(rank_ic(x, p, 1, 0)[\"mean_ic\"], 6)\n0.166667",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "scores": {
+     "type": "array",
+     "description": "point-in-time signal panel, rows are dates [ordinal scores]"
+    },
+    "prices": {
+     "type": "array",
+     "description": "positive total return prices, rows are dates [price per asset]"
+    },
+    "horizon": {
+     "type": "integer",
+     "description": "holding period after execution [observations]"
+    },
+    "lags": {
+     "type": "integer",
+     "description": "Bartlett HAC bandwidth [observations]"
+    },
+    "delay": {
+     "type": "integer",
+     "description": "periods between score and entry [observations]",
+     "default": 1
+    }
+   },
+   "required": [
+    "scores",
+    "prices",
+    "horizon",
+    "lags"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
   "name": "realized_volatility",
   "title": "VIII. Market Dynamics: realized_volatility",
   "description": "[Market Dynamics] sqrt(mean(r^2) * periods_per_year): zero-mean realized volatility.\n\n>>> round(realized_volatility([0.01, -0.01], 252), 4)\n0.1587",

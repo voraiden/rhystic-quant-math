@@ -26,6 +26,7 @@ from ._inherited.check import (
     min_track_record_length,
     check_strategy,
 )
+from .native.signals import rank_ic
 from .native.validation import (
     point_in_time_split,
     holm_adjust,
@@ -37,6 +38,7 @@ from .native.validation import (
 NUMERAL = "X"
 TITLE = "Research Methodology"
 __all__ = [
+    "rank_ic",
     "point_in_time_split",
     "holm_adjust",
     "benjamini_hochberg",

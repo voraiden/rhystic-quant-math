@@ -43,3 +43,4 @@ RM-001D. OpenAI Codex added stable coverage and historical tail calculations, in
 RM-001D. OpenAI Codex reproduced zero-budget failures in two inherited solvers, separated the base portfolio from the active tilt and added analytical tests.
 RM-001. OpenAI Codex implemented a bounded cost-aware rebalance with independent optimality diagnostics, tests, derivation and synthetic example. Updated generated licensing guidance, provenance and test discovery.
 OpenAI Codex refreshed the durable RM-001 checkpoint with verification results and remaining work.
+OpenAI Codex added delayed rank correlation, reused the price-change and HAC implementations, verified against SciPy and statsmodels, and specified the synthetic signal experiment.

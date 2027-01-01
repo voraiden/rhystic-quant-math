@@ -1,6 +1,6 @@
 # Rhystic Math research API v1
 
-The twelve domains in `rhystic_math.catalog.RESEARCH_DIVISIONS` classify existing methods. The original ten Python module paths remain compatible. A classification does not establish completeness. Signal research currently has only three building blocks. Full strategy validation and signal studies remain open. [Constrained allocation](../derivations/constrained_rebalance.md) supports long-only caps and a one-way turnover budget.
+The twelve domains in `rhystic_math.catalog.RESEARCH_DIVISIONS` classify existing methods. The original ten Python module paths remain compatible. A classification does not establish completeness. Signal research includes delayed rank correlation with HAC uncertainty. Full strategy validation and signal studies remain open. [Constrained allocation](../derivations/constrained_rebalance.md) supports long-only caps and a one-way turnover budget.
 
 ```python
 from rhystic_math.catalog import RESEARCH_DIVISIONS

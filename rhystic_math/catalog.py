@@ -22,7 +22,7 @@ _SPECIAL = {
     2: "holm_adjust benjamini_hochberg stationary_bootstrap_indices",
     3: "realized_volatility parkinson_volatility garman_klass_volatility rogers_satchell_volatility hmm_filter fit_gaussian_hmm",
     4: "stationary_distribution expected_duration",
-    5: "lag_signal hedge_ratio spread",
+    5: "rank_ic lag_signal hedge_ratio spread",
     6: ("covariance_matrix covariance_from_vols_corr pca_explained_variance pca_components "
         "beta capm_expected_return alpha ols_factor_loadings fama_french_expected_excess "
         "scaled_identity_target constant_correlation_target shrink_covariance "

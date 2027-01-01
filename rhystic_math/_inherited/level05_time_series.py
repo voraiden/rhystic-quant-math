@@ -60,16 +60,21 @@ def log_returns(prices) -> np.ndarray:
     p = _arr(prices, "prices", 2)
     if np.any(p <= 0):
         raise ValueError("prices must be positive")
+    return _log_change(p[:-1], p[1:])
+
+
+def _log_change(start: np.ndarray, end: np.ndarray) -> np.ndarray:
+    """Elementwise changes for aligned, positive, finite prices."""
     # Nearby prices can round to identical logs. For large jumps retain
     # log differences so the price ratio never needs to fit in float64.
-    change = np.diff(p)
-    near = np.abs(change) <= 0.5 * p[:-1]
+    change = end - start
+    near = np.abs(change) <= 0.5 * start
     out = np.empty_like(change)
-    out[near] = np.log1p(change[near] / p[:-1][near])
+    out[near] = np.log1p(change[near] / start[near])
     if not near.all():
         # Split mantissa and exponent to avoid subtracting two large logs.
-        a, ea = np.frexp(p[:-1][~near])
-        b, eb = np.frexp(p[1:][~near])
+        a, ea = np.frexp(start[~near])
+        b, eb = np.frexp(end[~near])
         out[~near] = np.log(b / a) + (eb - ea) * np.log(2.0)
     return out
 

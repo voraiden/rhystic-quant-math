@@ -5,6 +5,11 @@ _S = "series of per-period returns, decimals"
 _M = "N by N matrix, squared return units per period"
 
 PARAMETERS = {
+    'rank_ic.scores': ('point-in-time signal panel, rows are dates', 'ordinal scores'),
+    'rank_ic.prices': ('positive total return prices, rows are dates', 'price per asset'),
+    'rank_ic.horizon': ('holding period after execution', 'observations'),
+    'rank_ic.lags': ('Bartlett HAC bandwidth', 'observations'),
+    'rank_ic.delay': ('periods between score and entry', 'observations'),
     'constrained_rebalance.mu': ('expected returns per asset', 'decimal per holding period'),
     'constrained_rebalance.cov': ('asset covariance matrix', 'squared returns per holding period'),
     'constrained_rebalance.current': ('pre-trade long-only portfolio', 'fraction of capital'),

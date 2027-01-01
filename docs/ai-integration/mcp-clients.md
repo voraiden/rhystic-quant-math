@@ -1,6 +1,6 @@
 # MCP clients
 
-Install first: `pip install git+https://github.com/voraiden/rhystic-quant-math`. Add `--discovery` to the command for four search-and-call tools instead of 184.
+Install first: `pip install git+https://github.com/voraiden/rhystic-quant-math`. Add `--discovery` to the command for four search-and-call tools instead of 185.
 
 | Client | Setup |
 |---|---|
