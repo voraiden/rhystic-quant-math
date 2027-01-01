@@ -9,14 +9,22 @@ import numpy as np
 from . import _validate as v
 
 
+def _relative_weights(weights) -> np.ndarray:
+    w = v.vector(weights, "weights")
+    scale = float(np.max(np.abs(w)))
+    if scale == 0:
+        raise ValueError("weights are all zero, portfolio variance is zero")
+    return w / scale
+
+
 def risk_contributions(weights, cov) -> list:
     """Each asset's share of portfolio variance, w_i (Cov w)_i / (w' Cov w). Shares sum to 1.
 
     >>> [round(x, 2) for x in risk_contributions([0.5, 0.5], [[0.04, 0], [0, 0.01]])]
     [0.8, 0.2]
     """
-    w = v.vector(weights, "weights")
-    c = v.covariance(cov, w.size)
+    w = _relative_weights(weights)
+    c = v.relative_covariance(cov, w.size)
     marginal = c @ w
     total = float(w @ marginal)
     if total <= 0:
@@ -33,7 +41,7 @@ def risk_parity_weights(cov, tol: float = 1e-10, max_iter: int = 10_000) -> list
     >>> [round(x, 4) for x in risk_parity_weights([[0.04, 0], [0, 0.01]])]
     [0.3333, 0.6667]
     """
-    c = v.covariance(cov)
+    c = v.relative_covariance(cov)
     n = c.shape[0]
     if n > 500:
         raise ValueError("at most 500 assets")
@@ -45,7 +53,10 @@ def risk_parity_weights(cov, tol: float = 1e-10, max_iter: int = 10_000) -> list
     for _ in range(v.integer(max_iter, "max_iter", 1, 100_000)):
         for i in range(n):
             off = c[i] @ x - c[i, i] * x[i]
-            x[i] = (-off + math.sqrt(off * off + 4.0 * c[i, i] * budget)) / (2.0 * c[i, i])
+            root = math.hypot(off, 2 * math.sqrt(c[i, i] * budget))
+            # Rationalize the positive root when subtraction loses digits.
+            x[i] = (2 * budget / (root + off) if off >= 0
+                    else (root - off) / (2 * c[i, i]))
         if np.max(np.abs(x * (c @ x) - budget)) < tol:
             return (x / x.sum()).tolist()
     raise ValueError("risk parity did not converge; check the conditioning of cov")
@@ -57,9 +68,7 @@ def effective_number_of_assets(weights) -> float:
     >>> effective_number_of_assets([0.25, 0.25, 0.25, 0.25])
     4.0
     """
-    w = np.abs(v.vector(weights, "weights"))
-    if w.sum() == 0:
-        raise ValueError("weights are all zero")
+    w = np.abs(_relative_weights(weights))
     s = w / w.sum()
     return float(1.0 / np.sum(s * s))
 
@@ -70,8 +79,8 @@ def diversification_ratio(weights, cov) -> float:
     >>> round(diversification_ratio([0.5, 0.5], [[0.04, 0], [0, 0.04]]), 4)
     1.4142
     """
-    w = v.vector(weights, "weights")
-    if np.any(w < 0) or w.sum() == 0:
+    w = _relative_weights(weights)
+    if np.any(w < 0):
         raise ValueError("weights must be non-negative and not all zero")
-    c = v.covariance(cov, w.size)
+    c = v.relative_covariance(cov, w.size)
     return float(w @ np.sqrt(np.diag(c)) / math.sqrt(w @ c @ w))

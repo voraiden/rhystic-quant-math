@@ -1,0 +1,27 @@
+{
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "logical_processors": 16,
+  "measurements": [
+    {
+      "assets": 8,
+      "median_ms": 0.22749998606741428,
+      "peak_traced_bytes": 5090,
+      "max_share_error": 1.6239870559431324e-11
+    },
+    {
+      "assets": 32,
+      "median_ms": 1.970799989067018,
+      "peak_traced_bytes": 44200,
+      "max_share_error": 8.763906614306372e-11
+    },
+    {
+      "assets": 128,
+      "median_ms": 78.17910000449046,
+      "peak_traced_bytes": 656576,
+      "max_share_error": 9.963613614716316e-11
+    }
+  ]
+}

@@ -26,12 +26,17 @@ def distribution(x, name: str) -> np.ndarray:
     return a
 
 
-def covariance(c, size: int | None = None) -> np.ndarray:
+def relative_covariance(c, size: int | None = None) -> np.ndarray:
     a = np.asarray(c, dtype=float)
     if a.ndim != 2 or a.shape[0] != a.shape[1] or a.size == 0 or not np.all(np.isfinite(a)):
         raise ValueError("cov must be a finite square matrix")
     if size is not None and a.shape[0] != size:
         raise ValueError("cov size does not match the weights")
+    # Only for degree-zero statistics. Preserve the original physical units elsewhere.
+    scale = np.max(np.abs(a))
+    if scale == 0:
+        raise ValueError("cov must be positive definite")
+    a = a / scale
     if not np.allclose(a, a.T, rtol=1e-8, atol=1e-12 * np.abs(a).max()):
         raise ValueError("cov must be symmetric")
     if np.linalg.eigvalsh(a).min() <= 1e-12 * np.abs(a).max():
