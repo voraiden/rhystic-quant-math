@@ -55,10 +55,23 @@ def log_returns(prices) -> np.ndarray:
     >>> round(float(log_returns([100, 101])[0]), 5)
     0.00995
     """
+    if np.ndim(prices) != 1:
+        raise ValueError("prices must be one-dimensional")
     p = _arr(prices, "prices", 2)
     if np.any(p <= 0):
         raise ValueError("prices must be positive")
-    return np.diff(np.log(p))
+    # Nearby prices can round to identical logs. For large jumps retain
+    # log differences so the price ratio never needs to fit in float64.
+    change = np.diff(p)
+    near = np.abs(change) <= 0.5 * p[:-1]
+    out = np.empty_like(change)
+    out[near] = np.log1p(change[near] / p[:-1][near])
+    if not near.all():
+        # Split mantissa and exponent to avoid subtracting two large logs.
+        a, ea = np.frexp(p[:-1][~near])
+        b, eb = np.frexp(p[1:][~near])
+        out[~near] = np.log(b / a) + (eb - ea) * np.log(2.0)
+    return out
 
 
 def simple_returns(prices) -> np.ndarray:
@@ -67,10 +80,12 @@ def simple_returns(prices) -> np.ndarray:
     >>> round(float(simple_returns([100, 110])[0]), 6)
     0.1
     """
+    if np.ndim(prices) != 1:
+        raise ValueError("prices must be one-dimensional")
     p = _arr(prices, "prices", 2)
     if np.any(p <= 0):
         raise ValueError("prices must be positive")
-    return p[1:] / p[:-1] - 1.0
+    return np.diff(p) / p[:-1]
 
 
 def annualize_vol(sigma_daily, periods: int = 252):

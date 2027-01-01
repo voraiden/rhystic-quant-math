@@ -2400,10 +2400,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "numpy identities, statsmodels acf and simulation of sums",
    "tested": true,
-   "correction": null,
+   "correction": "Adjacent prices could produce zero after subtracting rounded logarithms. Use log1p nearby and reject matrices.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -2438,10 +2438,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "numpy identities, statsmodels acf and simulation of sums",
    "tested": true,
-   "correction": null,
+   "correction": "Ratio minus one lost significant digits for small changes. Difference before division and reject matrices.",
    "reviewed_by_person": false
   },
   "callable_from_json": true

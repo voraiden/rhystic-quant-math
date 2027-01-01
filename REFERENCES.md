@@ -1,3 +1,5 @@
 # References
 
 For each recovered method see [the method inventory](docs/methods.csv), [audit](docs/audit-registry.md) and the corresponding metadata entry. Bibliographic reconciliation and independent reproduction are ongoing. The [original library](https://github.com/51bodila/quant-trading-math/tree/19e52378e8ac499bd833d51c35bb6efbadf4315c) supplied the inherited implementations. Source attribution is separate from empirical validation.
+
+[Research ledger](research/sources.csv) tracks retrieval and reproduction separately. For return calculations see [NumPy log1p](https://numpy.org/doc/stable/reference/generated/numpy.log1p.html), [NIST logarithm series](https://dlmf.nist.gov/4.6) and [Decimal reference arithmetic](https://docs.python.org/3/library/decimal.html). The regression suite uses 90-digit arithmetic and a two-ULP tolerance for logarithmic returns. At 1e200 the next larger price previously gave zero log return. Nearby changes now use log1p and distant prices use binary mantissa and exponent differences. Both return methods reject accidental multi-asset matrices.

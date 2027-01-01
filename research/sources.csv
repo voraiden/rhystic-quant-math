@@ -1,0 +1,35 @@
+source,url,domain,version_or_doi,review,reproduction,redistribution
+NumPy,https://github.com/numpy/numpy,array algebra,2.6.0,initial review,pending,no source redistribution
+SciPy,https://github.com/scipy/scipy,root solver,1.18.1,initial review,pending,no source redistribution
+statsmodels,https://github.com/statsmodels/statsmodels,time series,pending,initial review,pending,no source redistribution
+SymPy,https://github.com/sympy/sympy,symbolic reference,pending,initial review,pending,no source redistribution
+JAX,https://github.com/jax-ml/jax,automatic differentiation,pending,initial review,pending,no source redistribution
+scikit-learn,https://github.com/scikit-learn/scikit-learn,covariance and learning,pending,initial review,pending,no source redistribution
+NIST DLMF,https://dlmf.nist.gov/,special functions,pending,initial review,pending,no source redistribution
+QuantLib,https://github.com/lballabio/QuantLib,pricing,pending,initial review,pending,no source redistribution
+CVXPY,https://github.com/cvxpy/cvxpy,convex optimization,pending,initial review,pending,no source redistribution
+skfolio,https://github.com/skfolio/skfolio,portfolio validation,pending,initial review,pending,no source redistribution
+PyPortfolioOpt,https://github.com/PyPortfolio/PyPortfolioOpt,allocation,pending,initial review,pending,no source redistribution
+Riskfolio-Lib,https://github.com/dcajasn/Riskfolio-Lib,risk budgeting,pending,initial review,pending,no source redistribution
+arch,https://github.com/bashtage/arch,garch_forecast,pending,initial review,pending,no source redistribution
+Boyd and Vandenberghe,https://web.stanford.edu/~boyd/cvxbook/,convex optimization,pending,initial review,pending,no source redistribution
+Palomar,https://portfoliooptimizationbook.com/,risk_parity_weights,pending,initial review,synthetic risk budgets only,no source redistribution
+Qlib,https://github.com/microsoft/qlib,research lifecycle,pending,initial review,pending,no source redistribution
+Lopez de Prado,https://quantresearch.org/Publications.htm,multiple testing,pending,initial review,pending,no source redistribution
+SSRN 2731886,https://ssrn.com/abstract=2731886,pending identification,pending,retrieval failed,pending,no source redistribution
+Avellaneda and Lee,https://traders.berkeley.edu/papers/Statistical%20arbitrage%20in%20the%20US%20equities%20market.pdf,pairs and PCA,pending,initial review,pending,no source redistribution
+Ledoit and Wolf,https://www.ledoit.net/ole1a.pdf,ledoit_wolf_covariance,pending,retrieval failed,pending,no source redistribution
+Kenneth French,https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html,factor data,pending,initial review,pending,no source redistribution
+QuantEcon,https://quantecon.org/,Markov models,pending,initial review,pending,no source redistribution
+MIT OCW,https://ocw.mit.edu/,numerics,pending,initial review,pending,no source redistribution
+Almgren Chriss optimal execution portfolio transactions,https://doi.org/10.21314/JOR.2001.041,execution schedule,10.21314/JOR.2001.041,bibliographic lookup,pending,no source redistribution
+Avellaneda Stoikov High-frequency trading in a limit order book,https://doi.org/10.1080/14697680701381228,as_quotes,10.1080/14697680701381228,bibliographic lookup,pending,no source redistribution
+Kyle continuous auctions insider trading,https://doi.org/10.2307/1913210,impact,10.2307/1913210,bibliographic lookup,pending,no source redistribution
+Hasbrouck Empirical Market Microstructure Oxford,https://doi.org/10.1093/oso/9780195301649.001.0001,market dynamics,10.1093/oso/9780195301649.001.0001,bibliographic lookup,pending,no source redistribution
+Engle ARCH 1982,https://doi.org/10.2307/1912773,conditional variance,10.2307/1912773,bibliographic lookup,pending,no source redistribution
+Bollerslev Generalized autoregressive conditional heteroskedasticity,https://doi.org/10.1016/0304-4076(86)90063-1,garch_forecast,10.1016/0304-4076(86)90063-1,bibliographic lookup,pending,no source redistribution
+Engle Granger cointegration error correction,https://doi.org/10.2307/1913236,coint_test,10.2307/1913236,bibliographic lookup,pending,no source redistribution
+Black Litterman Global Portfolio Optimization,https://doi.org/10.2469/faj.v48.n5.28,allocation,10.2469/faj.v48.n5.28,bibliographic lookup,pending,no source redistribution
+Bailey deflated sharpe ratio,https://doi.org/10.3905/jpm.2014.40.5.094,deflated_sharpe_ratio,10.3905/jpm.2014.40.5.094,bibliographic lookup,pending,no source redistribution
+Bailey probability backtest overfitting,https://doi.org/10.21314/JCF.2016.322,selection bias,10.21314/JCF.2016.322,bibliographic lookup,pending,no source redistribution
+Fama French common risk factors 1993,https://doi.org/10.1016/0304-405X(93)90023-5,ols_factor_loadings,10.1016/0304-405X(93)90023-5,bibliographic lookup,pending,no source redistribution

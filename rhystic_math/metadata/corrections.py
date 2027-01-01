@@ -1,6 +1,8 @@
-"""Defects found in the inherited code during the M001 audit, and what changed."""
+"""Defects found in the inherited code during M001 and RM-001, and what changed."""
 
 CORRECTIONS = {
+    "log_returns": "Adjacent prices could produce zero after subtracting rounded logarithms. Use log1p nearby and reject matrices.",
+    "simple_returns": "Ratio minus one lost significant digits for small changes. Difference before division and reject matrices.",
     "variance": "E[X^2]-E[X]^2 returned 0 for [1e9+1, 1e9+2, 1e9+3] (true 2/3); now uses the centred form.",
     "bayes_rule": "Accepted impossible inputs (e.g. likelihood 0, prior 0.9, evidence 0.5); now rejected.",
     "variance_of_sum": "An absolute tolerance let impossible covariances through and return a negative variance.",

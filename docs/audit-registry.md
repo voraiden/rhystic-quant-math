@@ -11,8 +11,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 
 | Status | Functions |
 |---|---|
-| corrected | 56 |
-| verified_against_reference | 128 |
+| corrected | 58 |
+| verified_against_reference | 126 |
 
 ## I. Foundations
 
@@ -83,7 +83,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `half_life_from_series` | inherited | verified_against_reference | exact deterministic decay | Returns infinity when not reverting. Source: Tsay, Analysis of Financial Time Series. |  |
 | `hedge_ratio` | inherited | corrected | statsmodels OLS and scipy.stats.linregress | Ratios drift over time. Source: Engle & Granger (1987). | Constant-series check relied on exact zero. |
 | `ljung_box` | Rhystic | verified_against_reference | statsmodels acorr_ljungbox | Degrees of freedom not adjusted for fitted models. Source: Ljung & Box (1978). |  |
-| `log_returns` | inherited | verified_against_reference | numpy identities, statsmodels acf and simulation of sums | 2-D input is flattened. Source: Tsay, Analysis of Financial Time Series. |  |
+| `log_returns` | inherited | corrected | numpy identities, statsmodels acf and simulation of sums | 2-D input is flattened. Source: Tsay, Analysis of Financial Time Series. | Adjacent prices could produce zero after subtracting rounded logarithms. Use log1p nearby and reject matrices. |
 | `mackinnon_coint_crit` | inherited | verified_against_reference | statsmodels mackinnoncrit and two-step OLS | Not for other variable counts. Source: MacKinnon (2010), Critical Values for Cointegration Tests. |  |
 | `mean_reversion_speed` | inherited | corrected | exact deterministic decay | Biased toward faster reversion in short samples. Source: Tsay, Analysis of Financial Time Series. | Constant-series check relied on exact zero. |
 | `newey_west_se` | Rhystic | verified_against_reference | statsmodels OLS with HAC covariance | Downward biased in small samples; bandwidth matters. Source: Newey & West (1987). |  |
@@ -91,7 +91,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `ols_beta_one_variable` | inherited | corrected | statsmodels OLS and scipy.stats.linregress | Sensitive to outliers. Source: Casella & Berger, Statistical Inference. | Constant regressor could produce a meaningless slope from rounding noise. |
 | `ols_fit` | inherited | corrected | statsmodels OLS and scipy.stats.linregress | Spurious between trending series. Source: Hamilton, Time Series Analysis. | Inherits the constant-series checks. |
 | `r_squared` | inherited | corrected | statsmodels OLS and scipy.stats.linregress | Can be negative out of sample. Source: Hamilton, Time Series Analysis. | Constant-target check relied on exact zero. |
-| `simple_returns` | inherited | verified_against_reference | numpy identities, statsmodels acf and simulation of sums | Simple returns do not add across time. Source: Tsay, Analysis of Financial Time Series. |  |
+| `simple_returns` | inherited | corrected | numpy identities, statsmodels acf and simulation of sums | Simple returns do not add across time. Source: Tsay, Analysis of Financial Time Series. | Ratio minus one lost significant digits for small changes. Difference before division and reject matrices. |
 | `spread` | inherited | verified_against_reference | statsmodels mackinnoncrit and two-step OLS | An estimated beta uses the whole sample (look-ahead). Source: Engle & Granger (1987). |  |
 | `variance_ratio` | Rhystic | verified_against_reference | analytic value for AR(1) returns and null-rejection simulation | z invalid under heteroskedasticity. Source: Lo & MacKinlay (1988). |  |
 

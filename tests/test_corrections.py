@@ -119,6 +119,7 @@ def test_every_correction_has_a_regression_test():
     from rhystic_math.metadata import CORRECTIONS
 
     covered_elsewhere = {
+        "simple_returns", "log_returns",  # tests/test_return_precision.py
         "variance", "normal_coverage", "prob_at_least_one_false_win", "tests_for_false_win_prob",
         "is_positive_semidefinite", "put_from_call", "call_from_put", "parity_gap", "adf_test",
         "gamblers_ruin_unfair", "hmm_filter", "walk_forward_splits"}

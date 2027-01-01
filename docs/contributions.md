@@ -34,3 +34,4 @@ None recorded yet. An entry here needs work the maintainer did and can explain, 
 RM-001A/B. OpenAI Codex recovered snapshots, tested combined code and prepared provenance, packaging and rights notices for Aiden Yeung.
 RM-001C. OpenAI Codex added the read-only research catalog, integration conventions and partition test.
 RM-001D cycle 1. OpenAI Codex stabilized scale-free risk statistics and added analytical and independent numerical tests and a seeded benchmark.
+RM-001D cycle 2. OpenAI Codex verified the return cancellation defect, revised two inherited implementations, updated registry evidence and started the research ledger.
