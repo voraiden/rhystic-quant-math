@@ -50,3 +50,4 @@ OpenAI Codex corrected PCA and covariance scale handling, checked analytical and
 OpenAI Codex verified public-domain metadata and specified a frozen expanding-window forecast experiment before evaluating the holdout.
 OpenAI Codex ran study 007 once using the fixed design, recorded all holdout predictions and reported the negative result.
 OpenAI Codex corrected a GARCH first-step cancellation failure, documented the in-sample initialization limit and added forecast prefix and independent recursion tests.
+OpenAI Codex specified all synthetic workflow cases and expected comparisons before running.

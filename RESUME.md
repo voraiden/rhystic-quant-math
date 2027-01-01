@@ -37,3 +37,4 @@ At c06566d GitHub Actions run 53080883948 passed including isolated wheel verifi
 Study 007 protocol committed before scoring. Do not tune on the reserved final 40 quarters.
 Study 007 complete. 40 held-out quarterly observations are now spent. MAE difference 0.04699 with interval [-0.03898,0.13296]. No improvement supported. Do not tune and retest on these quarters.
 At cf428bf all 781 tests passed. GARCH forecasts returned zero instead of 1e-18 on the first step. Stable geometric sum and explicit first step passed 40 targeted tests. Always supply init_var from pre-evaluation observations for forecasting.
+Study 008 protocol fixed before running six synthetic workflows. Implement and report all cells, keeping explanatory factors apart from forecasts.
