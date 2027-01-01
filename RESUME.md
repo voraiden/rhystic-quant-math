@@ -34,3 +34,4 @@ At 7f6cb29 the budget fixes passed 749 tests. First cost-aware allocation integr
 Rank IC passed independent HAC and Spearman checks and prefix stability tests. Next execute study 006 from the committed design, reporting all eight comparisons.
 Study 006 completed with design edfcdd4. Every control interval included zero, as did the longest signal delay. No market data or profitability inference.
 At c06566d GitHub Actions run 53080883948 passed including isolated wheel verification. PCA trace, correlation and fourth-moment defects reproduced. See tests/test_covariance_scale.py and benchmarks/README.md. Next verify the scaled path and run a historical forecasting comparison.
+Study 007 protocol committed before scoring. Do not tune on the reserved final 40 quarters.
