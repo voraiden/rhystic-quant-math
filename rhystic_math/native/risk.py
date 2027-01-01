@@ -13,7 +13,10 @@ from . import _validate as v
 
 def _tail_size(n: int, confidence: float) -> float:
     size = n * (1.0 - v.confidence(confidence))
-    if size < 1.0 - 1e-9:
+    nearest = round(size)
+    if abs(size - nearest) <= n * math.ulp(float(confidence)) / 2 + math.ulp(size):
+        size = float(nearest)
+    if size < 1.0:
         raise ValueError(f"need at least {math.ceil(1 / (1 - confidence))} observations for this confidence")
     return size
 
@@ -28,7 +31,15 @@ def historical_var(returns, confidence: float = 0.95) -> float:
     """
     r = v.vector(returns, "returns", 2)
     _tail_size(r.size, confidence)
-    return float(-np.quantile(r, 1.0 - confidence))
+    position = (r.size - 1) * (1.0 - confidence)
+    lo = math.floor(position)
+    hi = min(lo + 1, r.size - 1)
+    values = np.partition(r, [lo, hi])
+    a, b, fraction = float(values[lo]), float(values[hi]), position - lo
+    # Opposite endpoints can have a difference larger than float64.
+    if a < 0 < b:
+        return -((1 - fraction)*a + fraction*b)
+    return -(a + fraction*(b-a))
 
 
 def historical_expected_shortfall(returns, confidence: float = 0.95) -> float:
@@ -40,11 +51,31 @@ def historical_expected_shortfall(returns, confidence: float = 0.95) -> float:
     >>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)
     0.05
     """
-    r = np.sort(v.vector(returns, "returns", 2))
+    r = v.vector(returns, "returns", 2)
     size = _tail_size(r.size, confidence)
-    whole = int(math.floor(size + 1e-9))
-    total = r[:whole].sum() + max(size - whole, 0.0) * r[min(whole, r.size - 1)]
-    return float(-total / size)
+    whole = math.floor(size)
+    ordered = np.partition(r, min(whole, r.size-1))
+    tail = ordered[:math.ceil(size)]
+    scale = float(np.abs(tail).max())
+    if scale == 0:
+        return 0.0
+    normalized = tail / scale
+    total = float(normalized[:whole].sum())
+    if size > whole:
+        total += (size - whole) * normalized[-1]
+    return float(-(total / size) * scale)
+
+
+def _deviance(observed: int, expected: float) -> float:
+    """Poisson deviance contribution before the factor two."""
+    if not observed:
+        return expected
+    delta = (observed - expected) / expected
+    if abs(delta) < 0.01:
+        # (1+d)log(1+d)-d, with the linear terms cancelled analytically.
+        return expected * delta**2 * math.fsum(
+            (-delta)**k / ((k+1)*(k+2)) for k in range(9))
+    return observed * (math.log(observed) - math.log(expected)) - (observed - expected)
 
 
 def kupiec_test(exceptions: int, n_obs: int, confidence: float = 0.95) -> dict:
@@ -58,7 +89,7 @@ def kupiec_test(exceptions: int, n_obs: int, confidence: float = 0.95) -> dict:
     n = v.integer(n_obs, "n_obs", 1)
     x = v.integer(exceptions, "exceptions", 0, n)
     p, hat = 1.0 - v.confidence(confidence), x / n
-    stat = 2.0 * float(xlogy(x, hat) + xlogy(n - x, 1 - hat) - xlogy(x, p) - xlogy(n - x, 1 - p))
+    stat = 2.0 * (_deviance(x, n*p) + _deviance(n-x, n*confidence))
     stat = max(stat, 0.0)
     return {"stat": stat, "p_value": float(stats.chi2.sf(stat, 1)), "observed_rate": hat, "expected_rate": p}
 

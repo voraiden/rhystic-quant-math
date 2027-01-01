@@ -7,3 +7,4 @@ RM-001D cycle 3. Previous verified commit 9022ad7. Stabilized rare-event mutual 
 RM-001D cycle 4. Last verified 97e462a. Corrected expected maximum Sharpe tail quantiles, 59 targeted tests passed. Next execute the prespecified selection power study and report all cells.
 Study 005 executed from design 51051b5. All 18 estimates passed simulation checks. DSR detection was only 3.75 percent at 100 trials in this synthetic model. Next run the complete suite and investigate point-in-time validation.
 RM-001D. Selection study commit 1c7cacf passed 720 tests. Point-in-time validation now handles variable delays and panel rows, including independent TimeSeriesSplit comparison. Windows 734 passed. Next evaluate remaining conditional risk diagnostics and data contracts.
+RM-001D. Previous verified 21601aa. Risk change passed 10 targeted tests. See benchmarks/historical-risk-windows.json. Next audit portfolio constraints and inference assumptions.

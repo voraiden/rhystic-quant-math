@@ -7473,7 +7473,7 @@
   "domain": "At least 1/(1-c) observations.",
   "assumptions": "The past window represents the future.",
   "failure_cases": "Few tail points make it very noisy.",
-  "complexity": "O(n log n)",
+  "complexity": "O(n)",
   "references": [
    "McNeil, Frey & Embrechts, Quantitative Risk Management"
   ],
@@ -7521,7 +7521,7 @@
   "domain": "At least 1/(1-c) observations.",
   "assumptions": "The past window represents the future.",
   "failure_cases": "Cannot exceed the worst observed loss.",
-  "complexity": "O(n log n)",
+  "complexity": "O(n)",
   "references": [
    "Acerbi & Tasche (2002), On the coherence of expected shortfall"
   ],
