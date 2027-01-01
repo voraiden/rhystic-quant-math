@@ -771,3 +771,13 @@ def test_diagnostics():
     edges[0], edges[-1] = -np.inf, np.inf
     pa, pb = np.histogram(a, edges)[0] / a.size, np.histogram(b, edges)[0] / b.size
     close(rm.population_stability_index(a, b), np.sum((pb - pa) * np.log(pb / pa)))
+
+
+@verifies("point_in_time_split", method="scikit-learn TimeSeriesSplit on a regular clock with a gap")
+def test_regular_clock():
+    from sklearn.model_selection import TimeSeriesSplit
+    d = np.arange(50)
+    for train, test in TimeSeriesSplit(n_splits=4, test_size=6, gap=3).split(d):
+        split = rm.point_in_time_split(d, d, d+1, test[0], test[-1]+1, 2)
+        assert split["train"] == train.tolist()
+        assert split["test"] == test.tolist()

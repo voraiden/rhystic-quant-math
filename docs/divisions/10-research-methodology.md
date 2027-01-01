@@ -23,6 +23,7 @@ Module: `rhystic_math.research_methodology`
 | `lag_signal` | Shift a signal forward in time so it is traded only after it is known. |
 | `min_track_record_length` | Observations needed for the PSR to reach ``confidence`` (per-period SR). |
 | `periods_for_t_stat` | Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2. |
+| `point_in_time_split` | Separate training and evaluation rows using information availability. |
 | `prob_at_least_one_false_win` | P(at least one false win) = 1 - (1 - alpha)^N. |
 | `probabilistic_sharpe_ratio` | Normal-approximation score for exceeding a per-period Sharpe benchmark. |
 | `purged_kfold_splits` | K-fold splits of ordered data with contiguous test blocks, purging and an embargo. |

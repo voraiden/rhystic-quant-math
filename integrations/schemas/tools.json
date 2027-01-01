@@ -3406,6 +3406,49 @@
   }
  },
  {
+  "name": "point_in_time_split",
+  "title": "X. Research Methodology: point_in_time_split",
+  "description": "[Research Methodology] Separate training and evaluation rows using information availability.\n\nSupply aligned integer ticks on one UTC clock, ordered by decision time.\nRepeated times keep cross sections together. Features must be available\nby their row decision. Training labels must arrive strictly before\ncutoff minus gap. Evaluation decisions are in [cutoff, stop). Their\nlabels may arrive later and must be withheld until scoring. Other rows\nare excluded. Returns zero-based row indices. Raises on an empty side,\ninvalid chronology or integers outside the exact JSON range.\n\n>>> point_in_time_split([1, 2, 3], [0, 1, 2], [2, 4, 5], 3, 4)\n{'train': [0], 'test': [2], 'excluded': [1]}",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "decisions": {
+     "type": "array",
+     "description": "ordered row decision times [UTC integer ticks]"
+    },
+    "features_known": {
+     "type": "array",
+     "description": "latest availability of any feature on each row [UTC integer ticks]"
+    },
+    "labels_known": {
+     "type": "array",
+     "description": "availability of each realized outcome [UTC integer ticks]"
+    },
+    "cutoff": {
+     "type": "integer",
+     "description": "first eligible evaluation decision [UTC integer ticks]"
+    },
+    "stop": {
+     "type": "integer",
+     "description": "exclusive end of evaluation decisions [UTC integer ticks]"
+    },
+    "gap": {
+     "type": "integer",
+     "description": "extra pre-test exclusion interval [ticks]",
+     "default": 0
+    }
+   },
+   "required": [
+    "decisions",
+    "features_known",
+    "labels_known",
+    "cutoff",
+    "stop"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
   "name": "poisson_cdf",
   "title": "I. Foundations: poisson_cdf",
   "description": "[Foundations] P(K <= k) for a Poisson(lam), e.g. chance of at most k orders in an interval.\n\n>>> round(poisson_cdf(2, 3.0), 4)\n0.4232",

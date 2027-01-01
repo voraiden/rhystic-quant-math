@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Sequence
+
 import numpy as np
 
 from . import _validate as v
@@ -88,3 +90,47 @@ def stationary_bootstrap_indices(n: int, mean_block: float, seed: int = 0) -> li
     block = np.cumsum(restart) - 1
     first = np.flatnonzero(restart)
     return ((starts[first][block] + np.arange(n) - first[block]) % n).tolist()
+
+
+def point_in_time_split(decisions: Sequence[int], features_known: Sequence[int],
+                        labels_known: Sequence[int], cutoff: int, stop: int,
+                        gap: int = 0) -> dict[str, list[int]]:
+    """Separate training and evaluation rows using information availability.
+
+    Supply aligned integer ticks on one UTC clock, ordered by decision time.
+    Repeated times keep cross sections together. Features must be available
+    by their row decision. Training labels must arrive strictly before
+    cutoff minus gap. Evaluation decisions are in [cutoff, stop). Their
+    labels may arrive later and must be withheld until scoring. Other rows
+    are excluded. Returns zero-based row indices. Raises on an empty side,
+    invalid chronology or integers outside the exact JSON range.
+
+    >>> point_in_time_split([1, 2, 3], [0, 1, 2], [2, 4, 5], 3, 4)
+    {'train': [0], 'test': [2], 'excluded': [1]}
+    """
+    limit = 2**53 - 1
+
+    def ticks(values: Sequence[int], name: str) -> np.ndarray:
+        a = np.asarray(values)
+        if (a.ndim != 1 or a.size == 0 or a.dtype.kind not in "iu"
+                or np.any(a > limit) or (a.dtype.kind == "i" and np.any(a < -limit))
+                or any(isinstance(x, (bool, np.bool_)) for x in values)):
+            raise ValueError(f"{name} must contain exact integer ticks")
+        return a.astype(np.int64, copy=False)
+
+    d = ticks(decisions, "decisions")
+    f = ticks(features_known, "features_known")
+    y = ticks(labels_known, "labels_known")
+    start, end, delay = ticks([cutoff, stop, gap], "window")
+    if d.shape != f.shape or d.shape != y.shape:
+        raise ValueError("timestamp series must have equal lengths")
+    if np.any(d[1:] < d[:-1]) or np.any(f > d) or np.any(y < d):
+        raise ValueError("unordered decisions, future features or premature labels")
+    if end <= start or delay < 0:
+        raise ValueError("need stop > cutoff and gap >= 0")
+    train = y < start - delay
+    test = (d >= start) & (d < end)
+    if not train.any() or not test.any():
+        raise ValueError("empty training or evaluation set")
+    return {"train": np.flatnonzero(train).tolist(), "test": np.flatnonzero(test).tolist(),
+            "excluded": np.flatnonzero(~(train | test)).tolist()}

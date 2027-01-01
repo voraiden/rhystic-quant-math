@@ -5,6 +5,12 @@ _S = "series of per-period returns, decimals"
 _M = "N by N matrix, squared return units per period"
 
 PARAMETERS = {
+    'decisions': ('ordered row decision times', 'UTC integer ticks'),
+    'features_known': ('latest availability of any feature on each row', 'UTC integer ticks'),
+    'labels_known': ('availability of each realized outcome', 'UTC integer ticks'),
+    'point_in_time_split.cutoff': ('first eligible evaluation decision', 'UTC integer ticks'),
+    'point_in_time_split.stop': ('exclusive end of evaluation decisions', 'UTC integer ticks'),
+    'point_in_time_split.gap': ('extra pre-test exclusion interval', 'ticks'),
     'add_intercept': ('include an intercept term', 'true or false'),
     'alpha_i': ("asset's abnormal return", 'decimal per period'),
     'american': ('allow early exercise', 'true or false'),

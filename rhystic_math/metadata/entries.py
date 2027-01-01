@@ -52,6 +52,7 @@ _HMM = "Gaussian emissions, fixed first-order transition matrix."
 _RANGE = "Continuous trading, no overnight gap, constant volatility within a bar."
 
 ENTRIES = {
+    "point_in_time_split": (r"y_i<c-g,\quad c\le d_j<s", "row indices", "Ordered UTC integer ticks within JSON safe range, gap >= 0.", "Truthful point-in-time inputs, labels available no earlier than decision.", "Rejects future features and empty sets. Cannot detect falsified timestamps or survivorship bias.", "lpd", "O(n)"),
     # I. Foundations
     "bayes_rule": (r"P(A|B)=\frac{P(B|A)P(A)}{P(B)}", "probability", "Probabilities in [0,1], P(B)>0 and consistent.", "None beyond consistent probabilities.", "Garbage priors give garbage posteriors.", "gs", "O(1)"),
     "bayes_posterior": (r"P(A|+)=\frac{t\pi}{t\pi+f(1-\pi)}", "probability", "All in [0,1]; evidence > 0.", "Rates apply to the population in question.", "Base-rate neglect when the prior is misjudged.", "gs", "O(1)"),

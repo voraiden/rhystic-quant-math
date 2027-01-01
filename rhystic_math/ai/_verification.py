@@ -277,6 +277,7 @@ VERIFIED = {
     "pca_components": "Cholesky, SVD and sklearn PCA",
     "pca_explained_variance": "Cholesky, SVD and sklearn PCA",
     "periods_for_t_stat": "scipy one-sample t statistic and normal tail",
+    "point_in_time_split": "scikit-learn TimeSeriesSplit on a regular clock with a gap",
     "poisson_cdf": "scipy.stats, numerical integration and series summation",
     "poisson_pmf": "scipy.stats, numerical integration and series summation",
     "population_stability_index": "sklearn brier_score_loss and histogram construction",

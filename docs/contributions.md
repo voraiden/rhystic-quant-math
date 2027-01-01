@@ -38,3 +38,4 @@ RM-001D cycle 2. OpenAI Codex verified the return cancellation defect, revised t
 RM-001D cycle 3. OpenAI Codex derived and checked an even series for Jensen-Shannon divergence and corrected marginal-product underflow.
 OpenAI Codex corrected selection quantiles and documented a synthetic selection experiment before execution.
 OpenAI Codex implemented the prespecified selection study and recorded null and alternative rejection probabilities.
+RM-001D. OpenAI Codex added point-in-time splitting, delayed-label and cross-sectional tests, a scikit-learn reference and shared schema metadata.

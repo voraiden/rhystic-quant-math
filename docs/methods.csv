@@ -162,6 +162,7 @@ stationary_distribution,rhystic_math._inherited.level10_research_ml,inherited fr
 expected_duration,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Grimmett & Stirzaker, Probability and Random Processes']"
 hmm_filter,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Rabiner (1989), A tutorial on hidden Markov models']"
 fit_gaussian_hmm,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Rabiner (1989), A tutorial on hidden Markov models']"
+point_in_time_split,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,"['Lopez de Prado, Advances in Financial Machine Learning']"
 holm_adjust,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,['Holm (1979)']
 benjamini_hochberg,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,['Benjamini & Hochberg (1995)']
 purged_kfold_splits,rhystic_math.native.validation,rhystic (AI-assisted),verified_against_reference,"['Lopez de Prado, Advances in Financial Machine Learning']"

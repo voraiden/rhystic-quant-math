@@ -9323,6 +9323,92 @@
   "callable_from_json": true
  },
  {
+  "name": "point_in_time_split",
+  "division": "Research Methodology",
+  "signature": "point_in_time_split(decisions: 'Sequence[int]', features_known: 'Sequence[int]', labels_known: 'Sequence[int]', cutoff: 'int', stop: 'int', gap: 'int' = 0) -> 'dict[str, list[int]]'",
+  "latex": "y_i<c-g,\\quad c\\le d_j<s",
+  "definition": "Separate training and evaluation rows using information availability.\n\nSupply aligned integer ticks on one UTC clock, ordered by decision time.\nRepeated times keep cross sections together. Features must be available\nby their row decision. Training labels must arrive strictly before\ncutoff minus gap. Evaluation decisions are in [cutoff, stop). Their\nlabels may arrive later and must be withheld until scoring. Other rows\nare excluded. Returns zero-based row indices. Raises on an empty side,\ninvalid chronology or integers outside the exact JSON range.\n\n>>> point_in_time_split([1, 2, 3], [0, 1, 2], [2, 4, 5], 3, 4)\n{'train': [0], 'test': [2], 'excluded': [1]}",
+  "parameters": [
+   {
+    "name": "decisions",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "ordered row decision times",
+    "unit": "UTC integer ticks"
+   },
+   {
+    "name": "features_known",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "latest availability of any feature on each row",
+    "unit": "UTC integer ticks"
+   },
+   {
+    "name": "labels_known",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "availability of each realized outcome",
+    "unit": "UTC integer ticks"
+   },
+   {
+    "name": "cutoff",
+    "schema": {
+     "type": "integer"
+    },
+    "required": true,
+    "description": "first eligible evaluation decision",
+    "unit": "UTC integer ticks"
+   },
+   {
+    "name": "stop",
+    "schema": {
+     "type": "integer"
+    },
+    "required": true,
+    "description": "exclusive end of evaluation decisions",
+    "unit": "UTC integer ticks"
+   },
+   {
+    "name": "gap",
+    "schema": {
+     "type": "integer",
+     "default": 0
+    },
+    "required": false,
+    "description": "extra pre-test exclusion interval",
+    "unit": "ticks"
+   }
+  ],
+  "output_unit": "row indices",
+  "returns": "dict[str, list[int]]",
+  "domain": "Ordered UTC integer ticks within JSON safe range, gap >= 0.",
+  "assumptions": "Truthful point-in-time inputs, labels available no earlier than decision.",
+  "failure_cases": "Rejects future features and empty sets. Cannot detect falsified timestamps or survivorship bias.",
+  "complexity": "O(n)",
+  "references": [
+   "Lopez de Prado, Advances in Financial Machine Learning"
+  ],
+  "documentation": "docs/divisions/10-research-methodology.md",
+  "examples": [
+   ">>> point_in_time_split([1, 2, 3], [0, 1, 2], [2, 4, 5], 3, 4)"
+  ],
+  "provenance": "rhystic (AI-assisted)",
+  "verification": {
+   "status": "verified_against_reference",
+   "method": "scikit-learn TimeSeriesSplit on a regular clock with a gap",
+   "tested": false,
+   "correction": null,
+   "reviewed_by_person": false
+  },
+  "callable_from_json": true
+ },
+ {
   "name": "holm_adjust",
   "division": "Research Methodology",
   "signature": "holm_adjust(p_values) -> 'list'",

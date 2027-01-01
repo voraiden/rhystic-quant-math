@@ -27,6 +27,7 @@ from ._inherited.check import (
     check_strategy,
 )
 from .native.validation import (
+    point_in_time_split,
     holm_adjust,
     benjamini_hochberg,
     purged_kfold_splits,
@@ -36,6 +37,7 @@ from .native.validation import (
 NUMERAL = "X"
 TITLE = "Research Methodology"
 __all__ = [
+    "point_in_time_split",
     "holm_adjust",
     "benjamini_hochberg",
     "purged_kfold_splits",
