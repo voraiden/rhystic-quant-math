@@ -32,7 +32,26 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 
 ## Research divisions
 
-| | Division | Scope |
+[The research catalog](docs/research-api.md) maps these twelve domains to the same guarded implementations used by Python and the tool registry. The counts indicate available entry points. They do not certify complete domain coverage.
+
+| Domain | Methods | Example |
+|---|---:|---|
+| Numerical Mathematics | 11 | `condition_number` |
+| Probability and Statistical Inference | 26 | `holm_adjust` |
+| Financial Time Series and Econometrics | 32 | `newey_west_se` |
+| Stochastic Processes and Simulation | 20 | `simulate_gbm` |
+| Quantitative Signal Research | 4 | `rank_ic` |
+| Factor Models and Covariance Estimation | 14 | `ledoit_wolf_covariance` |
+| Portfolio Construction and Optimization | 5 | `constrained_rebalance` |
+| Risk Mathematics | 15 | `historical_expected_shortfall` |
+| Derivatives and Financial Engineering | 18 | `implied_vol` |
+| Market Microstructure and Execution Mathematics | 14 | `implementation_shortfall` |
+| Statistical Learning and Financial ML | 6 | `brier_score` |
+| Research Validation and Performance Analysis | 22 | `point_in_time_split` |
+
+### Compatible Python modules
+
+| | Module | Scope |
 |:-:|---|---|
 | I | [Foundations](docs/divisions/01-foundations.md) | Probability, expectation, sampling error |
 | II | [Mathematical Methods](docs/divisions/02-mathematical-methods.md) | Linear algebra, calculus, optimisation |
@@ -49,7 +68,7 @@ This project is an ongoing learning initiative. Its purpose is not to promise fi
 
 <img alt="Architecture: Python, command line, MCP and compatibility interfaces over ten divisions and one set of implementations" src="assets/brand/diagrams/architecture.svg" width="100%">
 
-- **187 functions** across the ten divisions, on NumPy and SciPy only.
+- **187 functions** across twelve research domains and ten compatible modules, on NumPy and SciPy only.
 - **A strategy check** (`rhystic-check`) that asks whether a return series survives significance, selection-bias and drawdown tests.
 - **AI interfaces** (MCP, local REST, local models, tool schemas), so a model can call the functions instead of estimating numbers.
 - **A [formula reference](docs/formula-reference.md)** of 50 results with notes in each division.

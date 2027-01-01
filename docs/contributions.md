@@ -45,3 +45,4 @@ RM-001. OpenAI Codex implemented a bounded cost-aware rebalance with independent
 OpenAI Codex refreshed the durable RM-001 checkpoint with verification results and remaining work.
 OpenAI Codex added delayed rank correlation, reused the price-change and HAC implementations, verified against SciPy and statsmodels, and specified the synthetic signal experiment.
 OpenAI Codex executed the prespecified signal decay design and documented the negative control and inconclusive longest delay.
+OpenAI Codex verified wheel contents in a separate environment, added CI isolation and security guidance and updated the research catalog and checkpoint.

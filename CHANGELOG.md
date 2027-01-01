@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Independent repository under voraiden/rhystic-quant-math. Existing releases and prior license grants remain historical. See LICENSE for proprietary terms and preserved notices.
+
+- Twelve-domain catalog and three new methods for point-in-time data, constrained rebalancing and delayed signal diagnostics.
+- Corrected cancellation and overflow in returns, tail statistics, portfolio allocation, information measures and extreme selection quantiles.
+- Two new synthetic studies, installed wheel verification and reference benchmarks.
+- Recovered validation boundary and host review controls. See RECOVERY_MANIFEST.md for the snapshot inventory.
+
 ## [1.4.0] - 2026-12-31
 
 ### Added

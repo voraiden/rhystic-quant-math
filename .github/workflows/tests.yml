@@ -35,3 +35,9 @@ jobs:
           python-version: "3.12"
       - run: python scripts/publication_check.py --history
       - run: pip install build && python -m build
+      - name: Verify installed wheel and rights notices
+        run: |
+          python -m venv wheel-test
+          wheel-test/bin/python -I -m pip install dist/*.whl
+          wheel-test/bin/python -I scripts/check_wheel.py
+          wheel-test/bin/python -I -m pip check
