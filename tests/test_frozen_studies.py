@@ -55,3 +55,17 @@ def test_simulation_identities():
     assert hedge["weekly"]["mean"]-hedge["weekly_net"]["mean"] == pytest.approx(hedge["mean_fee"])
     assert hedge["weekly"]["std"] < hedge["no_hedge"]["std"]
     assert np.diff(x["execution"]["shortfall"])[0] == pytest.approx(60.)
+
+
+@pytest.mark.parametrize("path",sorted((ROOT.parents[1]/"notebooks").glob("*.ipynb")),ids=lambda p:p.stem)
+def test_notebook_python_cells(path,monkeypatch):
+    notebook = json.loads(path.read_text(encoding="utf8"))
+    monkeypatch.chdir(path.parent)
+    namespace = {}
+    ids = set()
+    for cell in notebook["cells"]:
+        assert cell["id"] not in ids
+        ids.add(cell["id"])
+        if cell["cell_type"] == "code":
+            source = "".join(cell["source"])
+            exec(compile(source,str(path),"exec"),namespace)

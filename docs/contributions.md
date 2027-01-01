@@ -53,3 +53,4 @@ OpenAI Codex corrected a GARCH first-step cancellation failure, documented the i
 OpenAI Codex specified all synthetic workflow cases and expected comparisons before running.
 OpenAI Codex implemented and ran six synthetic workflows. Reported inconclusive volatility and high-cost spread results alongside analytic cases.
 OpenAI Codex added reproducibility tests for studies 005–008 including the historical data digest and independent transaction and hedge identities.
+OpenAI Codex prepared two output-free notebooks, executed their Python cells in order and updated the research navigation.

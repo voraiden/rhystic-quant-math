@@ -4,18 +4,20 @@ Owner and maintainer Aiden Yeung. Active repository [voraiden/rhystic-quant-math
 
 ## Current checkpoint
 
-RM-001D consolidation with initial expansion. Latest locally verified implementation f9c39cb. Windows Python 3.12.10 passed 774 tests in 53.15 seconds including all reference tests. The last confirmed remote build before this checkpoint was [83c2603](https://github.com/voraiden/rhystic-quant-math/actions/runs/53080393874). Check the current commit and CI before any release. No release yet.
+RM-001D consolidation with initial expansion. Latest locally verified implementation 0d410bf. Windows Python 3.12.10 passed 787 tests in 51.35 seconds including all reference tests. The last confirmed remote build before this checkpoint was [c06566d](https://github.com/voraiden/rhystic-quant-math/actions/runs/53080883948). Check the current commit and CI before any release. No release yet.
 
-187 methods, 185 JSON tools, 128 reference agreements and 59 corrected entries on selected inputs. See docs/methods.csv and docs/audit-registry.md. New capabilities include variable-time validation, delayed rank IC and capped cost-aware allocation. The latest four-cost synthetic example matched analytical tilts. Results show mathematical behavior only.
+187 methods, 185 JSON tools, 124 reference agreements and 63 corrected entries on selected inputs. See docs/methods.csv and docs/audit-registry.md. New capabilities include variable-time validation, delayed rank IC and capped cost-aware allocation. The latest four-cost synthetic example matched analytical tilts. Results show mathematical behavior only.
 
 Isolated wheel installation passed scripts/check_wheel.py and pip check. Initial installation inherited a source PYTHONPATH and pip skipped the distribution. Use python -I -m pip install dist/<wheel> in a clean environment, then python -I scripts/check_wheel.py. The CI job now performs these checks. The latest synthetic study includes a negative control and an inconclusive delay-eight result.
+
+Two executable notebooks replay studies 006 through 008. Six notebook and study tests passed. See notebooks/README.md. Historical forecast protocol 5ea2e6d produced no evidence of improvement. Synthetic allocation and execution checks are in study 008.
 
 ## Next work
 
 1. Read AGENTS.md, docs/math-standards.md, PROVENANCE.md, RECOVERY_MANIFEST.md and the source ledger. Run git status and git log -5. Preserve any unfinished work. No repeated recovery.
-2. Complete the evidence audit by division and document assumptions, domain failures, units, numerical precision and remaining reference gaps. Check the behavior of covariance targets for extreme data, estimation error, time alignment and optimizer feasibility before extending the API.
-3. Extend study 006 with point-in-time universe controls and uncertainty for paired differences across delays. Compare against simple baselines. Add constrained portfolio and signal workflow examples with explicit transaction costs and final held-out evaluation. Address remaining methods in all twelve divisions. Keep historical results separate from synthetic experiments.
-4. Resolve missing source verification and licensing in research/sources.csv. Remaining work includes empirical reproduction, notebooks, website reconstruction, benchmarking and distribution review. Keep the old repository, retain upstream notices and avoid release claims.
+2. Complete the evidence audit by division and document assumptions, domain failures, units, numerical precision and remaining reference gaps. Covariance scaling and target defects were addressed in 1c29614. Next audit statistical power, extreme-value risks and inference under dependence.
+3. Extend study 006 with point-in-time universe controls and uncertainty for paired differences across delays. Compare against simple baselines. Review study 008 transaction costs and the six completed synthetic cases. The final 40 quarters of study 007 have been seen. Do not reuse them for tuning. Address remaining methods in all twelve divisions. Keep historical results separate from synthetic experiments.
+4. Resolve missing source verification and licensing in research/sources.csv. Remaining work includes further empirical reproduction, website reconstruction, benchmarking and distribution review. Keep the old repository, retain upstream notices and avoid release claims.
 5. From the repository root use the installed editable environment. On Windows run .venv/Scripts/python.exe scripts/generate_docs.py then .venv/Scripts/python.exe -m pytest -q and .venv/Scripts/python.exe scripts/publication_check.py --history. Review the diff, record failures as well as successes and commit a checkpoint. For a fresh checkout install with python -m pip install -e ".[dev]".
 
 ## Historical run log
