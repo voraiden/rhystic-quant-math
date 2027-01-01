@@ -33,3 +33,4 @@ Black Litterman Global Portfolio Optimization,https://doi.org/10.2469/faj.v48.n5
 Bailey deflated sharpe ratio,https://doi.org/10.3905/jpm.2014.40.5.094,deflated_sharpe_ratio,10.3905/jpm.2014.40.5.094,bibliographic lookup,pending,no source redistribution
 Bailey probability backtest overfitting,https://doi.org/10.21314/JCF.2016.322,selection bias,10.21314/JCF.2016.322,bibliographic lookup,pending,no source redistribution
 Fama French common risk factors 1993,https://doi.org/10.1016/0304-405X(93)90023-5,ols_factor_loadings,10.1016/0304-405X(93)90023-5,bibliographic lookup,pending,no source redistribution
+Skipper Seabold macrodata,https://www.statsmodels.org/stable/datasets/generated/macrodata.html,study 007,0.15.0,quarterly time series and vintage checked,40 predictions reproduced with independent OLS and HAC,public domain

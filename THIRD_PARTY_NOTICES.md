@@ -5,3 +5,4 @@ The incorporated [quant-trading-math source](https://github.com/51bodila/quant-t
 The graphics use Inter and JetBrains Mono outlines. See licenses/Inter.txt and licenses/JetBrainsMono.txt for SIL OFL 1.1 notices. Branding remains separate.
 
 NumPy and SciPy are installed separately. Their distributions carry their own BSD and bundled component notices. The optional development and research dependencies are also installed separately. See the Python lock and website/package-lock.json for dependency versions. Website dependencies are excluded from the Python distribution. Include all applicable notices with any built site.
+Study 007 uses public-domain U.S. macrodata compiled by Skipper Seabold from FRED and distributed by statsmodels. See [dataset documentation](https://www.statsmodels.org/stable/datasets/generated/macrodata.html).

@@ -35,3 +35,4 @@ Rank IC passed independent HAC and Spearman checks and prefix stability tests. N
 Study 006 completed with design edfcdd4. Every control interval included zero, as did the longest signal delay. No market data or profitability inference.
 At c06566d GitHub Actions run 53080883948 passed including isolated wheel verification. PCA trace, correlation and fourth-moment defects reproduced. See tests/test_covariance_scale.py and benchmarks/README.md. Next verify the scaled path and run a historical forecasting comparison.
 Study 007 protocol committed before scoring. Do not tune on the reserved final 40 quarters.
+Study 007 complete. 40 held-out quarterly observations are now spent. MAE difference 0.04699 with interval [-0.03898,0.13296]. No improvement supported. Do not tune and retest on these quarters.

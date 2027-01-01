@@ -48,3 +48,4 @@ OpenAI Codex executed the prespecified signal decay design and documented the ne
 OpenAI Codex verified wheel contents in a separate environment, added CI isolation and security guidance and updated the research catalog and checkpoint.
 OpenAI Codex corrected PCA and covariance scale handling, checked analytical and scikit-learn references and measured the cost of duplicate eigensolves.
 OpenAI Codex verified public-domain metadata and specified a frozen expanding-window forecast experiment before evaluating the holdout.
+OpenAI Codex ran study 007 once using the fixed design, recorded all holdout predictions and reported the negative result.
