@@ -153,14 +153,14 @@ def expected_max_sharpe(n_trials: int, sr_std: float) -> float:
     if n_trials == 1:
         return 0.0
     g = EULER_GAMMA
-    a = stats.norm.ppf(1.0 - 1.0 / n_trials)
-    b = stats.norm.ppf(1.0 - 1.0 / (n_trials * np.e))
+    a = stats.norm.isf(1.0 / n_trials)
+    b = stats.norm.isf((1.0 / n_trials) / np.e)
     return float(sr_std * ((1.0 - g) * a + g * b))
 
 
 def probabilistic_sharpe_ratio(sr: float, sr_benchmark: float, n_obs: int,
                                skew: float = 0.0, kurtosis: float = 3.0) -> float:
-    """Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe).
+    """Normal-approximation score for exceeding a per-period Sharpe benchmark.
 
     ``kurtosis`` is the raw kurtosis (3 for a normal distribution).
 
@@ -180,11 +180,10 @@ def probabilistic_sharpe_ratio(sr: float, sr_benchmark: float, n_obs: int,
 
 def deflated_sharpe_ratio(sr: float, n_trials: int, sr_std: float, n_obs: int,
                           skew: float = 0.0, kurtosis: float = 3.0) -> float:
-    """Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of
-    ``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark).
+    """PSR against the approximate expected maximum Sharpe of independent null trials.
 
-    This is significance after multiple testing. It does not prove the best
-    strategy is real, only that it is unlikely to be the lucky winner of n_trials.
+    This score depends on the trial count, dispersion and return moments.
+    A cutoff of 0.95 does not guarantee a 5% family-wise false positive rate.
 
     >>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99
     True

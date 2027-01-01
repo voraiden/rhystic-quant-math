@@ -178,7 +178,7 @@ lag_signal,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/q
 strategy_returns,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Lopez de Prado, Advances in Financial Machine Learning']"
 survivorship_bias,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Lopez de Prado, Advances in Financial Machine Learning']"
 walk_forward_splits,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Lopez de Prado, Advances in Financial Machine Learning']"
-expected_max_sharpe,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio']"
+expected_max_sharpe,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio']"
 probabilistic_sharpe_ratio,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Bailey & Lopez de Prado (2012), The Sharpe Ratio Efficient Frontier']"
 deflated_sharpe_ratio,rhystic_math._inherited.level10_research_ml,inherited from 51bodila/quant-trading-math,corrected,"['Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio']"
 min_track_record_length,rhystic_math._inherited.check,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Bailey & Lopez de Prado (2012), The Sharpe Ratio Efficient Frontier']"

@@ -11,8 +11,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 
 | Status | Functions |
 |---|---|
-| corrected | 58 |
-| verified_against_reference | 126 |
+| corrected | 59 |
+| verified_against_reference | 125 |
 
 ## I. Foundations
 
@@ -231,7 +231,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `check_strategy` | inherited | verified_against_reference | recomputing each reported statistic with numpy and scipy | Cannot detect look-ahead, costs or regime change; verdict thresholds are conventions. Source: Bailey & Lopez de Prado (2012), The Sharpe Ratio Efficient Frontier; Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio. |  |
 | `deflated_sharpe_ratio` | inherited | corrected | simulation of the Sharpe estimator under normal returns | Understating the number of trials overstates significance. Source: Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio. | Inherits the moment check. |
 | `expected_false_wins` | inherited | verified_against_reference | binomial distribution, including a tiny-alpha precision case | Expectation only. Source: Casella & Berger, Statistical Inference. |  |
-| `expected_max_sharpe` | inherited | verified_against_reference | numerical integration of the maximum of N normals (approximation within 3%) | Approximation: within 3% for N >= 10, less accurate for small N; correlated trials reduce effective N. Source: Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio. |  |
+| `expected_max_sharpe` | inherited | corrected | numerical integration of the maximum of N normals (approximation within 3%) | Approximation with larger relative errors for small N; correlated trials reduce effective N. Source: Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio. | Subtracting a small tail probability from one rounded to one at large trial counts. Use inverse survival probabilities. |
 | `holm_adjust` | Rhystic | verified_against_reference | statsmodels multipletests | Controls FWER, not FDR. Source: Holm (1979). |  |
 | `lag_signal` | inherited | verified_against_reference | explicit bar-by-bar ledger | lag=0 is look-ahead. Source: Lopez de Prado, Advances in Financial Machine Learning. |  |
 | `min_track_record_length` | inherited | verified_against_reference | simulation of the Sharpe estimator under normal returns | Assumes the sample moments persist. Source: Bailey & Lopez de Prado (2012), The Sharpe Ratio Efficient Frontier. |  |

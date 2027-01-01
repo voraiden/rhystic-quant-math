@@ -16,7 +16,7 @@ Module: `rhystic_math.research_methodology`
 | `benjamini_hochberg` | Benjamini-Hochberg adjusted p-values: controls the false discovery rate. |
 | `bonferroni_alpha` | Per-test threshold that keeps the family-wise error near alpha. |
 | `check_strategy` | Check a strategy's returns: Sharpe significance, deflation, drawdown, risk, Kelly, verdict. |
-| `deflated_sharpe_ratio` | Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of ``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark). |
+| `deflated_sharpe_ratio` | PSR against the approximate expected maximum Sharpe of independent null trials. |
 | `expected_false_wins` | Expected number of fake winners: N * alpha. |
 | `expected_max_sharpe` | SR0: the Sharpe the luckiest of N worthless tries is expected to show. |
 | `holm_adjust` | Holm step-down adjusted p-values: controls the family-wise error under any dependence. |
@@ -24,7 +24,7 @@ Module: `rhystic_math.research_methodology`
 | `min_track_record_length` | Observations needed for the PSR to reach ``confidence`` (per-period SR). |
 | `periods_for_t_stat` | Periods needed for a given Sharpe to reach t_target: T = (t / SR)^2. |
 | `prob_at_least_one_false_win` | P(at least one false win) = 1 - (1 - alpha)^N. |
-| `probabilistic_sharpe_ratio` | Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe). |
+| `probabilistic_sharpe_ratio` | Normal-approximation score for exceeding a per-period Sharpe benchmark. |
 | `purged_kfold_splits` | K-fold splits of ordered data with contiguous test blocks, purging and an embargo. |
 | `sharpe_p_value` | Normal-approximation p-value for a Sharpe t-stat. |
 | `sharpe_t_stat` | t-stat of a Sharpe ratio: t ~ SR * sqrt(T). |

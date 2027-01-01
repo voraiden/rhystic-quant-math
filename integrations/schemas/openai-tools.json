@@ -1098,7 +1098,7 @@
   "type": "function",
   "function": {
    "name": "deflated_sharpe_ratio",
-   "description": "[Research Methodology] Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of\n``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark).\n\nThis is significance after multiple testing. It does not prove the best\nstrategy is real, only that it is unlikely to be the lucky winner of n_trials.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
+   "description": "[Research Methodology] PSR against the approximate expected maximum Sharpe of independent null trials.\n\nThis score depends on the trial count, dispersion and return moments.\nA cutoff of 0.95 does not guarantee a 5% family-wise false positive rate.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
    "parameters": {
     "type": "object",
     "properties": {
@@ -3831,7 +3831,7 @@
   "type": "function",
   "function": {
    "name": "probabilistic_sharpe_ratio",
-   "description": "[Research Methodology] Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe).\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
+   "description": "[Research Methodology] Normal-approximation score for exceeding a per-period Sharpe benchmark.\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
    "parameters": {
     "type": "object",
     "properties": {

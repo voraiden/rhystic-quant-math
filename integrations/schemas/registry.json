@@ -10238,7 +10238,7 @@
   "returns": "float",
   "domain": "N >= 1, sr_std >= 0.",
   "assumptions": "Independent normal trial Sharpes.",
-  "failure_cases": "Approximation: within 3% for N >= 10, less accurate for small N; correlated trials reduce effective N.",
+  "failure_cases": "Approximation with larger relative errors for small N; correlated trials reduce effective N.",
   "complexity": "O(1)",
   "references": [
    "Bailey & Lopez de Prado (2014), The Deflated Sharpe Ratio"
@@ -10249,10 +10249,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "numerical integration of the maximum of N normals (approximation within 3%)",
    "tested": true,
-   "correction": null,
+   "correction": "Subtracting a small tail probability from one rounded to one at large trial counts. Use inverse survival probabilities.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -10262,7 +10262,7 @@
   "division": "Research Methodology",
   "signature": "probabilistic_sharpe_ratio(sr: 'float', sr_benchmark: 'float', n_obs: 'int', skew: 'float' = 0.0, kurtosis: 'float' = 3.0) -> 'float'",
   "latex": "\\Phi\\!\\left(\\frac{(SR-SR^*)\\sqrt{n-1}}{\\sqrt{1-\\gamma_3SR+\\frac{\\gamma_4-1}{4}SR^2}}\\right)",
-  "definition": "Probability that the true Sharpe is above ``sr_benchmark`` (per-period Sharpe).\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
+  "definition": "Normal-approximation score for exceeding a per-period Sharpe benchmark.\n\n``kurtosis`` is the raw kurtosis (3 for a normal distribution).\n\n>>> round(probabilistic_sharpe_ratio(0.1, 0.0, 100), 2)\n0.84",
   "parameters": [
    {
     "name": "sr",
@@ -10340,7 +10340,7 @@
   "division": "Research Methodology",
   "signature": "deflated_sharpe_ratio(sr: 'float', n_trials: 'int', sr_std: 'float', n_obs: 'int', skew: 'float' = 0.0, kurtosis: 'float' = 3.0) -> 'float'",
   "latex": "PSR(SR_0)",
-  "definition": "Probability that the observed Sharpe ``sr`` beats the expected maximum Sharpe of\n``n_trials`` unskilled trials (PSR with SR0 = expected_max_sharpe as benchmark).\n\nThis is significance after multiple testing. It does not prove the best\nstrategy is real, only that it is unlikely to be the lucky winner of n_trials.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
+  "definition": "PSR against the approximate expected maximum Sharpe of independent null trials.\n\nThis score depends on the trial count, dispersion and return moments.\nA cutoff of 0.95 does not guarantee a 5% family-wise false positive rate.\n\n>>> deflated_sharpe_ratio(0.5, 1, 0.1, 100) > 0.99\nTrue",
   "parameters": [
    {
     "name": "sr",

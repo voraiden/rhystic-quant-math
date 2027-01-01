@@ -1,6 +1,7 @@
 """Defects found in the inherited code during M001 and RM-001, and what changed."""
 
 CORRECTIONS = {
+    "expected_max_sharpe": "Subtracting a small tail probability from one rounded to one at large trial counts. Use inverse survival probabilities.",
     "log_returns": "Adjacent prices could produce zero after subtracting rounded logarithms. Use log1p nearby and reject matrices.",
     "simple_returns": "Ratio minus one lost significant digits for small changes. Difference before division and reject matrices.",
     "variance": "E[X^2]-E[X]^2 returned 0 for [1e9+1, 1e9+2, 1e9+3] (true 2/3); now uses the centred form.",
