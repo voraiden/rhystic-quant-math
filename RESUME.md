@@ -1,12 +1,31 @@
-# RM-001 reconstruction
-A recovered. B initial audit recorded in PROVENANCE.md. 682 tests passed on Windows Python 3.12 with checkout on PYTHONPATH. Four example imports failed on the old main in its moved environment. Next verify clean packaging and establish twelve division mapping. Preserve old fork. No deletion without approval. No paid usage, credentials for trading, live orders or unapproved release.
-RM-001C. Root d3f3cba passed all five Actions jobs (53078075210) and isolated Windows Python 3.12 installation. New catalog partition test passed. Next reproduce and fix extreme-scale portfolio diagnostics, then audit inherited math.
-RM-001D cycle 1. From df2d2b0, fixed portfolio scale failures. 694 passed. See docs/reports/scale.md for the failed independent solver and revised reference. Next fix adjacent price cancellation with decimal reference checks.
-RM-001D cycle 2. Previous verified commit 0f08c6a. Fixed simple and log returns and rejected price matrices. 703 Windows tests passed. 126 reference agreements and 58 corrections. Two source retrieval failures recorded in research/sources.csv. Next audit probability tails and timestamp leakage. Run .venv/Scripts/python.exe -m pytest -q with repository on PYTHONPATH and regenerate docs before committing.
-RM-001D cycle 3. Previous verified commit 9022ad7. Stabilized rare-event mutual information and Jensen-Shannon divergence. 68 precision and reference tests passed. Initial midpoint and unscaled summation both failed the smallest subnormal test. Next verify selection bias under large trial counts.
-RM-001D cycle 4. Last verified 97e462a. Corrected expected maximum Sharpe tail quantiles, 59 targeted tests passed. Next execute the prespecified selection power study and report all cells.
-Study 005 executed from design 51051b5. All 18 estimates passed simulation checks. DSR detection was only 3.75 percent at 100 trials in this synthetic model. Next run the complete suite and investigate point-in-time validation.
-RM-001D. Selection study commit 1c7cacf passed 720 tests. Point-in-time validation now handles variable delays and panel rows, including independent TimeSeriesSplit comparison. Windows 734 passed. Next evaluate remaining conditional risk diagnostics and data contracts.
-RM-001D. Previous verified 21601aa. Risk change passed 10 targeted tests. See benchmarks/historical-risk-windows.json. Next audit portfolio constraints and inference assumptions.
-RM-001D. From 8ab0f55, corrected two unit-budget failures. 111 targeted tests passed. See docs/reports/scale.md. Next full regression and coverage assessment.
+# RM-001 continuation
+
+Owner and maintainer Aiden Yeung. Active repository [voraiden/rhystic-quant-math](https://github.com/voraiden/rhystic-quant-math). Independent public source, proprietary original work and preserved prior grants. Keep the original fork intact. No remote deletion without specific owner confirmation, no paid overage or trading. Unattended sessions make local commits only.
+
+## Current checkpoint
+
+RM-001D consolidation with initial expansion. Latest locally verified implementation e88730f. Windows Python 3.12.10 passed 763 tests in 58.27 seconds including all reference tests. The last confirmed remote build before this checkpoint was [21601aa](https://github.com/voraiden/rhystic-quant-math/actions/runs/53079523496). Check the current commit and CI before any release. No release yet.
+
+186 methods, 184 JSON tools, 127 reference agreements and 59 corrected entries on selected inputs. See docs/methods.csv and docs/audit-registry.md. New capabilities include variable-time validation and capped cost-aware allocation. The latest four-cost synthetic example matched analytical tilts. Results show mathematical behavior only.
+
+## Next work
+
+1. Read AGENTS.md, docs/math-standards.md, PROVENANCE.md, RECOVERY_MANIFEST.md and the source ledger. Run git status and git log -5. Preserve any unfinished work. No repeated recovery.
+2. Complete the evidence audit by division and document assumptions, domain failures, units, numerical precision and remaining reference gaps. Check the behavior of covariance targets for extreme data, estimation error, time alignment and optimizer feasibility before extending the API.
+3. Extend signal analysis with timestamp-safe cross-sectional rank correlation, dependence-aware uncertainty and decay studies. Compare against simple baselines. Add constrained portfolio and signal workflow examples with explicit transaction costs and final held-out evaluation. Address remaining methods in all twelve divisions. Keep historical results separate from synthetic experiments.
+4. Resolve missing source verification and licensing in research/sources.csv. Remaining work includes empirical reproduction, notebooks, website reconstruction, benchmarking and distribution review. Keep the old repository, retain upstream notices and avoid release claims.
+5. From the repository root use the installed editable environment. On Windows run .venv/Scripts/python.exe scripts/generate_docs.py then .venv/Scripts/python.exe -m pytest -q and .venv/Scripts/python.exe scripts/publication_check.py --history. Review the diff, record failures as well as successes and commit a checkpoint. For a fresh checkout install with python -m pip install -e ".[dev]".
+
+## Historical run log
+
+A recovered. B initial audit recorded in PROVENANCE.md. 682 tests passed on Windows Python 3.12 with checkout on PYTHONPATH. Four example imports failed on the old main in its moved environment. At that checkpoint the next step was to verify clean packaging and establish twelve division mapping. Preserve old fork. No deletion without approval. No paid usage, credentials for trading, live orders or unapproved release.
+RM-001C. Root d3f3cba passed all five Actions jobs (53078075210) and isolated Windows Python 3.12 installation. New catalog partition test passed. At that checkpoint the next step was to reproduce and fix extreme-scale portfolio diagnostics, then audit inherited math.
+RM-001D cycle 1. From df2d2b0, fixed portfolio scale failures. 694 passed. See docs/reports/scale.md for the failed independent solver and revised reference. At that checkpoint the next step was to fix adjacent price cancellation with decimal reference checks.
+RM-001D cycle 2. Previous verified commit 0f08c6a. Fixed simple and log returns and rejected price matrices. 703 Windows tests passed. 126 reference agreements and 58 corrections. Two source retrieval failures recorded in research/sources.csv. At that checkpoint the next step was to audit probability tails and timestamp leakage. Run .venv/Scripts/python.exe -m pytest -q with repository on PYTHONPATH and regenerate docs before committing.
+RM-001D cycle 3. Previous verified commit 9022ad7. Stabilized rare-event mutual information and Jensen-Shannon divergence. 68 precision and reference tests passed. Initial midpoint and unscaled summation both failed the smallest subnormal test. At that checkpoint the next step was to verify selection bias under large trial counts.
+RM-001D cycle 4. Last verified 97e462a. Corrected expected maximum Sharpe tail quantiles, 59 targeted tests passed. At that checkpoint the next step was to execute the prespecified selection power study and report all cells.
+Study 005 executed from design 51051b5. All 18 estimates passed simulation checks. DSR detection was only 3.75 percent at 100 trials in this synthetic model. At that checkpoint the next step was to run the complete suite and investigate point-in-time validation.
+RM-001D. Selection study commit 1c7cacf passed 720 tests. Point-in-time validation now handles variable delays and panel rows, including independent TimeSeriesSplit comparison. Windows 734 passed. At that checkpoint the next step was to evaluate remaining conditional risk diagnostics and data contracts.
+RM-001D. Previous verified 21601aa. Risk change passed 10 targeted tests. See benchmarks/historical-risk-windows.json. At that checkpoint the next step was to audit portfolio constraints and inference assumptions.
+RM-001D. From 8ab0f55, corrected two unit-budget failures. 111 targeted tests passed. See docs/reports/scale.md. At that checkpoint the next step was to full regression and coverage assessment.
 At 7f6cb29 the budget fixes passed 749 tests. First cost-aware allocation integration passed 763 tests. Synthetic cost example reproduced the four analytical tilts. Updated generated evidence after testing. Rerun tests and verify CI.

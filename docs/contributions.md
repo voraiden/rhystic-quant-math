@@ -42,3 +42,4 @@ RM-001D. OpenAI Codex added point-in-time splitting, delayed-label and cross-sec
 RM-001D. OpenAI Codex added stable coverage and historical tail calculations, independent tests and seeded benchmarks.
 RM-001D. OpenAI Codex reproduced zero-budget failures in two inherited solvers, separated the base portfolio from the active tilt and added analytical tests.
 RM-001. OpenAI Codex implemented a bounded cost-aware rebalance with independent optimality diagnostics, tests, derivation and synthetic example. Updated generated licensing guidance, provenance and test discovery.
+OpenAI Codex refreshed the durable RM-001 checkpoint with verification results and remaining work.
