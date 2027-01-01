@@ -52,3 +52,4 @@ OpenAI Codex ran study 007 once using the fixed design, recorded all holdout pre
 OpenAI Codex corrected a GARCH first-step cancellation failure, documented the in-sample initialization limit and added forecast prefix and independent recursion tests.
 OpenAI Codex specified all synthetic workflow cases and expected comparisons before running.
 OpenAI Codex implemented and ran six synthetic workflows. Reported inconclusive volatility and high-cost spread results alongside analytic cases.
+OpenAI Codex added reproducibility tests for studies 005–008 including the historical data digest and independent transaction and hedge identities.

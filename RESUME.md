@@ -39,3 +39,4 @@ Study 007 complete. 40 held-out quarterly observations are now spent. MAE differ
 At cf428bf all 781 tests passed. GARCH forecasts returned zero instead of 1e-18 on the first step. Stable geometric sum and explicit first step passed 40 targeted tests. Always supply init_var from pre-evaluation observations for forecasting.
 Study 008 protocol fixed before running six synthetic workflows. Implement and report all cells, keeping explanatory factors apart from forecasts.
 Study 008 executed from design e5fc738. All six workflows recorded. High costs eliminated the simulated spread gain. Variance comparison inconclusive. See study README and results.json.
+All four new study replay tests passed locally. Confirm the cross-platform runs and package checks.
