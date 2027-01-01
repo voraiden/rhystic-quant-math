@@ -32,3 +32,4 @@ None recorded yet. An entry here needs work the maintainer did and can explain, 
 
 - M009 and M009.1 added optional host approvals, adapter metadata, session controls, evaluation and setup guidance. Windows Python 3.12 passed 475 tests. Generated and tested with OpenAI Codex. No human review claimed.
 RM-001A/B. OpenAI Codex recovered snapshots, tested combined code and prepared provenance, packaging and rights notices for Aiden Yeung.
+RM-001C. OpenAI Codex added the read-only research catalog, integration conventions and partition test.

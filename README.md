@@ -181,3 +181,4 @@ The audit is done once by AI and needs human review. See the [development roadma
 Aiden Yeung reserves rights to original proprietary work. See [license terms](LICENSE) and [source provenance](PROVENANCE.md). Rhystic Math builds on [quant-trading-math](https://github.com/51bodila/quant-trading-math) by @51bodila, whose copyright notice is preserved; see [ATTRIBUTION.md](ATTRIBUTION.md). The Rhystic emblem and wordmark are [not covered by the MIT License](assets/brand/NOTICE.md).
 
 Educational material, not financial advice. Trading involves risk of loss.
+See the [twelve research divisions and integration conventions](docs/research-api.md) for the v1 catalog.

@@ -1,2 +1,3 @@
 # RM-001 reconstruction
 A recovered. B initial audit recorded in PROVENANCE.md. 682 tests passed on Windows Python 3.12 with checkout on PYTHONPATH. Four example imports failed on the old main in its moved environment. Next verify clean packaging and establish twelve division mapping. Preserve old fork. No deletion without approval. No paid usage, credentials for trading, live orders or unapproved release.
+RM-001C. Root d3f3cba passed all five Actions jobs (53078075210) and isolated Windows Python 3.12 installation. New catalog partition test passed. Next reproduce and fix extreme-scale portfolio diagnostics, then audit inherited math.
