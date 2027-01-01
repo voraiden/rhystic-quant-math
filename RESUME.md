@@ -4,6 +4,12 @@ Owner and maintainer Aiden Yeung. Active repository [voraiden/rhystic-quant-math
 
 ## Current checkpoint
 
+RD-002M.1 / RD-002M.2. Verified c4bae4b locally on Windows with 859 tests. Includes 8b11f9d bridge and separate structured derivatives API v1. See docs/derivatives-v1.md. Calendar checks are discrete and restricted to one forward. No execution or empirical validation. Failed migration check revealed missing supplemental registry and an encoding error in README was fixed before the full replay. The next guard-message change passed nine targeted tail tests. Rerun the full suite before publication.
+
+Remaining objectives include independent early-exercise benchmarks, expanded term structure data, a point-in-time research handoff and downstream integration. Keep research private. The scheduled continuation task remains disabled. No autonomous restart without owner approval. No paid usage.
+
+## Historical RM checkpoint
+
 RM-001D consolidation with initial expansion. Latest locally verified implementation 47c5784. Windows Python 3.12.10 passed 789 tests in 53.37 seconds including all reference tests. The last confirmed remote build before this checkpoint was [47c5784](https://github.com/voraiden/rhystic-quant-math/actions/runs/53081779215). Check the current commit and CI before any release. No release yet.
 
 187 methods, 185 JSON tools, 124 reference agreements and 63 corrected entries on selected inputs. See docs/methods.csv and docs/audit-registry.md. New capabilities include variable-time validation, delayed rank IC and capped cost-aware allocation. The latest four-cost synthetic example matched analytical tilts. Results show mathematical behavior only.

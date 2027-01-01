@@ -2114,7 +2114,7 @@
  {
   "name": "historical_expected_shortfall",
   "title": "VII. Risk Analytics: historical_expected_shortfall",
-  "description": "[Risk Analytics] Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for any sample size.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
+  "description": "[Risk Analytics] Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for admissible samples. Requires at least one\nexpected observation in the tail.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
   "inputSchema": {
    "type": "object",
    "properties": {

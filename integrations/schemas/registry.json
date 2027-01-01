@@ -7593,7 +7593,7 @@
   "division": "Risk Analytics",
   "signature": "historical_expected_shortfall(returns, confidence: 'float' = 0.95) -> 'float'",
   "latex": "-\\frac{1}{n\\alpha}\\left(\\sum_{i\\le k}r_{(i)}+(n\\alpha-k)r_{(k+1)}\\right)",
-  "definition": "Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for any sample size.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
+  "definition": "Average loss over exactly the worst (1 - confidence) fraction of observations.\n\nThe boundary observation gets fractional weight (Acerbi-Tasche), which keeps\nthe estimator coherent for admissible samples. Requires at least one\nexpected observation in the tail.\n\n>>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)\n0.05",
   "parameters": [
    {
     "name": "returns",

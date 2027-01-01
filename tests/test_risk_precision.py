@@ -35,3 +35,10 @@ def test_tail_selection_permutation_and_ties():
             expected = -np.dot(np.sort(r), weights)/size
             assert rm.historical_expected_shortfall(r,c) == pytest.approx(expected,abs=1e-14)
             assert rm.historical_var(r,c) == pytest.approx(-np.quantile(r,1-c),abs=1e-14)
+
+
+def test_guard_at_decimal_confidence():
+    values = [-9, -4, -4, 1, 2]
+    with pytest.raises(ValueError, match="one expected tail"):
+        rm.historical_expected_shortfall(values, .9)
+    assert rm.historical_expected_shortfall(values * 2, .9) == 9

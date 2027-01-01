@@ -17,7 +17,7 @@ def _tail_size(n: int, confidence: float) -> float:
     if abs(size - nearest) <= n * math.ulp(float(confidence)) / 2 + math.ulp(size):
         size = float(nearest)
     if size < 1.0:
-        raise ValueError(f"need at least {math.ceil(1 / (1 - confidence))} observations for this confidence")
+        raise ValueError("need at least one expected tail observation at this confidence")
     return size
 
 
@@ -46,7 +46,8 @@ def historical_expected_shortfall(returns, confidence: float = 0.95) -> float:
     """Average loss over exactly the worst (1 - confidence) fraction of observations.
 
     The boundary observation gets fractional weight (Acerbi-Tasche), which keeps
-    the estimator coherent for any sample size.
+    the estimator coherent for admissible samples. Requires at least one
+    expected observation in the tail.
 
     >>> round(historical_expected_shortfall([-0.05, -0.02] + [0.01] * 18, 0.95), 4)
     0.05

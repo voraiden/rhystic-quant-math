@@ -58,3 +58,4 @@ OpenAI Codex added six seeded accuracy and runtime comparisons and recorded 13 G
 RD-002M.1. OpenAI Codex reconciled the existing registry, authored integration contracts and tested engine reference values. No downstream acceptance claimed.
 
 OpenAI Codex authored the opt-in derivatives division, supplemental registry, accounting fixtures, documentation, QuantLib reference tests and CI wiring. The migration check covers both legacy and structured divisions.
+OpenAI Codex corrected the historical tail error text and documented the minimum expected mass. Numerical policy is unchanged.
