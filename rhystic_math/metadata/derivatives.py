@@ -1,6 +1,13 @@
 """Supplemental registry for the structured Python API. See docs/derivatives-v1.md."""
 # output, domain, reference, complexity
 ENTRIES = {
+    "fit_heston": ("parameters and pricing residuals","small European call panel","Cui et al.","O(nodes * evaluations * quadrature)"),
+    "ssvi_grid": ("variance, Black and local volatility","positive increasing ATM clock","Gatheral and Jacquier","O(nodes + maturities * log(knots))"),
+    "fit_ssvi": ("shape and residuals","common rectangular grid","Gatheral and Jacquier","O(nodes * evaluations)"),
+    "sabr_vol": ("annual fractional volatility","positive forwards","Hagan et al.","O(1)"),
+    "fit_sabr": ("smile parameters and residuals","one expiry fixed beta","Hagan et al.","O(strikes * iterations)"),
+    "heston": ("premium per unit","European square root variance","Heston","O(quadrature evaluations)"),
+    "merton_jump": ("premium per unit","European lognormal jumps","Merton","O(Poisson terms)"),
     "finite_difference": ("premium per unit","flat rates, exercise and cash event grid","Reisinger and Witte", "O(time * space * policies)"),
     "trinomial": ("premium per unit","geometric diffusion","two-step CRR","O(steps^2)"),
     "least_squares_mc": ("premium per unit","regular exercise dates","Longstaff and Schwartz","O(paths * dates * basis^2)"),
