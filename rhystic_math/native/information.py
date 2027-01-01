@@ -50,8 +50,21 @@ def js_divergence(p, q, base: float = 2.0) -> float:
     a, b = v.distribution(p, "p"), v.distribution(q, "q")
     if a.shape != b.shape:
         raise ValueError("p and q must have the same shape")
-    m = 0.5 * (a + b)
-    return float(0.5 * (rel_entr(a, m).sum() + rel_entr(b, m).sum()) / _scale(base))
+    # Per-bin rescaling avoids rounding the midpoint to zero. For almost
+    # equal probabilities use the even series in t = (a-b)/(a+b).
+    total = a + b
+    mask = total > 0
+    total = total[mask]
+    t = (a[mask] - b[mask]) / total
+    small = np.abs(t) < 0.01
+    u = t[small] ** 2
+    value = np.empty_like(t)
+    value[small] = u * (1 + u * (1/6 + u * (1/15 + u/28)))
+    x, y = a[mask][~small] / total[~small], b[mask][~small] / total[~small]
+    value[~small] = 2 * (xlogy(x, 2*x) + xlogy(y, 2*y))
+    # Accumulate below-ULP contributions before rounding the final sum.
+    scaled = np.sum(np.ldexp(total, 512) * value)
+    return math.ldexp(float(scaled) / (4 * _scale(base)), -512)
 
 
 def conditional_entropy(joint, base: float = 2.0) -> float:
@@ -78,8 +91,16 @@ def mutual_information(joint, base: float = 2.0) -> float:
     j = v.distribution(joint, "joint")
     if j.ndim != 2:
         raise ValueError("joint must be a 2-D table")
-    product = np.outer(j.sum(axis=1), j.sum(axis=0))
-    return float(max(rel_entr(j, product).sum() / _scale(base), 0.0))
+    rows, cols = j.sum(axis=1), j.sum(axis=0)
+    with np.errstate(under="ignore"):
+        product = np.outer(rows, cols)
+    tiny = (j > 0) & (product < np.finfo(float).tiny)
+    regular = rel_entr(j[~tiny], product[~tiny]).sum()
+    # Log marginals separately only where the product lost precision.
+    i, k = np.nonzero(tiny)
+    p = j[i, k]
+    rare = np.sum(p * (np.log(p) - np.log(rows[i]) - np.log(cols[k])))
+    return float(max((regular + rare) / _scale(base), 0.0))
 
 
 def beta_binomial_posterior(successes: int, trials: int, prior_a: float = 1.0, prior_b: float = 1.0,
