@@ -10,6 +10,8 @@
 
 </div>
 
+[Derivatives reference API v1](docs/derivatives-v1.md) | [Integration contracts and synthetic fixtures](integrations/v1/README.md)
+
 **Development snapshot.** Public source with proprietary terms. Installation examples assume authorization. The recovered version number identifies the baseline only.
 
 ## Mission

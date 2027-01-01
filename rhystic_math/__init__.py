@@ -33,7 +33,7 @@ DIVISIONS = (
 )
 from . import boundary, errors
 
-# Every public function gets the same input and result checks, on every import path.
+# Every legacy division function gets the same input and result checks, on every import path.
 boundary.install(DIVISIONS)
 
 from .foundations import *  # noqa: F401,F403
@@ -51,3 +51,8 @@ kelly_fraction = kelly_bet_fraction  # noqa: F405
 """Alias of :func:`kelly_bet_fraction`."""
 
 __version__ = "1.4.0"
+
+# Structured results and instrument identifiers require dedicated domain checks.
+# Versioned divisions are opt-in and never auto-registered as tools.
+from . import derivatives
+VERSIONED_DIVISIONS = (derivatives,)

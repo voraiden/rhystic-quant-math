@@ -1,0 +1,97 @@
+{
+  "version": "1.0.0",
+  "source": "synthetic hand calculations",
+  "settlement": {
+    "inputs": [
+      "-2",
+      "-5",
+      -2,
+      "1000",
+      ".01"
+    ],
+    "expected": {
+      "ticks": -300,
+      "variation_margin": "6000.00",
+      "signed_notional": "10000",
+      "gross_notional": "10000"
+    }
+  },
+  "futures_risk": {
+    "inputs": [
+      [
+        -2,
+        100
+      ],
+      [
+        -3,
+        -5
+      ],
+      [
+        -2,
+        1
+      ],
+      [
+        1000,
+        50
+      ],
+      [
+        4500,
+        3000
+      ],
+      15000
+    ],
+    "expected": {
+      "gross": 9000,
+      "signed": [
+        4000,
+        5000
+      ],
+      "pnl": 5750,
+      "margin": 12000,
+      "excess_after_shock": 8750
+    }
+  },
+  "payoff": {
+    "inputs": [
+      [
+        {
+          "kind": "call",
+          "expiry": "2030-06-21",
+          "instrument": "SYN",
+          "style": "european",
+          "quantity": 1,
+          "multiplier": 100,
+          "strike": 100,
+          "premium": 5
+        },
+        {
+          "kind": "call",
+          "expiry": "2030-06-21",
+          "instrument": "SYN",
+          "style": "european",
+          "quantity": -1,
+          "multiplier": 100,
+          "strike": 110,
+          "premium": 2
+        }
+      ],
+      [
+        90,
+        103,
+        120
+      ]
+    ],
+    "expected": {
+      "pnl": [
+        -300,
+        0,
+        700
+      ],
+      "lower_pnl": -300,
+      "upper_pnl": 700,
+      "breakevens": [
+        103
+      ]
+    }
+  }
+}

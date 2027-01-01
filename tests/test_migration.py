@@ -33,7 +33,14 @@ def test_every_function_is_in_exactly_one_division():
         for name, fn in inspect.getmembers(module, inspect.isfunction)
         if fn.__module__ == module.__name__ and not name.startswith("_") and name != "main"
     }
-    listed = [name for division in rm.DIVISIONS for name in division.__all__]
+    from rhystic_math.metadata.derivatives import ENTRIES
+    assert set(ENTRIES) == set(rm.derivatives.__all__)
+    listed = [name for division in rm.DIVISIONS + rm.VERSIONED_DIVISIONS for name in division.__all__]
+    for division in rm.VERSIONED_DIVISIONS:
+        for name in division.__all__:
+            fn = getattr(division, name)
+            assert fn is getattr(sys.modules[fn.__module__], name)
+            assert fn.__doc__
     assert len(listed) == len(set(listed))
     assert set(listed) == expected
 
