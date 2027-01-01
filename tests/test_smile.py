@@ -108,4 +108,3 @@ def test_heston_panel():
         quotes[0][0]=0.
         with pytest.raises(ValueError):d.fit_heston(100,.01,times,strikes,quotes,yield_rate=.01)
     finally:settings.evaluationDate=save
-

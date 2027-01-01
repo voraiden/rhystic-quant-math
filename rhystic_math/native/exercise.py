@@ -226,4 +226,3 @@ def least_squares_mc(kind: str, spot: float, strike: float, years: float, rate: 
                 assumptions=["geometric diffusion","flat continuous rates and yield",
                              "no cash dividends","equally spaced exercise excluding inception",
                              "normal interval conditional on fixed policy, excludes stopping bias"])
-

@@ -206,4 +206,3 @@ def fit_heston(spot: float, rate: float, years: list[float], strikes: list[float
                 price_residuals=fit.fun.reshape(p.shape).tolist(),condition=cond if math.isfinite(cond) else None,
                 converged=bool(fit.success and stable and max(abs(fit.fun))<=tol),evaluations=int(fit.nfev),
                 assumptions=["flat continuous carry","unweighted call price errors","single start","no inferred wing data"])
-

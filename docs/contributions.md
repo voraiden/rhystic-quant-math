@@ -61,3 +61,4 @@ OpenAI Codex authored the opt-in derivatives division, supplemental registry, ac
 OpenAI Codex corrected the historical tail error text and documented the minimum expected mass. Numerical policy is unchanged.
 OpenAI Codex implemented the paired CRR lattice, finite differences with policy iteration and cash events, and independent-path Longstaff-Schwartz simulation. Added metadata and analytical, QuantLib and Monte Carlo checks.
 OpenAI Codex developed Merton, Heston, SABR and SSVI methods and tests. Resolved complex-log cancellation, a flat-smile identifiability failure and a swapped QuantLib reference parameter pair. No reference code imported.
+OpenAI Codex recorded the validated model checkpoint and normalized trailing whitespace.

@@ -4,6 +4,10 @@ Owner and maintainer Aiden Yeung. Active repository [voraiden/rhystic-quant-math
 
 ## Current checkpoint
 
+Verified a4b0b8d on Windows with 891 tests. See docs/smile.md and docs/exercise.md. The structured API is 1.2.0, kept separate from the package's 1.4.x compatibility version. Exact pins still required. A flat SABR fit was initially reported stable. Relative column scaling detects the unidentified direction. Corrected the Heston comparison argument order in the independent test. All changes and tests recorded. Remaining work includes off-grid event dates, American sensitivities and downstream integration tests. Keep CPU-only and do not start any model. Disable unattended resume until specifically reauthorized.
+
+## Prior checkpoint
+
 RD-002M.1 / RD-002M.2. Verified c4bae4b locally on Windows with 859 tests. Includes 8b11f9d bridge and separate structured derivatives API v1. See docs/derivatives-v1.md. Calendar checks are discrete and restricted to one forward. No execution or empirical validation. Failed migration check revealed missing supplemental registry and an encoding error in README was fixed before the full replay. The next guard-message change passed nine targeted tail tests. Rerun the full suite before publication.
 
 Remaining objectives include independent early-exercise benchmarks, expanded term structure data, a point-in-time research handoff and downstream integration. Keep research private. The scheduled continuation task remains disabled. No autonomous restart without owner approval. No paid usage.
