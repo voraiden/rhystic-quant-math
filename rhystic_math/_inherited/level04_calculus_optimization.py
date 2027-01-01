@@ -10,6 +10,8 @@ from __future__ import annotations
 
 from typing import Callable, Sequence
 
+import math
+
 import numpy as np
 
 __all__ = [
@@ -222,10 +224,16 @@ def mean_variance_weights_budget(mu: Sequence[float], cov, gamma: float = 1.0) -
         raise ValueError("gamma must be positive")
     mu, cov = _check_cov(mu, cov)
     ones = np.ones_like(mu)
-    s_mu = np.linalg.solve(cov, mu)
-    s_1 = np.linalg.solve(cov, ones)
-    lam = (ones @ s_mu - gamma) / (ones @ s_1)
-    return (s_mu - lam * s_1) / gamma
+    # A common return shift is constant on the budget hyperplane. Remove it
+    # before solving so large absolute levels cannot erase the unit budget.
+    scale = np.max(np.abs(cov))
+    rhs = np.column_stack((ones, (mu - mu[0]) / scale))
+    base, excess = np.linalg.solve(cov / scale, rhs).T
+    base = base / base.sum()
+    weights = base + (excess - base * excess.sum()) / gamma
+    if not np.isfinite(weights).all() or abs(math.fsum(weights) - 1) > 1e-9:
+        raise ValueError("unit budget lost to numerical precision, check leverage and units")
+    return weights
 
 
 # ------------------------------------------------------ 4.5 Convexity / Jensen

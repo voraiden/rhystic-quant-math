@@ -8,3 +8,4 @@ RM-001D cycle 4. Last verified 97e462a. Corrected expected maximum Sharpe tail q
 Study 005 executed from design 51051b5. All 18 estimates passed simulation checks. DSR detection was only 3.75 percent at 100 trials in this synthetic model. Next run the complete suite and investigate point-in-time validation.
 RM-001D. Selection study commit 1c7cacf passed 720 tests. Point-in-time validation now handles variable delays and panel rows, including independent TimeSeriesSplit comparison. Windows 734 passed. Next evaluate remaining conditional risk diagnostics and data contracts.
 RM-001D. Previous verified 21601aa. Risk change passed 10 targeted tests. See benchmarks/historical-risk-windows.json. Next audit portfolio constraints and inference assumptions.
+RM-001D. From 8ab0f55, corrected two unit-budget failures. 111 targeted tests passed. See docs/reports/scale.md. Next full regression and coverage assessment.

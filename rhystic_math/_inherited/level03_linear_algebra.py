@@ -252,6 +252,10 @@ def min_variance_weights(sigma) -> np.ndarray:
     [0.5, 0.5]
     """
     s = _as_matrix(sigma, "sigma")
+    scale = np.max(np.abs(s), initial=0.0)
+    if scale == 0:
+        raise ValueError("sigma is singular")
+    s = s / scale
     if not np.isfinite(condition_number(s)):
         raise ValueError("sigma is singular")
     x = np.linalg.solve(s, np.ones(s.shape[0]))

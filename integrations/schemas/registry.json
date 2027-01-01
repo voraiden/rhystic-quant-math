@@ -6810,7 +6810,7 @@
    "status": "corrected",
    "method": "scipy.optimize (SLSQP) on the stated objective",
    "tested": true,
-   "correction": "Inherits the symmetry and positive semi-definite checks.",
+   "correction": "Checks symmetry and definiteness. Normalize the covariance before solving to avoid zero weights at tiny scales.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -7078,7 +7078,7 @@
    "status": "corrected",
    "method": "scipy.optimize (SLSQP) on the stated objective",
    "tested": true,
-   "correction": "A numerically singular covariance returned weights of order 1e13; now raises.",
+   "correction": "Rejects numerical singularity and budget loss. Centers returns and separates the unit-budget solution to avoid cancellation.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -7135,7 +7135,7 @@
    "status": "corrected",
    "method": "scipy.optimize (SLSQP) on the stated objective",
    "tested": true,
-   "correction": "A numerically singular covariance returned weights of order 1e13; now raises.",
+   "correction": "Rejects numerical singularity and budget loss. Centers returns and separates the unit-budget solution to avoid cancellation.",
    "reviewed_by_person": false
   },
   "callable_from_json": true

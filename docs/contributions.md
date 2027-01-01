@@ -40,3 +40,4 @@ OpenAI Codex corrected selection quantiles and documented a synthetic selection 
 OpenAI Codex implemented the prespecified selection study and recorded null and alternative rejection probabilities.
 RM-001D. OpenAI Codex added point-in-time splitting, delayed-label and cross-sectional tests, a scikit-learn reference and shared schema metadata.
 RM-001D. OpenAI Codex added stable coverage and historical tail calculations, independent tests and seeded benchmarks.
+RM-001D. OpenAI Codex reproduced zero-budget failures in two inherited solvers, separated the base portfolio from the active tilt and added analytical tests.
