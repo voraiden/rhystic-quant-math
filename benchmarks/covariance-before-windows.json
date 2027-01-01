@@ -1,0 +1,42 @@
+{
+  "seed": 821,
+  "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+  "python": "3.12.10",
+  "numpy": "2.6.0",
+  "system": "Windows-11-10.0.26300-SP0",
+  "cases": [
+    {
+      "n": 250,
+      "assets": 32,
+      "factors": 6,
+      "intensity": 0.10561279650159833,
+      "sample_error": 0.2539378810986081,
+      "shrunk_error": 0.26532401281242884,
+      "max_reference_difference": 2.220446049250313e-16,
+      "peak_traced_bytes": 257872,
+      "median_ms": 0.34359999699518085
+    },
+    {
+      "n": 100,
+      "assets": 256,
+      "factors": 6,
+      "intensity": 0.20183879801431814,
+      "sample_error": 0.4545266058745571,
+      "shrunk_error": 0.4190646798184544,
+      "max_reference_difference": 2.220446049250313e-16,
+      "peak_traced_bytes": 3352328,
+      "median_ms": 22.24469999782741
+    },
+    {
+      "n": 500,
+      "assets": 512,
+      "factors": 6,
+      "intensity": 0.04995115809583796,
+      "sample_error": 0.209919885945325,
+      "shrunk_error": 0.21311866200536034,
+      "max_reference_difference": 4.440892098500626e-16,
+      "peak_traced_bytes": 14632712,
+      "median_ms": 136.7828999646008
+    }
+  ]
+}

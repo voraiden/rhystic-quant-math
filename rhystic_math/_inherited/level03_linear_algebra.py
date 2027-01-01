@@ -192,13 +192,22 @@ def pca_explained_variance(sigma) -> np.ndarray:
     >>> pca_explained_variance([[1, 0.5], [0.5, 1]]).round(2).tolist()
     [0.75, 0.25]
     """
-    lam, _ = eigen_decomposition(sigma)
-    _require_psd(_as_matrix(sigma, "sigma"))
-    lam = np.clip(lam, 0.0, None)
-    total = lam.sum()
-    if total <= 0:
+    return _pca(sigma)[0]
+
+
+def _pca(sigma):
+    s = _as_matrix(sigma, "sigma")
+    scale = float(np.max(np.abs(s), initial=0.))
+    if scale == 0:
         raise ValueError("total variance must be positive")
-    return lam / total
+    unit = s / scale
+    if not np.allclose(unit, unit.T, rtol=1e-8, atol=1e-12):
+        raise ValueError("matrix must be symmetric")
+    lam, q = eigen_decomposition(unit)
+    if lam[-1] < -1e-8 * np.max(np.abs(lam)):
+        raise ValueError("matrix is not positive semi-definite")
+    lam = np.maximum(lam, 0.)
+    return lam / lam.sum(), q
 
 
 def pca_components(sigma, k: int = 1) -> Tuple[np.ndarray, np.ndarray]:
@@ -210,11 +219,11 @@ def pca_components(sigma, k: int = 1) -> Tuple[np.ndarray, np.ndarray]:
     >>> round(float(shares[0]), 2)
     0.75
     """
-    lam, q = eigen_decomposition(sigma)
-    n = lam.size
+    shares, q = _pca(sigma)
+    n = shares.size
     if not 1 <= k <= n:
         raise ValueError("k must be between 1 and N")
-    shares = pca_explained_variance(sigma)[:k]
+    shares = shares[:k]
     load = q[:, :k].copy()
     for j in range(k):
         if load[:, j].sum() < 0:
@@ -270,7 +279,9 @@ def scaled_identity_target(sample) -> np.ndarray:
     [[3.0, 0.0], [0.0, 3.0]]
     """
     s = _as_matrix(sample, "sample")
-    return np.eye(s.shape[0]) * np.trace(s) / s.shape[0]
+    diag = np.diag(s)
+    peak = float(np.max(np.abs(diag))) or 1.0
+    return np.eye(s.shape[0]) * (np.mean(diag / peak) * peak)
 
 
 def constant_correlation_target(sample) -> np.ndarray:
@@ -287,7 +298,8 @@ def constant_correlation_target(sample) -> np.ndarray:
     corr = s / np.outer(sd, sd)
     if n == 1:
         return s.copy()
-    rbar = (corr.sum() - n) / (n * (n - 1))
+    np.fill_diagonal(corr, 0.)
+    rbar = corr.sum() / (n * (n - 1))
     f = rbar * np.outer(sd, sd)
     np.fill_diagonal(f, np.diag(s))
     return f
@@ -319,22 +331,33 @@ def ledoit_wolf_intensity(returns) -> float:
     >>> 0.0 <= ledoit_wolf_intensity(x) <= 1.0
     True
     """
+    return _fit_shrinkage(returns)[0]
+
+
+def _fit_shrinkage(returns):
+    """Return intensity and sufficient statistics in power-of-two units."""
     r = np.asarray(returns, dtype=float)
     if r.ndim != 2 or r.shape[0] < 2:
         raise ValueError("returns must be 2-D with at least 2 rows")
     if not np.all(np.isfinite(r)):
         raise ValueError("returns must be finite")
     t, n = r.shape
-    x = r - r.mean(axis=0)
+    if not n:
+        raise ValueError("at least one asset required")
+    # Power-of-two rescaling preserves all normal input significands.
+    exponent = int(np.frexp(np.max(np.abs(r)))[1])
+    x = np.ldexp(r, -exponent)
+    x -= x[0].copy()
+    x -= x.mean(axis=0)
     s = x.T @ x / t
     mu = np.trace(s) / n
     d2 = np.sum((s - mu * np.eye(n)) ** 2) / n
-    x2 = x ** 2
-    b2 = (np.sum(x2.T @ x2) / t - np.sum(s ** 2)) / (n * t)
+    # Sum_ij x_i^2 x_j^2 = (sum_i x_i^2)^2 for each observation.
+    norms = np.einsum("ij,ij->i", x, x)
+    b2 = (norms @ norms / t - np.sum(s ** 2)) / (n * t)
     b2 = min(b2, d2)
-    if d2 <= 0:
-        return 1.0
-    return float(np.clip(b2 / d2, 0.0, 1.0))
+    delta = 1.0 if d2 <= 0 else float(np.clip(b2 / d2, 0.0, 1.0))
+    return delta, s, mu, exponent
 
 
 def ledoit_wolf_covariance(returns) -> Tuple[np.ndarray, float]:
@@ -346,7 +369,13 @@ def ledoit_wolf_covariance(returns) -> Tuple[np.ndarray, float]:
     >>> sig.shape
     (10, 10)
     """
-    r = np.asarray(returns, dtype=float)
-    delta = ledoit_wolf_intensity(r)
-    s = covariance_matrix(r, ddof=0)
-    return shrink_covariance(s, scaled_identity_target(s), delta), delta
+    # Both the Gram matrix and nonnegative diagonal target are PSD by
+    # construction. Do not repeat eigendecompositions for internally derived inputs.
+    delta, sample, mu, exponent = _fit_shrinkage(returns)
+    estimate = (1.0 - delta) * sample
+    estimate.flat[::len(estimate) + 1] += delta * mu
+    with np.errstate(over="raise", under="ignore"):
+        result = np.ldexp(estimate, 2 * exponent)
+    if np.any((np.diag(estimate) > 0) & (np.diag(result) == 0)):
+        raise ValueError("variance underflow, change return units")
+    return result, delta

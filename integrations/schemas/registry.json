@@ -1382,7 +1382,7 @@
    "status": "corrected",
    "method": "Cholesky, SVD and sklearn PCA",
    "tested": true,
-   "correction": "Silently clipped negative eigenvalues of an indefinite matrix; now raises.",
+   "correction": "Rejects indefinite matrices and rescales before decomposition to prevent zero shares from trace overflow.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -1431,7 +1431,7 @@
    "status": "corrected",
    "method": "Cholesky, SVD and sklearn PCA",
    "tested": true,
-   "correction": "Inherits the indefinite-matrix check.",
+   "correction": "Uses the same scale-stable decomposition for shares and loadings.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -6942,10 +6942,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "direct construction element by element",
    "tested": true,
-   "correction": null,
+   "correction": "Sum of diagonal entries overflowed even when their mean was representable.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -6980,10 +6980,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "direct construction element by element",
    "tested": true,
-   "correction": null,
+   "correction": "Subtracting the diagonal count erased very small correlations. Exclude the diagonal before summation.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -7074,10 +7074,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "sklearn.covariance.LedoitWolf",
    "tested": true,
-   "correction": null,
+   "correction": "Fourth moments overflowed or vanished after changing units. Rescale before centering.",
    "reviewed_by_person": false
   },
   "callable_from_json": true
@@ -7115,10 +7115,10 @@
   ],
   "provenance": "inherited from 51bodila/quant-trading-math",
   "verification": {
-   "status": "verified_against_reference",
+   "status": "corrected",
    "method": "sklearn.covariance.LedoitWolf",
    "tested": true,
-   "correction": null,
+   "correction": "Inherits scale-stable shrinkage intensity.",
    "reviewed_by_person": false
   },
   "callable_from_json": true

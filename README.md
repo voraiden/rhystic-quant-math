@@ -162,7 +162,7 @@ A passing test shows that code matches the values written in the test. It does n
 
 | Claim | Level |
 |---|---|
-| 187 functions agree with an independent method on the tested inputs, 59 of them after a correction | Independently verified on those inputs (AI-run); [audit registry](docs/audit-registry.md) |
+| 187 functions agree with an independent method on the tested inputs, 63 of them after a correction | Independently verified on those inputs (AI-run); [audit registry](docs/audit-registry.md) |
 | Black-Scholes call and put prices agree with direct numerical integration on 360 cases | [Independently verified](benchmarks/black-scholes-verification.md) (AI-run) |
 | Any function, derivation or study | **Not** human-reviewed |
 

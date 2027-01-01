@@ -1,6 +1,10 @@
 """Defects found in the inherited code during M001 and RM-001, and what changed."""
 
 CORRECTIONS = {
+    "ledoit_wolf_intensity": "Fourth moments overflowed or vanished after changing units. Rescale before centering.",
+    "ledoit_wolf_covariance": "Inherits scale-stable shrinkage intensity.",
+    "scaled_identity_target": "Sum of diagonal entries overflowed even when their mean was representable.",
+    "constant_correlation_target": "Subtracting the diagonal count erased very small correlations. Exclude the diagonal before summation.",
     "expected_max_sharpe": "Subtracting a small tail probability from one rounded to one at large trial counts. Use inverse survival probabilities.",
     "log_returns": "Adjacent prices could produce zero after subtracting rounded logarithms. Use log1p nearby and reject matrices.",
     "simple_returns": "Ratio minus one lost significant digits for small changes. Difference before division and reject matrices.",
@@ -27,8 +31,8 @@ CORRECTIONS = {
     "covariance_from_vols_corr": "Accepted a correlation matrix without unit diagonal or not positive semi-definite.",
     "portfolio_variance": "Accepted asymmetric and indefinite matrices.",
     "portfolio_volatility": "Inherits the covariance checks.",
-    "pca_explained_variance": "Silently clipped negative eigenvalues of an indefinite matrix; now raises.",
-    "pca_components": "Inherits the indefinite-matrix check.",
+    "pca_explained_variance": "Rejects indefinite matrices and rescales before decomposition to prevent zero shares from trace overflow.",
+    "pca_components": "Uses the same scale-stable decomposition for shares and loadings.",
     "condition_number": "Read only one triangle of an asymmetric matrix and returned a wrong value.",
     "min_variance_weights": "Checks symmetry and definiteness. Normalize the covariance before solving to avoid zero weights at tiny scales.",
     "equality_constrained_quadratic": "Returned a saddle point as the minimum when Q was indefinite; now checks the feasible directions.",

@@ -11,8 +11,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 
 | Status | Functions |
 |---|---|
-| corrected | 59 |
-| verified_against_reference | 128 |
+| corrected | 63 |
+| verified_against_reference | 124 |
 
 ## I. Foundations
 
@@ -57,8 +57,8 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `jensen_gap` | inherited | verified_against_reference | grid search, simulation and log-growth | Sign is informative only for convex or concave f. Source: Grimmett & Stirzaker, Probability and Random Processes. |  |
 | `lagrange_max_product` | inherited | verified_against_reference | grid search, simulation and log-growth | Teaching example only. Source: Boyd & Vandenberghe, Convex Optimization. |  |
 | `max_stable_learning_rate` | inherited | verified_against_reference | closed-form geometric iteration | The bound itself does not converge. Source: Boyd & Vandenberghe, Convex Optimization. |  |
-| `pca_components` | inherited | corrected | Cholesky, SVD and sklearn PCA | Loadings are unstable when eigenvalues are close. Source: Golub & Van Loan, Matrix Computations. | Inherits the indefinite-matrix check. |
-| `pca_explained_variance` | inherited | corrected | Cholesky, SVD and sklearn PCA | Scale dependent; standardise mixed units first. Source: Golub & Van Loan, Matrix Computations. | Silently clipped negative eigenvalues of an indefinite matrix; now raises. |
+| `pca_components` | inherited | corrected | Cholesky, SVD and sklearn PCA | Loadings are unstable when eigenvalues are close. Source: Golub & Van Loan, Matrix Computations. | Uses the same scale-stable decomposition for shares and loadings. |
+| `pca_explained_variance` | inherited | corrected | Cholesky, SVD and sklearn PCA | Scale dependent; standardise mixed units first. Source: Golub & Van Loan, Matrix Computations. | Rejects indefinite matrices and rescales before decomposition to prevent zero shares from trace overflow. |
 | `sqrt_taylor` | inherited | verified_against_reference | exact functions with third-order error bounds | Inaccurate far from the base point. Source: Boyd & Vandenberghe, Convex Optimization. |  |
 | `taylor_approx` | inherited | verified_against_reference | exact functions with third-order error bounds | Error O(h^3); poor for large steps. Source: Boyd & Vandenberghe, Convex Optimization. |  |
 
@@ -151,14 +151,14 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | Function | Origin | Status | Verification method | Limitations | Correction |
 |---|---|---|---|---|---|
 | `annualize_sharpe` | inherited | verified_against_reference | recovering known coefficients from constructed data | Autocorrelation can inflate or deflate it greatly. Source: Lo (2002), The Statistics of Sharpe Ratios. |  |
-| `constant_correlation_target` | inherited | verified_against_reference | direct construction element by element | Poor across mixed asset classes. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
+| `constant_correlation_target` | inherited | corrected | direct construction element by element | Poor across mixed asset classes. Source: Ledoit & Wolf (2004), A well-conditioned estimator. | Subtracting the diagonal count erased very small correlations. Exclude the diagonal before summation. |
 | `constrained_rebalance` | Rhystic | verified_against_reference | analytical two-asset soft threshold with clipping | Rejects infeasible constraints or excessive numerical gap. Ignores market impact and partial fills. Source: Markowitz (1952), Portfolio Selection; Boyd & Vandenberghe, Convex Optimization. |  |
 | `diversification_ratio` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Says nothing about tails. Source: Choueifaty & Coignard (2008). |  |
 | `effective_number_of_assets` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Ignores correlation. Source: Choueifaty & Coignard (2008). |  |
 | `kelly_bet_fraction` | inherited | verified_against_reference | numerical maximisation of expected log growth | Overbetting when p is overestimated. Source: Kelly (1956), A New Interpretation of Information Rate. |  |
 | `kelly_continuous` | inherited | verified_against_reference | numerical maximisation of expected log growth | Ignores jumps; error in mu is enormous. Source: Kelly (1956), A New Interpretation of Information Rate. |  |
-| `ledoit_wolf_covariance` | inherited | verified_against_reference | sklearn.covariance.LedoitWolf | Uses the ddof=0 sample covariance. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
-| `ledoit_wolf_intensity` | inherited | verified_against_reference | sklearn.covariance.LedoitWolf | Heavy tails weaken optimality. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
+| `ledoit_wolf_covariance` | inherited | corrected | sklearn.covariance.LedoitWolf | Uses the ddof=0 sample covariance. Source: Ledoit & Wolf (2004), A well-conditioned estimator. | Inherits scale-stable shrinkage intensity. |
+| `ledoit_wolf_intensity` | inherited | corrected | sklearn.covariance.LedoitWolf | Heavy tails weaken optimality. Source: Ledoit & Wolf (2004), A well-conditioned estimator. | Fourth moments overflowed or vanished after changing units. Rescale before centering. |
 | `mean_variance_weights` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. | Rejects numerical singularity and budget loss. Centers returns and separates the unit-budget solution to avoid cancellation. |
 | `mean_variance_weights_budget` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Highly sensitive to errors in mu. Source: Markowitz (1952), Portfolio Selection. | Rejects numerical singularity and budget loss. Centers returns and separates the unit-budget solution to avoid cancellation. |
 | `min_variance_weights` | inherited | corrected | scipy.optimize (SLSQP) on the stated objective | Extreme weights when ill-conditioned. Source: Markowitz (1952), Portfolio Selection. | Checks symmetry and definiteness. Normalize the covariance before solving to avoid zero weights at tiny scales. |
@@ -167,7 +167,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | `risk_contributions` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Negative for hedging positions. Source: Spinu (2013) and Griveau-Billion et al. (2013) on risk parity. |  |
 | `risk_parity_weights` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Inherits covariance estimation error. Source: Spinu (2013) and Griveau-Billion et al. (2013) on risk parity. |  |
 | `round_trip_return` | inherited | verified_against_reference | grid search, simulation and log-growth | NaN propagates. Source: Tsay, Analysis of Financial Time Series. |  |
-| `scaled_identity_target` | inherited | verified_against_reference | direct construction element by element | Discards all correlation. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
+| `scaled_identity_target` | inherited | corrected | direct construction element by element | Discards all correlation. Source: Ledoit & Wolf (2004), A well-conditioned estimator. | Sum of diagonal entries overflowed even when their mean was representable. |
 | `sharpe_ratio` | inherited | corrected | recovering known coefficients from constructed data | Ignores tails; unreliable in short samples. Source: Lo (2002), The Statistics of Sharpe Ratios. | A constant series gave a Sharpe of about 6e15 from rounding noise; now raises. |
 | `shrink_covariance` | inherited | verified_against_reference | direct construction element by element | delta must be chosen. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
 | `two_asset_volatility` | inherited | verified_against_reference | numpy.cov and the sample variance of the portfolio series | Correlations rise in stress. Source: Markowitz (1952), Portfolio Selection. |  |
