@@ -106,6 +106,7 @@ capm_expected_return,rhystic_math._inherited.level08_portfolio_risk,inherited fr
 alpha,rhystic_math._inherited.level08_portfolio_risk,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Tsay, Analysis of Financial Time Series']"
 ols_factor_loadings,rhystic_math._inherited.level08_portfolio_risk,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Tsay, Analysis of Financial Time Series']"
 fama_french_expected_excess,rhystic_math._inherited.level08_portfolio_risk,inherited from 51bodila/quant-trading-math,verified_against_reference,"['Tsay, Analysis of Financial Time Series']"
+constrained_rebalance,rhystic_math.native.rebalance,rhystic (AI-assisted),verified_against_reference,"['Markowitz (1952), Portfolio Selection', 'Boyd & Vandenberghe, Convex Optimization']"
 risk_contributions,rhystic_math.native.portfolio,rhystic (AI-assisted),verified_against_reference,['Spinu (2013) and Griveau-Billion et al. (2013) on risk parity']
 risk_parity_weights,rhystic_math.native.portfolio,rhystic (AI-assisted),verified_against_reference,['Spinu (2013) and Griveau-Billion et al. (2013) on risk parity']
 effective_number_of_assets,rhystic_math.native.portfolio,rhystic (AI-assisted),verified_against_reference,['Choueifaty & Coignard (2008)']

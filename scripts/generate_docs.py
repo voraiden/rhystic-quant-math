@@ -8,6 +8,8 @@ exits 1 if any of them is stale.
 """
 
 import ast
+import csv
+import io
 import inspect
 import json
 import re
@@ -84,9 +86,15 @@ def audit_report():
 
 def tested_names():
     """Function names that are called somewhere in the test suite."""
-    text = "".join(p.read_text(encoding="utf-8") for p in sorted((ROOT / "tests").glob("test_level*.py")))
-    text += (ROOT / "tests" / "test_check.py").read_text(encoding="utf-8")
-    return sorted(n for d in rm.DIVISIONS for n in d.__all__ if re.search(rf"\b{n}\(", text))
+    calls = set()
+    for path in sorted((ROOT / "tests").glob("test_*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call):
+                if isinstance(node.func, ast.Name):
+                    calls.add(node.func.id)
+                elif isinstance(node.func, ast.Attribute):
+                    calls.add(node.func.attr)
+    return sorted(n for d in rm.DIVISIONS for n in d.__all__ if n in calls)
 
 
 def ai_outputs():
@@ -94,13 +102,23 @@ def ai_outputs():
     from rhystic_math.ai.core import openai_tools, tools
     from rhystic_math.ai.registry import registry
 
+    records = registry()
     definitions = [entry["tool"] for _, entry in sorted(tools().items())]
     schemas = ROOT / "integrations" / "schemas"
     out = {schemas / name: json.dumps(value, indent=1, ensure_ascii=False) + "\n"
            for name, value in (("tools.json", definitions), ("openai-tools.json", openai_tools(definitions)),
-                               ("registry.json", registry()))}
+                               ("registry.json", records))}
+    stream = io.StringIO()
+    writer = csv.writer(stream, lineterminator="\n")
+    writer.writerow(["method", "module", "origin", "evidence", "references"])
+    for record in records:
+        name = record["name"]
+        fn = inspect.unwrap(getattr(rm, name))
+        writer.writerow([name, fn.__module__, record["provenance"], record["verification"]["status"],
+                         record["references"]])
+    out[ROOT / "docs" / "methods.csv"] = stream.getvalue()
     lines = ["# Rhystic Math", "",
-             "> Open-source quantitative finance functions, usable offline from Python, CLI, MCP or a local REST API. "
+             "> Quantitative finance functions with proprietary original code (see LICENSE), usable offline from Python, CLI, MCP or a local REST API. "
              "Educational, not financial advice.", "",
              "Rates, returns and volatilities are decimals (0.2 = 20%); time is in years unless stated. "
              "Compute with the library, never by estimating. If the user's inputs are invalid, say so; do not change them.",

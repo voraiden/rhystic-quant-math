@@ -864,6 +864,54 @@
   }
  },
  {
+  "name": "constrained_rebalance",
+  "title": "VI. Portfolio Science: constrained_rebalance",
+  "description": "[Portfolio Science] Maximize expected return less variance penalty and proportional trading costs.\n\nUse decimal returns and covariance for one holding period. Current weights\nare fully invested and long only. Caps are upper weight bounds. Costs are\nper unit of absolute trade on each side. Turnover is half the L1 change.\nFees reduce reported return and require a separate cash reserve. Returns\nweights, gross return, variance, turnover, cost, net return, utility and\nan estimated upper bound on utility suboptimality. Rejects infeasibility\nand failed numerical checks. Dense solver for at most 100 assets.\n\n>>> out = constrained_rebalance([.1, 0], [[.1, 0], [0, .1]], [.5, .5], [.8, .8], [.01, .01], .2)\n>>> round(out[\"turnover\"], 6)\n0.2",
+  "inputSchema": {
+   "type": "object",
+   "properties": {
+    "mu": {
+     "type": "array",
+     "description": "expected returns per asset [decimal per holding period]"
+    },
+    "cov": {
+     "type": "array",
+     "description": "asset covariance matrix [squared returns per holding period]"
+    },
+    "current": {
+     "type": "array",
+     "description": "pre-trade long-only portfolio [fraction of capital]"
+    },
+    "caps": {
+     "type": "array",
+     "description": "maximum weight per asset [fraction of capital]"
+    },
+    "costs": {
+     "type": "array",
+     "description": "fee and spread cost on each buy or sell [decimal per unit traded]"
+    },
+    "turnover_limit": {
+     "type": "number",
+     "description": "one-way turnover budget [fraction of capital]"
+    },
+    "risk_aversion": {
+     "type": "number",
+     "description": "positive variance penalty coefficient [inverse return]",
+     "default": 1.0
+    }
+   },
+   "required": [
+    "mu",
+    "cov",
+    "current",
+    "caps",
+    "costs",
+    "turnover_limit"
+   ],
+   "additionalProperties": false
+  }
+ },
+ {
   "name": "correlation",
   "title": "III. Financial Econometrics: correlation",
   "description": "[Financial Econometrics] Pearson correlation rho = Cov(X, Y) / (sigma_x sigma_y).\n\n>>> round(correlation([1, 2, 3], [2, 4, 6]), 6)\n1.0\n>>> round(correlation([-2, -1, 0, 1, 2], [4, 1, 0, 1, 4]), 6)  # Corr(X, X^2) = 0\n0.0",

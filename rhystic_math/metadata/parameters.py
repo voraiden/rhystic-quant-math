@@ -5,6 +5,13 @@ _S = "series of per-period returns, decimals"
 _M = "N by N matrix, squared return units per period"
 
 PARAMETERS = {
+    'constrained_rebalance.mu': ('expected returns per asset', 'decimal per holding period'),
+    'constrained_rebalance.cov': ('asset covariance matrix', 'squared returns per holding period'),
+    'constrained_rebalance.current': ('pre-trade long-only portfolio', 'fraction of capital'),
+    'constrained_rebalance.caps': ('maximum weight per asset', 'fraction of capital'),
+    'constrained_rebalance.costs': ('fee and spread cost on each buy or sell', 'decimal per unit traded'),
+    'constrained_rebalance.risk_aversion': ('positive variance penalty coefficient', 'inverse return'),
+    'constrained_rebalance.turnover_limit': ('one-way turnover budget', 'fraction of capital'),
     'decisions': ('ordered row decision times', 'UTC integer ticks'),
     'features_known': ('latest availability of any feature on each row', 'UTC integer ticks'),
     'labels_known': ('availability of each realized outcome', 'UTC integer ticks'),

@@ -781,3 +781,14 @@ def test_regular_clock():
         split = rm.point_in_time_split(d, d, d+1, test[0], test[-1]+1, 2)
         assert split["train"] == train.tolist()
         assert split["test"] == test.tolist()
+
+
+@verifies("constrained_rebalance", method="analytical two-asset soft threshold with clipping")
+def test_rebalance_reference():
+    for difference in (-.1, -.03, -.005, 0., .025, .1):
+        result = rm.constrained_rebalance([difference, 0], [[.1, 0], [0, .1]],
+                                          [.5, .5], [.65, .9], [.01, .01], .25)
+        tilt = np.sign(difference)*max(abs(difference)-.02, 0)/.2
+        expected = np.clip(.5 + tilt, .25, .65)
+        close(result["weights"], [expected, 1-expected], abs_=1e-7)
+        close(result["cost"], .02*abs(expected-.5), abs_=1e-8)

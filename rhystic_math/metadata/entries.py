@@ -52,6 +52,7 @@ _HMM = "Gaussian emissions, fixed first-order transition matrix."
 _RANGE = "Continuous trading, no overnight gap, constant volatility within a bar."
 
 ENTRIES = {
+    "constrained_rebalance": (r"\max_w\ \mu^T w-\gamma w^T Cw/2-c^T|w-w_0|", "weights and per-period utility diagnostics", "1 to 100 assets, long only, unit budget, PSD covariance, positive risk aversion.", "Linear trading costs debited from return with a separate reserve.", "Rejects infeasible constraints or excessive numerical gap. Ignores market impact and partial fills.", "mark bv", "Dense O(n^2) storage, iterative QP and LP"),
     "point_in_time_split": (r"y_i<c-g,\quad c\le d_j<s", "row indices", "Ordered UTC integer ticks within JSON safe range, gap >= 0.", "Truthful point-in-time inputs, labels available no earlier than decision.", "Rejects future features and empty sets. Cannot detect falsified timestamps or survivorship bias.", "lpd", "O(n)"),
     # I. Foundations
     "bayes_rule": (r"P(A|B)=\frac{P(B|A)P(A)}{P(B)}", "probability", "Probabilities in [0,1], P(B)>0 and consistent.", "None beyond consistent probabilities.", "Garbage priors give garbage posteriors.", "gs", "O(1)"),

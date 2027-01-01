@@ -12,7 +12,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 | Status | Functions |
 |---|---|
 | corrected | 59 |
-| verified_against_reference | 126 |
+| verified_against_reference | 127 |
 
 ## I. Foundations
 
@@ -152,6 +152,7 @@ No entry has been reviewed by a person. A passing check covers the tested inputs
 |---|---|---|---|---|---|
 | `annualize_sharpe` | inherited | verified_against_reference | recovering known coefficients from constructed data | Autocorrelation can inflate or deflate it greatly. Source: Lo (2002), The Statistics of Sharpe Ratios. |  |
 | `constant_correlation_target` | inherited | verified_against_reference | direct construction element by element | Poor across mixed asset classes. Source: Ledoit & Wolf (2004), A well-conditioned estimator. |  |
+| `constrained_rebalance` | Rhystic | verified_against_reference | analytical two-asset soft threshold with clipping | Rejects infeasible constraints or excessive numerical gap. Ignores market impact and partial fills. Source: Markowitz (1952), Portfolio Selection; Boyd & Vandenberghe, Convex Optimization. |  |
 | `diversification_ratio` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Says nothing about tails. Source: Choueifaty & Coignard (2008). |  |
 | `effective_number_of_assets` | Rhystic | verified_against_reference | finite-difference gradient, scipy root finding and direct construction | Ignores correlation. Source: Choueifaty & Coignard (2008). |  |
 | `kelly_bet_fraction` | inherited | verified_against_reference | numerical maximisation of expected log growth | Overbetting when p is overestimated. Source: Kelly (1956), A New Interpretation of Information Rate. |  |

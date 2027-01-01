@@ -41,7 +41,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scipy.stats.entropy, scipy jensenshannon and sklearn mutual_info_score",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -96,7 +96,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scipy.stats.entropy, scipy jensenshannon and sklearn mutual_info_score",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -151,7 +151,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scipy.stats.entropy, scipy jensenshannon and sklearn mutual_info_score",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -199,7 +199,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scipy.stats.entropy, scipy jensenshannon and sklearn mutual_info_score",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -247,7 +247,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scipy.stats.entropy, scipy jensenshannon and sklearn mutual_info_score",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -326,7 +326,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "numerical integration of likelihood times prior",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -1940,7 +1940,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "statsmodels OLS with HAC covariance",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -1988,7 +1988,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "statsmodels acorr_ljungbox",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -2036,7 +2036,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "analytic value for AR(1) returns and null-rejection simulation",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -4704,7 +4704,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "hand-built tree, Black-Scholes limit and American bounds",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -4821,7 +4821,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "numerical integration, within four standard errors",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -4917,7 +4917,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "numerical integration of the lognormal payoff",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -6435,6 +6435,103 @@
   "callable_from_json": true
  },
  {
+  "name": "constrained_rebalance",
+  "division": "Portfolio Science",
+  "signature": "constrained_rebalance(mu: 'Sequence[float]', cov: 'Sequence[Sequence[float]]', current: 'Sequence[float]', caps: 'Sequence[float]', costs: 'Sequence[float]', turnover_limit: 'float', risk_aversion: 'float' = 1.0) -> 'dict'",
+  "latex": "\\max_w\\ \\mu^T w-\\gamma w^T Cw/2-c^T|w-w_0|",
+  "definition": "Maximize expected return less variance penalty and proportional trading costs.\n\nUse decimal returns and covariance for one holding period. Current weights\nare fully invested and long only. Caps are upper weight bounds. Costs are\nper unit of absolute trade on each side. Turnover is half the L1 change.\nFees reduce reported return and require a separate cash reserve. Returns\nweights, gross return, variance, turnover, cost, net return, utility and\nan estimated upper bound on utility suboptimality. Rejects infeasibility\nand failed numerical checks. Dense solver for at most 100 assets.\n\n>>> out = constrained_rebalance([.1, 0], [[.1, 0], [0, .1]], [.5, .5], [.8, .8], [.01, .01], .2)\n>>> round(out[\"turnover\"], 6)\n0.2",
+  "parameters": [
+   {
+    "name": "mu",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "expected returns per asset",
+    "unit": "decimal per holding period"
+   },
+   {
+    "name": "cov",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "asset covariance matrix",
+    "unit": "squared returns per holding period"
+   },
+   {
+    "name": "current",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "pre-trade long-only portfolio",
+    "unit": "fraction of capital"
+   },
+   {
+    "name": "caps",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "maximum weight per asset",
+    "unit": "fraction of capital"
+   },
+   {
+    "name": "costs",
+    "schema": {
+     "type": "array"
+    },
+    "required": true,
+    "description": "fee and spread cost on each buy or sell",
+    "unit": "decimal per unit traded"
+   },
+   {
+    "name": "turnover_limit",
+    "schema": {
+     "type": "number"
+    },
+    "required": true,
+    "description": "one-way turnover budget",
+    "unit": "fraction of capital"
+   },
+   {
+    "name": "risk_aversion",
+    "schema": {
+     "type": "number",
+     "default": 1.0
+    },
+    "required": false,
+    "description": "positive variance penalty coefficient",
+    "unit": "inverse return"
+   }
+  ],
+  "output_unit": "weights and per-period utility diagnostics",
+  "returns": "dict",
+  "domain": "1 to 100 assets, long only, unit budget, PSD covariance, positive risk aversion.",
+  "assumptions": "Linear trading costs debited from return with a separate reserve.",
+  "failure_cases": "Rejects infeasible constraints or excessive numerical gap. Ignores market impact and partial fills.",
+  "complexity": "Dense O(n^2) storage, iterative QP and LP",
+  "references": [
+   "Markowitz (1952), Portfolio Selection",
+   "Boyd & Vandenberghe, Convex Optimization"
+  ],
+  "documentation": "docs/divisions/06-portfolio-science.md",
+  "examples": [
+   ">>> out = constrained_rebalance([.1, 0], [[.1, 0], [0, .1]], [.5, .5], [.8, .8], [.01, .01], .2)",
+   ">>> round(out[\"turnover\"], 6)"
+  ],
+  "provenance": "rhystic (AI-assisted)",
+  "verification": {
+   "status": "verified_against_reference",
+   "method": "analytical two-asset soft threshold with clipping",
+   "tested": true,
+   "correction": null,
+   "reviewed_by_person": false
+  },
+  "callable_from_json": true
+ },
+ {
   "name": "risk_contributions",
   "division": "Portfolio Science",
   "signature": "risk_contributions(weights, cov) -> 'list'",
@@ -6473,7 +6570,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "finite-difference gradient, scipy root finding and direct construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -6531,7 +6628,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "finite-difference gradient, scipy root finding and direct construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -6569,7 +6666,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "finite-difference gradient, scipy root finding and direct construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -6614,7 +6711,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "finite-difference gradient, scipy root finding and direct construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7485,7 +7582,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "quantile integration on a fine grid",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7533,7 +7630,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "quantile integration on a fine grid",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7592,7 +7689,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "log-likelihoods from scipy.stats and null simulation",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7630,7 +7727,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "log-likelihoods from scipy.stats and null simulation",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7843,7 +7940,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "recovery of a known volatility from finely simulated bars (discretisation bias within 3%)",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7898,7 +7995,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "recovery of a known volatility from finely simulated bars (discretisation bias within 3%)",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -7967,7 +8064,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "recovery of a known volatility from finely simulated bars (discretisation bias within 3%)",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -8036,7 +8133,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "recovery of a known volatility from finely simulated bars (discretisation bias within 3%)",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -8081,7 +8178,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "direct average and simulation of the Roll model",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -8119,7 +8216,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "direct average and simulation of the Roll model",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -8844,7 +8941,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "sklearn brier_score_loss and histogram construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -8899,7 +8996,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "sklearn brier_score_loss and histogram construction",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -9402,7 +9499,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "scikit-learn TimeSeriesSplit on a regular clock with a gap",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -9440,7 +9537,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "statsmodels multipletests",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -9478,7 +9575,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "statsmodels multipletests",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -9548,7 +9645,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "invariants and block-length statistics",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -9607,7 +9704,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "invariants and block-length statistics",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },
@@ -10002,7 +10099,7 @@
   "verification": {
    "status": "corrected",
    "method": "binomial distribution, including a tiny-alpha precision case",
-   "tested": false,
+   "tested": true,
    "correction": "Uses log1p for precision.",
    "reviewed_by_person": false
   },
@@ -10581,7 +10678,7 @@
   "verification": {
    "status": "verified_against_reference",
    "method": "simulation of the Sharpe estimator under normal returns",
-   "tested": false,
+   "tested": true,
    "correction": null,
    "reviewed_by_person": false
   },

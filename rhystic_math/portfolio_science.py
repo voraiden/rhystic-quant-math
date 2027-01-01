@@ -26,6 +26,7 @@ from ._inherited.level08_portfolio_risk import (
     kelly_bet_fraction,
     kelly_continuous,
 )
+from .native.rebalance import constrained_rebalance
 from .native.portfolio import (
     risk_contributions,
     risk_parity_weights,
@@ -36,6 +37,7 @@ from .native.portfolio import (
 NUMERAL = "VI"
 TITLE = "Portfolio Science"
 __all__ = [
+    "constrained_rebalance",
     "risk_contributions",
     "risk_parity_weights",
     "effective_number_of_assets",
